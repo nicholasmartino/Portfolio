@@ -1,27 +1,16 @@
-import { Suspense } from 'react';
-import './App.css';
+import React from 'react';
 import { Canvas } from '@react-three/fiber';
-import * as THREE from 'three';
+import SpeckleViewer from './components/SpeckleViewer';
 
-export const App = () => {
+const App = () => {
 	return (
-		<>
-			<Canvas className="w-1 m-0">
-				<Suspense></Suspense>
-				<mesh
-					visible
-					userData={{ hello: 'world' }}
-					position={new THREE.Vector3(1, 2, 3)}
-					rotation={new THREE.Euler(Math.PI / 2, 0, 0)}
-					geometry={new THREE.SphereGeometry(1, 16, 16)}
-					material={
-						new THREE.MeshBasicMaterial({
-							color: new THREE.Color('hotpink'),
-							transparent: true,
-						})
-					}
-				/>
-			</Canvas>
-		</>
+		<Canvas>
+			<SpeckleViewer
+				streamId="d780235d92"
+				objectId="b84666dc7fead947e1882db74cd51004"
+			/>
+		</Canvas>
 	);
 };
+
+export default App;
