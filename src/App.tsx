@@ -1,16 +1,12 @@
-import React from 'react';
 import { Canvas } from '@react-three/fiber';
-import SpeckleViewer from './components/SpeckleViewer';
+import { Scene } from './components/Scene';
 
-const App = () => {
+export const App = () => {
 	return (
-		<Canvas>
-			<SpeckleViewer
-				streamId="d780235d92"
-				objectId="b84666dc7fead947e1882db74cd51004"
-			/>
-		</Canvas>
+		<>
+			<Canvas className="w-full h-full">
+				<Scene />
+			</Canvas>
+		</>
 	);
 };
-
-export default App;
