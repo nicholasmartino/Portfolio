@@ -61,9 +61,7 @@ export const Scene = () => {
 	useEffect(() => {
 		const tree = new WorldTree();
 		const loader = new SpeckleLoader(tree, streamUrl, authToken);
-		loader.load().then((e: boolean) => {
-			console.log(e);
-
+		loader.load().then(() => {
 			const geometryNodes: NodeData[] = [];
 			getGeometryRecursive(tree.root, geometryNodes);
 
