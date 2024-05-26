@@ -14,6 +14,35 @@ export const Scene = () => {
 
 	const [meshes, setMeshes] = useState<THREE.Mesh[]>([]);
 
+	const convertNodeDataToMesh = (nodeData: NodeData) => {
+		const geometry = nodeData.renderView?.renderData.geometry;
+		const index = geometry?.attributes?.INDEX;
+		const position = geometry?.attributes?.POSITION;
+		const bakeTransform = geometry?.bakeTransform;
+
+		if (!index || !position || !bakeTransform) return null;
+
+		const bufferGeometry = new THREE.BufferGeometry();
+
+		// Create the index attribute and set it to the geometry
+		const indexArray = new Uint16Array(index);
+		bufferGeometry.setIndex(new THREE.BufferAttribute(indexArray, 1));
+
+		// Create the position attribute and set it to the geometry
+		const positionArray = new Float32Array(position);
+		bufferGeometry.setAttribute(
+			'position',
+			new THREE.BufferAttribute(positionArray, 3)
+		);
+
+		// Now bufferGeometry is ready to be used with a mesh
+		const material = new THREE.MeshBasicMaterial({
+			color: 0x00ff00,
+		});
+
+		return new THREE.Mesh(bufferGeometry, material);
+	};
+
 	const getGeometryRecursive = (node: TreeNode, geometries: NodeData[]) => {
 		if (node.children?.length > 0) {
 			node.children.map((c: TreeNode) => {
@@ -39,39 +68,7 @@ export const Scene = () => {
 			getGeometryRecursive(tree.root, geometryNodes);
 
 			const meshes = geometryNodes
-				.map((g) => {
-					const geometry = g.renderView?.renderData.geometry;
-					const index = geometry?.attributes?.INDEX;
-					const position = geometry?.attributes?.POSITION;
-					const bakeTransform = geometry?.bakeTransform;
-
-					if (!index || !position || !bakeTransform) return null;
-
-					console.log('position', position);
-
-					// Create a new BufferGeometry instance
-					const bufferGeometry = new THREE.BufferGeometry();
-
-					// Create the index attribute and set it to the geometry
-					const indexArray = new Uint16Array(index);
-					bufferGeometry.setIndex(
-						new THREE.BufferAttribute(indexArray, 1)
-					);
-
-					// Create the position attribute and set it to the geometry
-					const positionArray = new Float32Array(position);
-					bufferGeometry.setAttribute(
-						'position',
-						new THREE.BufferAttribute(positionArray, 3)
-					);
-
-					// Now bufferGeometry is ready to be used with a mesh
-					const material = new THREE.MeshBasicMaterial({
-						color: 0x00ff00,
-					});
-
-					return new THREE.Mesh(bufferGeometry, material);
-				})
+				.map((g) => convertNodeDataToMesh(g))
 				.filter((g) => g !== null) as THREE.Mesh[];
 
 			setMeshes(meshes);
