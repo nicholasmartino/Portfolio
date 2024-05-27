@@ -4,8 +4,14 @@ import { useEffect, useState } from 'react';
 import * as THREE from 'three';
 
 export const Scene = () => {
-	useThree(({ camera }) => {
-		camera.position.set(2, 3, 20);
+	useThree(({ camera, gl }) => {
+		camera.position.set(5, -15, 4);
+		camera.lookAt(5, 0, 0);
+		camera.updateProjectionMatrix();
+
+		gl.setPixelRatio(window.devicePixelRatio);
+		gl.shadowMap.enabled = true;
+		gl.shadowMap.type = THREE.PCFSoftShadowMap;
 	});
 
 	const streamUrl =
@@ -36,7 +42,7 @@ export const Scene = () => {
 		);
 
 		// Now bufferGeometry is ready to be used with a mesh
-		const material = new THREE.MeshBasicMaterial({
+		const material = new THREE.MeshPhongMaterial({
 			color: 0x00ff00,
 		});
 
@@ -76,6 +82,7 @@ export const Scene = () => {
 
 	return (
 		<scene>
+			<ambientLight />
 			{meshes.map((mesh, index) => (
 				<primitive key={index} object={mesh} />
 			))}
@@ -84,10 +91,10 @@ export const Scene = () => {
 				userData={{ hello: 'world' }}
 				position={new THREE.Vector3(0, 0, 0)}
 				rotation={new THREE.Euler(Math.PI / 2, 0, 0)}
-				geometry={new THREE.SphereGeometry(1, 16, 16)}
+				geometry={new THREE.SphereGeometry(0.1, 5, 5)}
 				material={
 					new THREE.MeshBasicMaterial({
-						color: new THREE.Color('hotpink'),
+						color: new THREE.Color('white'),
 						transparent: true,
 					})
 				}
