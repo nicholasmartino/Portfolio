@@ -54,18 +54,17 @@ export const Site = () => {
 		loader.load().then(() => {
 			const geometryNodes: NodeData[] = [];
 			getGeometryRecursive(tree.root, geometryNodes);
-			console.log('geometryNodes', geometryNodes);
 			const meshes = geometryNodes
 				.map((g) => convertNodeDataToBufferGeometry(g))
 				.filter((g) => g !== null) as THREE.BufferGeometry[];
 
 			setGeometries(meshes);
-			console.log('meshes', meshes);
+			console.log(meshes.length, ' meshes downloaded ', meshes);
 		});
 	}, []);
 
 	return (
-		<div>
+		<object3D>
 			{geometries.map((geometry, index) => (
 				<mesh
 					castShadow={true}
@@ -73,12 +72,12 @@ export const Site = () => {
 					geometry={geometry}
 					material={
 						new THREE.MeshPhysicalMaterial({
-							color: 0x00ff00,
+							color: 'white',
 							roughness: 0.5,
 						})
 					}
 				></mesh>
 			))}
-		</div>
+		</object3D>
 	);
 };
