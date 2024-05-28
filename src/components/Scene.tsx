@@ -2,25 +2,25 @@ import { useThree } from '@react-three/fiber';
 import { NodeData, SpeckleLoader, TreeNode, WorldTree } from '@speckle/viewer';
 import { useEffect, useState } from 'react';
 import * as THREE from 'three';
+import { AUTH_TOKEN, STREAM_URL } from '../utils/Secrets';
 
 export const Scene = () => {
-	useThree(({ camera, gl }) => {
+	useThree(({ camera, gl, scene }) => {
+		gl.shadowMap.enabled = true;
+		gl.shadowMap.type = THREE.PCFSoftShadowMap;
+		gl.toneMapping = THREE.ACESFilmicToneMapping;
+		gl.setPixelRatio(window.devicePixelRatio);
+
 		camera.position.set(5, -15, 4);
 		camera.lookAt(5, 0, 0);
 		camera.updateProjectionMatrix();
 
-		gl.setPixelRatio(window.devicePixelRatio);
-		gl.shadowMap.enabled = true;
-		gl.shadowMap.type = THREE.PCFSoftShadowMap;
+		scene.background = new THREE.Color(0xeeeeee);
 	});
 
-	const streamUrl =
-		'https://app.speckle.systems/streams/d780235d92/objects/b84666dc7fead947e1882db74cd51004';
-	const authToken = '9a4d094bd149bce0e054f20ce9561d46355f017ec2';
+	const [geometries, setGeometries] = useState<THREE.BufferGeometry[]>([]);
 
-	const [meshes, setMeshes] = useState<THREE.Mesh[]>([]);
-
-	const convertNodeDataToMesh = (nodeData: NodeData) => {
+	const convertNodeDataToBufferGeometry = (nodeData: NodeData) => {
 		const geometry = nodeData.renderView?.renderData.geometry;
 		const index = geometry?.attributes?.INDEX;
 		const position = geometry?.attributes?.POSITION;
@@ -41,12 +41,10 @@ export const Scene = () => {
 			new THREE.BufferAttribute(positionArray, 3)
 		);
 
-		// Now bufferGeometry is ready to be used with a mesh
-		const material = new THREE.MeshPhongMaterial({
-			color: 0x00ff00,
-		});
+		bufferGeometry.computeBoundingBox();
+		bufferGeometry.computeVertexNormals();
 
-		return new THREE.Mesh(bufferGeometry, material);
+		return bufferGeometry;
 	};
 
 	const getGeometryRecursive = (node: TreeNode, geometries: NodeData[]) => {
@@ -66,25 +64,40 @@ export const Scene = () => {
 
 	useEffect(() => {
 		const tree = new WorldTree();
-		const loader = new SpeckleLoader(tree, streamUrl, authToken);
+		const loader = new SpeckleLoader(tree, STREAM_URL, AUTH_TOKEN);
 		loader.load().then(() => {
 			const geometryNodes: NodeData[] = [];
 			getGeometryRecursive(tree.root, geometryNodes);
-
+			console.log('geometryNodes', geometryNodes);
 			const meshes = geometryNodes
-				.map((g) => convertNodeDataToMesh(g))
-				.filter((g) => g !== null) as THREE.Mesh[];
+				.map((g) => convertNodeDataToBufferGeometry(g))
+				.filter((g) => g !== null) as THREE.BufferGeometry[];
 
-			setMeshes(meshes);
+			setGeometries(meshes);
 			console.log('meshes', meshes);
 		});
 	}, []);
 
 	return (
 		<scene>
-			<ambientLight />
-			{meshes.map((mesh, index) => (
-				<primitive key={index} object={mesh} />
+			<ambientLight intensity={Math.PI / 3} />
+			<pointLight
+				position={[-10, -10, -10]}
+				decay={0}
+				intensity={Math.PI / 3}
+			/>
+			{geometries.map((geometry, index) => (
+				<mesh
+					castShadow={true}
+					key={index}
+					geometry={geometry}
+					material={
+						new THREE.MeshPhysicalMaterial({
+							color: 0x00ff00,
+							roughness: 0.5,
+						})
+					}
+				></mesh>
 			))}
 			<mesh
 				visible
