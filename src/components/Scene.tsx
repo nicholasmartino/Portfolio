@@ -2,20 +2,29 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 import { Site } from './Site';
+import { useEffect } from 'react';
+import { useDatGui } from '../hooks/useDatGui';
 
 export const Scene = () => {
-	useThree(({ camera, gl, scene }) => {
-		gl.shadowMap.enabled = true;
-		gl.shadowMap.type = THREE.PCFSoftShadowMap;
-		gl.toneMapping = THREE.ACESFilmicToneMapping;
-		gl.setPixelRatio(window.devicePixelRatio);
+	const { camera, gl, scene } = useThree();
 
-		camera.position.set(5, -15, 4);
-		camera.lookAt(5, 0, 0);
-		camera.updateProjectionMatrix();
+	useEffect(() => {
+		if (camera instanceof THREE.PerspectiveCamera) {
+			gl.shadowMap.enabled = true;
+			gl.shadowMap.type = THREE.PCFSoftShadowMap;
+			gl.toneMapping = THREE.ACESFilmicToneMapping;
+			gl.setPixelRatio(window.devicePixelRatio);
 
-		scene.background = new THREE.Color(0xeeeeee);
-	});
+			camera.fov = 45;
+			camera.position.set(5, -15, 8);
+			camera.lookAt(5, 0, 4);
+			camera.updateProjectionMatrix();
+
+			scene.background = new THREE.Color(0xeeeeee);
+		}
+	}, [camera, gl, scene]);
+
+	useDatGui(camera as THREE.PerspectiveCamera);
 
 	return (
 		<scene>
