@@ -1,53 +1,81 @@
-import { useThree } from '@react-three/fiber';
+import { useRef, useEffect } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-
-import { Site } from './Site';
-import { useEffect } from 'react';
-import { useDatGui } from '../hooks/useDatGui';
+import useDatGui from '../hooks/useDatGui';
 
 export const Scene = () => {
-	const { camera, gl, scene } = useThree();
+	const { camera, gl, scene, size } = useThree();
+	const cubeMesh = useRef<THREE.Mesh>(null);
 
 	useEffect(() => {
 		if (camera instanceof THREE.PerspectiveCamera) {
 			gl.shadowMap.enabled = true;
 			gl.shadowMap.type = THREE.PCFSoftShadowMap;
-			gl.toneMapping = THREE.ACESFilmicToneMapping;
 			gl.setPixelRatio(window.devicePixelRatio);
 
 			camera.fov = 45;
-			camera.position.set(5, -15, 8);
-			camera.lookAt(5, 0, 4);
+			camera.aspect = size.width / size.height;
+			camera.near = 0.01;
+			camera.far = 100;
+			camera.position.set(4, 4, 4);
+			camera.lookAt(0, 0, 0);
 			camera.updateProjectionMatrix();
 
-			scene.background = new THREE.Color(0xeeeeee);
+			scene.background = null; // Set as null to match the alpha transparent background
+			scene.fog = new THREE.Fog(0xa0a0a0, 10, 500);
 		}
-	}, [camera, gl, scene]);
+
+		const handleResize = () => {
+			camera.updateProjectionMatrix();
+			gl.setSize(size.width, size.height, false);
+			gl.setPixelRatio(window.devicePixelRatio);
+		};
+
+		window.addEventListener('resize', handleResize);
+		return () => window.removeEventListener('resize', handleResize);
+	}, [camera, gl, scene, size]);
+
+	useFrame(() => {
+		const timer = 0.0001 * Date.now();
+		if (cubeMesh.current) {
+			cubeMesh.current.rotation.y = timer * Math.PI;
+			cubeMesh.current.rotation.z = timer * Math.PI;
+		}
+	});
 
 	useDatGui(camera as THREE.PerspectiveCamera);
 
 	return (
-		<scene>
-			<ambientLight intensity={Math.PI / 3} />
-			<pointLight
-				position={[-10, -10, -10]}
-				decay={0}
-				intensity={Math.PI / 3}
+		<>
+			<ambientLight intensity={0.25} color={0x404040} />
+			<hemisphereLight
+				intensity={1}
+				color={0xffffff}
+				groundColor={0x444444}
+				position={[0, 100, 0]}
 			/>
-			<Site />
-			<mesh
-				visible
-				userData={{ hello: 'world' }}
-				position={new THREE.Vector3(0, 0, 0)}
-				rotation={new THREE.Euler(Math.PI / 2, 0, 0)}
-				geometry={new THREE.SphereGeometry(0.1, 5, 5)}
-				material={
-					new THREE.MeshBasicMaterial({
-						color: new THREE.Color('white'),
-						transparent: true,
-					})
-				}
+			<directionalLight
+				color={0xffffff}
+				position={[0, 40, 50]}
+				castShadow
+				shadow-camera-top={50}
+				shadow-camera-bottom={-25}
+				shadow-camera-left={-25}
+				shadow-camera-right={25}
+				shadow-camera-near={0.1}
+				shadow-camera-far={200}
+				shadow-mapSize-width={1024}
+				shadow-mapSize-height={1024}
 			/>
-		</scene>
+			<mesh ref={cubeMesh} position={[2, 1, -1]}>
+				<boxGeometry />
+				<meshPhysicalMaterial
+					color={0xddddff}
+					metalness={0.9}
+					roughness={0.0}
+					reflectivity={0.8}
+				/>
+			</mesh>
+		</>
 	);
 };
