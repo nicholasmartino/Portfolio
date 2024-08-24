@@ -67,10 +67,10 @@ export const Scene = () => {
 				shadow-mapSize-width={1024}
 				shadow-mapSize-height={1024}
 			/>
-			<mesh ref={cubeMesh} position={[2, 1, -1]}>
+			<mesh ref={cubeMesh} position={[0, 0.6, 0]}>
 				<boxGeometry />
 				<meshPhysicalMaterial
-					color={0xddddff}
+					color={0xffffff}
 					metalness={0.9}
 					roughness={0.0}
 					reflectivity={0.8}
