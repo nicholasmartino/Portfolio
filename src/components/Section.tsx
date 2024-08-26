@@ -1,4 +1,3 @@
-import { SvgIconProps } from '@mui/material';
 import React from 'react';
 
 export interface SectionProps {
@@ -6,7 +5,7 @@ export interface SectionProps {
 	SectionRef: React.RefObject<HTMLElement>;
 	Color: string;
 	Children?: React.ReactNode;
-	Icon: (props: SvgIconProps) => JSX.Element;
+	Icon: React.ReactNode;
 }
 
 export const Section = (props: SectionProps) => {

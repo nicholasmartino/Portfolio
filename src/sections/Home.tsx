@@ -5,11 +5,11 @@ export const Home = () => {
 	return (
 		<div className="flex flex-row w-full h-full">
 			<div className="w-1/12"></div>
-			<h1 className="w-4/12 pb-44 text-center items-center font-bold flex text-6xl text-gray-700">
+			<h1 className="w-4/12 ml-6 pb-48 text-center items-center font-bold flex text-6xl text-gray-700">
 				Nicholas Martino
 			</h1>
 
-			<div className="w-7/12">
+			<div className="w-6/12">
 				<Canvas shadows>
 					<Scene />
 					<axesHelper />
