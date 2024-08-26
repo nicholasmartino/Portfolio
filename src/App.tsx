@@ -11,7 +11,7 @@ export const App = () => {
 			SectionRef: useRef<HTMLElement | null>(null),
 			Color: 'white',
 			Children: <Home />,
-			Icon: HomeIcon,
+			Icon: <HomeIcon />,
 		},
 		{
 			Name: 'Projects',

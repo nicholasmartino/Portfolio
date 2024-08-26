@@ -36,19 +36,23 @@ const Button = (props: ButtonProps) => {
 	const [isHovered, setIsHovered] = React.useState(false);
 
 	return (
-		<button
-			key={name}
-			className={`
-                bg-gray-100 border-none text-gray-500 m-1 font-bold w-12 h-12 py-2 px-4 rounded-full 
-                hover:border-none hover:bg-gray-200 hover:w-full ${isHovered ? 'hovered' : ''}
+		<div className="w-full m-1">
+			<button
+				key={name}
+				className={`
+                bg-gray-100 border-none text-gray-500 font-bold w-14 h-14 rounded-full 
+                hover:border-none hover:items-start flex hover:bg-gray-200 hover:w-full ${isHovered ? 'hovered' : ''}
                 focus:outline-none
             `}
-			onClick={clickHandler}
-			onMouseEnter={() => setIsHovered(true)}
-			onMouseLeave={() => setIsHovered(false)}
-		>
-			{icon}
-			{isHovered && <span>{name}</span>}
-		</button>
+				onClick={clickHandler}
+				onMouseEnter={() => setIsHovered(true)}
+				onMouseLeave={() => setIsHovered(false)}
+			>
+				<div className="-ml-1 mt-1 fill-gray-500 stroke-0">{icon}</div>
+				<div className="mt-2 text-center w-full">
+					{isHovered && <span>{name}</span>}
+				</div>
+			</button>
+		</div>
 	);
 };
