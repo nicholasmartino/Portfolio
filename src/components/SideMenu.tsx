@@ -15,9 +15,11 @@ export const SideMenu = (props: SideMenuProps) => {
 		<div className="fixed left-0 transform -translate-y-1/2 top-1/2 flex flex-col pb-32">
 			{sections.map((section) => (
 				<button
-					className="m-1"
+					key={section.Name}
+					className="m-1 rounded-full"
 					onClick={() => scrollToSection(section.SectionRef)}
 				>
+					{section.Icon && <section.Icon />}
 					{section.Name}
 				</button>
 			))}
