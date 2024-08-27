@@ -5,7 +5,7 @@ export const Home = () => {
 	return (
 		<div className="flex flex-row w-full h-full">
 			<div className="w-1/12"></div>
-			<h1 className="w-4/12 ml-6 pb-48 text-center items-center font-bold flex text-6xl text-gray-700">
+			<h1 className="w-5/12 ml-12 pb-16 text-center items-center font-bold flex text-6xl text-gray-700">
 				Nicholas Martino
 			</h1>
 

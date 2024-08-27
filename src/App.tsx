@@ -3,6 +3,14 @@ import { useRef } from 'react';
 import { Section, SectionProps } from './components/Section';
 import { Home } from './sections/Home';
 import { HomeIcon } from '../assets/svg/HomeIcon';
+import { Projects } from './sections/Projects';
+import { Resume } from './sections/Resume';
+import { About } from './sections/About';
+import { Contact } from './sections/Contact';
+import { RamenIcon } from '../assets/svg/RamenIcon';
+import { FingerprintIcon } from '../assets/svg/FingerprintIcon';
+import { AnchorIcon } from '../assets/svg/AnchorIcon';
+import { CodeIcon } from '../assets/svg/CodeIcon';
 
 export const App = () => {
 	const sections = [
@@ -14,24 +22,32 @@ export const App = () => {
 			Icon: <HomeIcon />,
 		},
 		{
-			Name: 'Projects',
-			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'lightblue',
-		},
-		{
 			Name: 'About',
 			SectionRef: useRef<HTMLElement | null>(null),
 			Color: 'lightgreen',
+			Children: <About />,
+			Icon: <FingerprintIcon />,
 		},
 		{
 			Name: 'Resume',
 			SectionRef: useRef<HTMLElement | null>(null),
 			Color: 'lightgreen',
+			Children: <Resume />,
+			Icon: <AnchorIcon />,
+		},
+		{
+			Name: 'Projects',
+			SectionRef: useRef<HTMLElement | null>(null),
+			Color: 'lightblue',
+			Children: <Projects />,
+			Icon: <CodeIcon />,
 		},
 		{
 			Name: 'Contact',
 			SectionRef: useRef<HTMLElement | null>(null),
 			Color: 'lightgreen',
+			Children: <Contact />,
+			Icon: <RamenIcon />,
 		},
 	] as SectionProps[];
 
