@@ -3,7 +3,7 @@ import React from 'react';
 export interface SectionProps {
 	Name: string;
 	SectionRef: React.RefObject<HTMLElement>;
-	Children?: React.ReactNode;
+	Children: React.ReactNode;
 	Icon: React.ReactNode;
 }
 

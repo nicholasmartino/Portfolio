@@ -1,7 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import useDatGui from '../hooks/useDatGui';
 
 export const Scene = () => {
 	const { camera, gl, scene, size } = useThree();
@@ -42,8 +41,6 @@ export const Scene = () => {
 			cubeMesh.current.rotation.z = timer * Math.PI;
 		}
 	});
-
-	useDatGui(camera as THREE.PerspectiveCamera);
 
 	return (
 		<>

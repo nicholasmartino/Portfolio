@@ -29,7 +29,6 @@ export const Home = () => {
 			<div className="w-6/12">
 				<Canvas shadows>
 					<Scene />
-					<axesHelper />
 				</Canvas>
 			</div>
 		</div>
