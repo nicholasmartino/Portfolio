@@ -9,10 +9,20 @@ export interface SectionProps {
 
 export const Section = (props: SectionProps) => {
 	const { Name, SectionRef, Children } = props;
+	const name = Name.toUpperCase();
 	return (
-		<section ref={SectionRef} className="h-screen bg-white">
-			<h1 className="text-center text-gray-600 text-3xl font-bold pt-6">
-				{Name.toUpperCase()}
+		<section ref={SectionRef} className="h-screen">
+			<h1 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-6">
+				{name.length > 0 && (
+					<div>
+						{name}
+						<div className="flex flex-row">
+							<div className="-mb-[2px] w-12 border-b-4"></div>
+							<div className="w-16 border-b" />
+							<div className="w-16 border-b" />
+						</div>
+					</div>
+				)}
 			</h1>
 			{Children}
 		</section>
