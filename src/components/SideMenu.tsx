@@ -13,9 +13,10 @@ export const SideMenu = (props: SideMenuProps) => {
 	};
 
 	return (
-		<div className="fixed left-2 pb-2 transform -translate-y-1/2 top-1/2 flex flex-col">
+		<div className="fixed left-2 pb-14 transform -translate-y-1/2 top-1/2 flex flex-col">
 			{sections.map((section) => (
 				<Button
+					key={section.Name}
 					name={section.Name}
 					icon={section.Icon}
 					clickHandler={() => scrollToSection(section.SectionRef)}

@@ -15,37 +15,32 @@ import { CodeIcon } from '../assets/svg/CodeIcon';
 export const App = () => {
 	const sections = [
 		{
-			Name: 'Home',
+			Name: '',
 			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'white',
 			Children: <Home />,
 			Icon: <HomeIcon />,
 		},
 		{
 			Name: 'About',
 			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'lightgreen',
 			Children: <About />,
 			Icon: <FingerprintIcon />,
 		},
 		{
 			Name: 'Resume',
 			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'lightgreen',
 			Children: <Resume />,
 			Icon: <AnchorIcon />,
 		},
 		{
 			Name: 'Projects',
 			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'lightblue',
 			Children: <Projects />,
 			Icon: <CodeIcon />,
 		},
 		{
 			Name: 'Contact',
 			SectionRef: useRef<HTMLElement | null>(null),
-			Color: 'lightgreen',
 			Children: <Contact />,
 			Icon: <RamenIcon />,
 		},
