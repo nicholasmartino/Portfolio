@@ -11,20 +11,8 @@ export const Home = () => {
 			<div className="w-6/12 text-left items-center flex pb-52 text-gray-700">
 				<div className="flex-col">
 					<h1 className="font-bold text-6xl">Nicholas Martino</h1>
-					<div className="text-2xl">
-						<Typewriter
-							options={{
-								strings: [
-									'Software Engineer',
-									'Full Stack Developer',
-									'Creative Developer',
-								],
-								autoStart: true,
-								loop: true,
-							}}
-						/>
-					</div>
-					<IconStack />
+					<TypewriterEffect />
+					<SocialNetworkLinks />
 				</div>
 			</div>
 			<div className="w-6/12">
@@ -36,11 +24,35 @@ export const Home = () => {
 	);
 };
 
-const IconStack = () => {
+const TypewriterEffect = () => {
+	return (
+		<div className="text-2xl">
+			<Typewriter
+				options={{
+					strings: [
+						'Software Engineer',
+						'Full Stack Developer',
+						'Creative Developer',
+					],
+					autoStart: true,
+					loop: true,
+				}}
+			/>
+		</div>
+	);
+};
+
+const SocialNetworkLinks = () => {
 	return (
 		<div className="flex flex-row mt-8 gap-8">
-			<ClickableIcon icon={LinkedInIcon} />
-			<ClickableIcon icon={GitHubIcon} />
+			<ClickableIcon
+				icon={GitHubIcon}
+				link="https://github.com/nicholasmartino/"
+			/>
+			<ClickableIcon
+				icon={LinkedInIcon}
+				link="https://www.linkedin.com/in/nicmartino/"
+			/>
 		</div>
 	);
 };
