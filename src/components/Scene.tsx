@@ -16,7 +16,7 @@ export const Scene = () => {
 			camera.aspect = size.width / size.height;
 			camera.near = 0.01;
 			camera.far = 100;
-			camera.position.set(5, 5, 5);
+			camera.position.set(4.5, 4.5, 4.5);
 			camera.lookAt(0, 0, 0);
 			camera.updateProjectionMatrix();
 
@@ -64,7 +64,7 @@ export const Scene = () => {
 				shadow-mapSize-width={1024}
 				shadow-mapSize-height={1024}
 			/>
-			<mesh ref={cubeMesh} position={[0, 0.5, 0]}>
+			<mesh ref={cubeMesh} position={[0, 1, 0]}>
 				<boxGeometry />
 				<meshPhysicalMaterial
 					color={0xffffff}

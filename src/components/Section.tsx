@@ -12,7 +12,7 @@ export const Section = (props: SectionProps) => {
 	const name = Name.toUpperCase();
 	return (
 		<section ref={SectionRef} className="h-screen">
-			<h1 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-6">
+			<h1 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-20">
 				{name.length > 0 && (
 					<div>
 						{name}
