@@ -1,12 +1,15 @@
-import { SideMenu } from './components/SideMenu';
 import { useRef } from 'react';
+
+import { SideMenu } from './components/SideMenu';
 import { Section, SectionProps } from './components/Section';
+
 import { Home } from './sections/Home';
-import { HomeIcon } from '../assets/svg/HomeIcon';
 import { Projects } from './sections/Projects';
 import { Resume } from './sections/Resume';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
+
+import { HomeIcon } from '../assets/svg/HomeIcon';
 import { RamenIcon } from '../assets/svg/RamenIcon';
 import { FingerprintIcon } from '../assets/svg/FingerprintIcon';
 import { AnchorIcon } from '../assets/svg/AnchorIcon';
