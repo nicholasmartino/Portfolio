@@ -1,5 +1,6 @@
 import { H2 } from '../components/Headings';
 import about from '../../content/About.md';
+import skills from '../../content/Skills.md';
 import { Markdown } from '../components/Markdown';
 
 export const About = () => {
@@ -28,15 +29,7 @@ export const About = () => {
 			</div>
 
 			<div>
-				<H2>Skills</H2> <p className="mt-4">I have experience with:</p>
-				<ul className="list-disc ml-8 mt-2">
-					<li>React</li>
-					<li>Node.js</li>
-					<li>Express</li>
-					<li>PostgreSQL</li>
-					<li>HTML</li>
-					<li>CSS</li>
-				</ul>
+				<Markdown content={skills} />
 				<p className="mt-4">
 					I'm always looking for new opportunities to learn and grow
 					as a software engineer. If you have any questions or would
