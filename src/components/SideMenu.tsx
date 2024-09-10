@@ -50,7 +50,7 @@ const Button = (props: ButtonProps) => {
 				onMouseLeave={() => setIsHovered(false)}
 			>
 				<div className="-ml-1 mt-1 fill-gray-500 stroke-0">{icon}</div>
-				<div className="mt-2 text-center w-full">
+				<div className="mt-[6px] text-center w-full">
 					{isHovered && <span>{name}</span>}
 				</div>
 			</button>

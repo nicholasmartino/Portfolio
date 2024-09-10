@@ -1,4 +1,6 @@
 import { H2 } from '../components/Headings';
+import about from '../../content/About.md';
+import { Markdown } from '../components/Markdown';
 
 export const About = () => {
 	return (
@@ -20,20 +22,7 @@ export const About = () => {
 								description="nicholas.martino@hotmail.com"
 							/>
 						</div>
-
-						<p className="mt-4">
-							Hello! I'm a software developer with 5+ years of
-							experience in building and designing software
-							applications. I'm proficient in software
-							development, design patterns, problem solving and
-							computational design. As a passionate advocate for
-							technological innovation AEC, I am seeking to
-							leverage my skills to drive digital transformation
-							and enhance the efficiency of processes and
-							solutions. I'm a quick learner and I'm always
-							looking for new challenges and to expand my skill
-							set.
-						</p>
+						<Markdown content={about} />
 					</div>
 				</div>
 			</div>
