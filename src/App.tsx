@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-
 import { SideMenu } from './components/SideMenu';
 import { Section, SectionProps } from './components/Section';
 
@@ -24,6 +23,12 @@ export const App = () => {
 			Icon: <HomeIcon />,
 		},
 		{
+			Name: 'Projects',
+			SectionRef: useRef<HTMLElement | null>(null),
+			Children: <Projects />,
+			Icon: <CodeIcon />,
+		},
+		{
 			Name: 'About',
 			SectionRef: useRef<HTMLElement | null>(null),
 			Children: <About />,
@@ -34,12 +39,6 @@ export const App = () => {
 			SectionRef: useRef<HTMLElement | null>(null),
 			Children: <Resume />,
 			Icon: <AnchorIcon />,
-		},
-		{
-			Name: 'Projects',
-			SectionRef: useRef<HTMLElement | null>(null),
-			Children: <Projects />,
-			Icon: <CodeIcon />,
 		},
 		{
 			Name: 'Contact',

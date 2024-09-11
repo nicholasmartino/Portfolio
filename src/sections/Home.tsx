@@ -26,18 +26,21 @@ export const Home = () => {
 
 const TypewriterEffect = () => {
 	return (
-		<div className="text-2xl">
-			<Typewriter
-				options={{
-					strings: [
-						'Software Engineer',
-						'Full Stack Developer',
-						'Creative Developer',
-					],
-					autoStart: true,
-					loop: true,
-				}}
-			/>
+		<div className="flex flex-row text-2xl">
+			<p className="pr-2">I'm</p>
+			<div className="text-cyan-500 font-bold">
+				<Typewriter
+					options={{
+						strings: [
+							'Software Engineer',
+							'Full Stack Developer',
+							'Creative Developer',
+						],
+						autoStart: true,
+						loop: true,
+					}}
+				/>
+			</div>
 		</div>
 	);
 };
