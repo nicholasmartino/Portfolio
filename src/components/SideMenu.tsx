@@ -3,10 +3,11 @@ import { SectionProps } from './Section';
 
 interface SideMenuProps {
 	sections: SectionProps[];
+	current: number;
 }
 
 export const SideMenu = (props: SideMenuProps) => {
-	const { sections } = props;
+	const { sections, current } = props;
 
 	const scrollToSection = (refObject: React.RefObject<HTMLElement>) => {
 		refObject.current?.scrollIntoView({ behavior: 'smooth' });
@@ -14,12 +15,13 @@ export const SideMenu = (props: SideMenuProps) => {
 
 	return (
 		<div className="fixed left-2 pb-14 transform -translate-y-1/2 top-1/2 flex flex-col">
-			{sections.map((section) => (
+			{sections.map((section, i) => (
 				<Button
 					key={section.Name}
 					name={section.Name}
 					icon={section.Icon}
 					clickHandler={() => scrollToSection(section.SectionRef)}
+					className={`${current == i ? 'border-cyan-500' : ''}`}
 				/>
 			))}
 		</div>
@@ -30,10 +32,11 @@ interface ButtonProps {
 	name: string;
 	icon: React.ReactNode;
 	clickHandler: MouseEventHandler<HTMLButtonElement>;
+	className?: string;
 }
 
 const Button = (props: ButtonProps) => {
-	const { name, icon, clickHandler } = props;
+	const { name, icon, clickHandler, className } = props;
 	const [isHovered, setIsHovered] = React.useState(false);
 
 	return (
@@ -41,9 +44,9 @@ const Button = (props: ButtonProps) => {
 			<button
 				key={name}
 				className={`
-                bg-gray-100 border-none text-gray-500 font-bold w-14 h-14 rounded-full 
+                bg-gray-100 text-gray-500 font-bold w-14 h-14 rounded-full 
                 hover:border-none hover:items-start flex hover:bg-gray-200 hover:w-full ${isHovered ? 'hovered' : ''}
-                focus:outline-none
+                focus:outline-none ${className}
             `}
 				onClick={clickHandler}
 				onMouseEnter={() => setIsHovered(true)}

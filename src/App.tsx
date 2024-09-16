@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SideMenu } from './components/SideMenu';
 import { Section, SectionProps } from './components/Section';
 
@@ -48,9 +48,37 @@ export const App = () => {
 		},
 	] as SectionProps[];
 
+	const [currentSection, setCurrentSection] = useState(0);
+	const sectionPositions = sections.map(
+		(section) => section.SectionRef.current?.offsetTop
+	);
+
+	useEffect(() => {
+		const handleScroll = () => {
+			const scrollPosition = window.scrollY;
+			console.log('scrollPosition', scrollPosition);
+
+			for (let i = 0; i < sectionPositions.length; i++) {
+				if (
+					sectionPositions[i]! <= scrollPosition &&
+					sectionPositions[i + 1]! > scrollPosition
+				) {
+					console.log(
+						'setting current section to ',
+						sectionPositions[i]
+					);
+					setCurrentSection(i);
+				}
+			}
+		};
+
+		window.addEventListener('scroll', handleScroll, true);
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, []);
+
 	return (
 		<div className="w-full h-full text-gray-600 overflow-x-hidden">
-			<SideMenu sections={sections} />
+			<SideMenu sections={sections} current={currentSection} />
 			<div className="pl-48 pr-36 bg-white">
 				{sections.map((s) => (
 					<Section {...s} key={s.Name} />
