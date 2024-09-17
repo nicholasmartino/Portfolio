@@ -1,23 +1,42 @@
-import React, { MouseEventHandler } from 'react';
+import React, { MouseEventHandler, useEffect, useState } from 'react';
 import { SectionProps } from './Section';
 
 interface SideMenuProps {
 	sections: SectionProps[];
-	current: number;
 }
 
 export const SideMenu = (props: SideMenuProps) => {
-	const { sections, current } = props;
+	const { sections } = props;
 
 	const scrollToSection = (refObject: React.RefObject<HTMLElement>) => {
 		refObject.current?.scrollIntoView({ behavior: 'smooth' });
 	};
 
+	const sectionPositions = sections.map(
+		(section) => section.SectionRef.current?.offsetTop
+	);
+
+	const [current, setCurrent] = useState(0);
+	useEffect(() => {
+		const handleScroll = () => {
+			const scrollPosition = window.pageYOffset;
+			const tolerance = 10;
+			for (let i = 0; i < sectionPositions.length; i++) {
+				if (sectionPositions[i]! < scrollPosition + tolerance) {
+					setCurrent(i);
+				}
+			}
+		};
+		const options = { passive: true, capture: true };
+		window.addEventListener('scroll', handleScroll, options);
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, [sectionPositions]);
+
 	return (
 		<div className="fixed left-2 pb-14 transform -translate-y-1/2 top-1/2 flex flex-col">
 			{sections.map((section, i) => (
 				<Button
-					key={section.Name}
+					key={i + section.Name}
 					name={section.Name}
 					icon={section.Icon}
 					clickHandler={() => scrollToSection(section.SectionRef)}
