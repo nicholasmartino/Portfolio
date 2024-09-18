@@ -12,14 +12,14 @@ export const SideMenu = (props: SideMenuProps) => {
 		refObject.current?.scrollIntoView({ behavior: 'smooth' });
 	};
 
-	const sectionPositions = sections.map(
-		(section) => section.SectionRef.current?.offsetTop
-	);
-
 	const [current, setCurrent] = useState(0);
 	useEffect(() => {
+		const sectionPositions = sections.map(
+			(section) => section.SectionRef.current?.offsetTop
+		);
+
 		const handleScroll = () => {
-			const scrollPosition = window.pageYOffset;
+			const scrollPosition = window.scrollY;
 			const tolerance = 10;
 			for (let i = 0; i < sectionPositions.length; i++) {
 				if (sectionPositions[i]! < scrollPosition + tolerance) {
@@ -30,7 +30,7 @@ export const SideMenu = (props: SideMenuProps) => {
 		const options = { passive: true, capture: true };
 		window.addEventListener('scroll', handleScroll, options);
 		return () => window.removeEventListener('scroll', handleScroll);
-	}, [sectionPositions]);
+	}, [sections]);
 
 	return (
 		<div className="fixed left-2 pb-14 transform -translate-y-1/2 top-1/2 flex flex-col">
