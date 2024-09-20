@@ -1,13 +1,15 @@
 # NICHOLAS MARTINO
 
-## SOFTWARE DEVELOPER
-
 **[nicholas.martino@hotmail.com](mailto:nicholas.martino@hotmail.com)**  
-_[LinkedIn](https://www.linkedin.com/in/nicmartino/) | [GitHub](https://github.com/nicholasmartino/) | [Portfolio](nicholasmartino.com) | +1 (236) 788 4287_
+[LinkedIn](https://www.linkedin.com/in/nicmartino/) | [GitHub](https://github.com/nicholasmartino/) | [Portfolio](nicholasmartino.com)
 
-### EXPERIENCE
++1 (236) 788 4287
 
-#### SOFTWARE DEVELOPER
+---
+
+## EXPERIENCE
+
+### SOFTWARE DEVELOPER
 
 [**StructureCraft**](https://structurecraft.com/)  
 _2023 – 2024_
@@ -21,22 +23,22 @@ _2023 – 2024_
 - Provided ongoing user support, troubleshooting and refining the application based on user feedback.
 - Collaborated on compiler optimizations to query a 3D model taking into account performance and computation time.
 
-#### SOFTWARE DEVELOPER
+### SOFTWARE DEVELOPER
 
 [**Intelligent City**](https://intelligent-city.com/)  
 _2022 – 2023_
 
 - Developed tools for generating building information models for manufacturing and fabrication using C#, Python, and JavaScript. Automated hours of manual work.
 - Implemented domain-driven design. Enhanced clarity, defined contexts, and helped optimize the overall software architecture.
-- Led the implementation of QA/QC framework. Wrote unit and integration tests using TDD.
-- Developed and deployed a [Vue.js web app](#) and a WebSocket server to visualize construction cost data in real time connected with 3D and building information modeling tools.
+- Led the implementation of QA/QC framework. Practiced TDD.
+- Developed and deployed a [Vue.js web app](#) and a WebSocket server to visualize construction data in real time connected with 3D and building information modeling.
 - Developed a technical documentation pipeline using DocFX and GitHub Actions.
 - Integrated Jira issue creation from code commits.
 - Helped to refactor a legacy codebase. Deleted more than 200k lines of code. Improved decoupling and modularity. Increased stability, throughput, and test coverage.
 - Implemented API integrations with third-party applications.
 - Automated data scraping tasks such as low code database backups and Lidar/GIS data extraction with Python to construct scenarios for architectural visualization.
 
-#### SOFTWARE DEVELOPER
+### SOFTWARE DEVELOPER
 
 [**Krahn Group of Companies**](https://krahn.com/) | Freelancer  
 _2021 – 2022_
@@ -49,12 +51,13 @@ _2021 – 2022_
 - Collaborated with clients in the design process of user interfaces.
 - Helped to save hours on site selection and development feasibility research by automating manual tasks and data flows.
 
-#### DATA ANALYST
+### DATA ANALYST
 
 **University of British Columbia** | [elementslab](https://elementslab.ca/)  
 _2019 – 2022_
 
-- Applied data science and AI methods for tracking spatial problems. Generated [scenarios](#) using algorithms and assessed spatial indicators with Python, Mapbox, and QGIS.
+- Applied data science and AI methods for tracking spatial problems. Generated [scenarios](#) using spatial algorithms.
+- Assessed spatial indicators with Python, Mapbox, and QGIS.
 - Developed Random Forests [predictive models](#) to forecast mobility behavior, rent prices, and land value based on urban form using Sci-Kit Learn.
 - Designed data visualization schemes and displayed results of spatial analysis processes using [Plotly dashboards](#) deployed on AWS.
 - Assisted in the implementation of a Gaussian Mixture [classification model](#) for clustering urban neighborhoods based on urban form data sets.
@@ -62,7 +65,7 @@ _2019 – 2022_
 - Developed a Generative Adversarial Networks [deep learning model](#) to generate building footprints based on parcel shape and zoning using TensorFlow.
 - Contributed to urban planning decision-making in collaboration with the Cities of Vancouver, Prince George, and Victoria.
 
-#### GIS DEVELOPER
+### GIS DEVELOPER
 
 **ESRI Canada** | [Mitacs Accelerate Scholarship](https://www.mitacs.ca/our-programs/accelerate-fellowship-students-postdocs/)  
 _2021 – 2022_
@@ -72,19 +75,19 @@ _2021 – 2022_
 
 ---
 
-### EDUCATION
+## EDUCATION
 
-#### Ph.D. COMPUTATIONAL DESIGN
+### Ph.D. COMPUTATIONAL DESIGN
 
 **University of British Columbia**  
 _2019 – Current_
 
-#### M.Sc. ARCHITECTURE & URBAN DESIGN
+### M.Sc. ARCHITECTURE & URBAN DESIGN
 
 **F. University of Rio Grande do Norte**  
 _2017 – 2019 (A+)_
 
-#### B. ARCHITECTURE & URBAN DESIGN
+### B. ARCHITECTURE & URBAN DESIGN
 
 **F. University of Rio Grande do Norte**  
 _2011 – 2016 (8.9/10)_

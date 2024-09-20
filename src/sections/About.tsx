@@ -28,8 +28,8 @@ export const About = () => {
 
 			<div className="flex flex-row gap-4">
 				<Markdown content={softSkills} />
-				<Markdown content={technicalSkills} />
-				<Markdown content={toolKit} className="mt-5 border-l-2 pl-4" />
+				<Markdown content={technicalSkills} className="pr-8" />
+				<Markdown content={toolKit} className="mt-5 border-l-2 pl-12" />
 			</div>
 		</div>
 	);

@@ -69,3 +69,11 @@ button:focus-visible {
 		background-color: #f9f9f9;
 	}
 }
+
+.list-dashed {
+	list-style-type: none;
+}
+
+.list-dashed li::before {
+	content: '— ';
+}
