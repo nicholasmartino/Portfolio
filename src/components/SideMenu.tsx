@@ -59,7 +59,7 @@ const Button = (props: ButtonProps) => {
 	const [isHovered, setIsHovered] = React.useState(false);
 
 	return (
-		<div className="w-full m-1">
+		<div className="m-1">
 			<button
 				key={name}
 				className={`

@@ -49,7 +49,7 @@ export const App = () => {
 	] as SectionProps[];
 
 	return (
-		<div className="w-full h-full text-gray-600">
+		<div className="text-gray-600">
 			<SideMenu sections={sections} />
 			<div className="bg-white">
 				{sections.map((s) => (

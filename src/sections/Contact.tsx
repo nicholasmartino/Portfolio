@@ -4,7 +4,7 @@ import { EmailIcon } from '../../assets/svg/EmailIcon';
 
 export const Contact = () => {
 	return (
-		<div>
+		<div className="h-[80%] items-start justify-center flex-col flex">
 			<ContactRow
 				icon={<LocationIcon fontSize="large" />}
 				label="Location"
