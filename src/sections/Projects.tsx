@@ -28,7 +28,7 @@ export const Projects = () => {
 	];
 
 	return (
-		<div className="grid grid-cols-3 gap-4 mt-10 mr-36">
+		<div className="grid grid-cols-3 gap-4 mt-10">
 			{projects.map((project) => (
 				<div key={project.Name} className="bg-gray-200 p-4 rounded-xl">
 					<h1 className="text-lg font-bold">{project.Name}</h1>

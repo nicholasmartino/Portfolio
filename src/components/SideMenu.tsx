@@ -20,7 +20,7 @@ export const SideMenu = (props: SideMenuProps) => {
 
 		const handleScroll = () => {
 			const scrollPosition = window.scrollY;
-			const tolerance = 10;
+			const tolerance = 200;
 			for (let i = 0; i < sectionPositions.length; i++) {
 				if (sectionPositions[i]! < scrollPosition + tolerance) {
 					setCurrent(i);
