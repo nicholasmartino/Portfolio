@@ -1,12 +1,5 @@
 # NICHOLAS MARTINO
 
-**[nicholas.martino@hotmail.com](mailto:nicholas.martino@hotmail.com)**  
-[LinkedIn](https://www.linkedin.com/in/nicmartino/) | [GitHub](https://github.com/nicholasmartino/) | [Portfolio](nicholasmartino.com)
-
-+1 (236) 788 4287
-
----
-
 ## EXPERIENCE
 
 ### SOFTWARE DEVELOPER
@@ -15,12 +8,13 @@
 _2023 – 2024_
 
 - Helped to design, develop and refactor [Branch3D](https://www.branch3d.com/), a computational modelling application for designing and detailing structural systems built on C# and React.
-- Resolved XX tickets, xx bugs and implemented xx new features.
-- Designed and implemented object schema and DTOs, ensuring robust data handling and efficient communication between application layers.
-- Designed interactive interfaces for managing and editing structural drawings, enhancing user productivity and experience with React.
-- Authored comprehensive unit and integration tests, driving quality assurance through behavior-driven development methodologies.
+- Resolved 200+ tickets, 80+ bugs and implemented 10+ new features.
+- Provided user support, troubleshooting and refining the app from user feedback.
+- Designed and developed interactive interfaces for editing 2D drawings.
+- Authored comprehensive unit, integration and behavior-driven tests.
+- Developed 3D interactions for structural design systems with Three.js.
+- Implemented DTOs to ensure robust and efficient communication between layers.
 - Spearheaded the implementation of parametric design features, allowing for dynamic adjustments and optimizations in real-time.
-- Provided ongoing user support, troubleshooting and refining the application based on user feedback.
 - Collaborated on compiler optimizations to query a 3D model taking into account performance and computation time.
 
 ### SOFTWARE DEVELOPER
@@ -28,13 +22,13 @@ _2023 – 2024_
 [**Intelligent City**](https://intelligent-city.com/)  
 _2022 – 2023_
 
-- Developed tools for generating building information models for manufacturing and fabrication using C#, Python, and JavaScript. Automated hours of manual work.
+- Developed tools for generating building models for manufacturing and fabrication using C#, Python, and JavaScript. Automated hours of manual work.
 - Implemented domain-driven design. Enhanced clarity, defined contexts, and helped optimize the overall software architecture.
 - Led the implementation of QA/QC framework. Practiced TDD.
-- Developed and deployed a [Vue.js web app](#) and a WebSocket server to visualize construction data in real time connected with 3D and building information modeling.
+- Developed and deployed a [Vue.js web app](#) and a WebSocket server to visualize construction data in real time connected with 3D and building information.
 - Developed a technical documentation pipeline using DocFX and GitHub Actions.
 - Integrated Jira issue creation from code commits.
-- Helped to refactor a legacy codebase. Deleted more than 200k lines of code. Improved decoupling and modularity. Increased stability, throughput, and test coverage.
+- Helped to refactor legacy code. Deleted more than 200k lines of code. Improved coupling and modularity. Increased stability, throughput, and test coverage.
 - Implemented API integrations with third-party applications.
 - Automated data scraping tasks such as low code database backups and Lidar/GIS data extraction with Python to construct scenarios for architectural visualization.
 
@@ -72,22 +66,3 @@ _2021 – 2022_
 
 - Designed and developed [dashboard applications](#) for comparing urban scenarios using Python and ESRI dashboards, allowing municipalities to quickly assess the effects of urban policy scenarios.
 - Collaborated using GitHub and version control.
-
----
-
-## EDUCATION
-
-### Ph.D. COMPUTATIONAL DESIGN
-
-**University of British Columbia**  
-_2019 – Current_
-
-### M.Sc. ARCHITECTURE & URBAN DESIGN
-
-**F. University of Rio Grande do Norte**  
-_2017 – 2019 (A+)_
-
-### B. ARCHITECTURE & URBAN DESIGN
-
-**F. University of Rio Grande do Norte**  
-_2011 – 2016 (8.9/10)_

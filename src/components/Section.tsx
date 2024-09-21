@@ -27,25 +27,24 @@ export const Section = (props: SectionProps) => {
 			}
 		);
 
-		if (SectionRef.current) {
-			observer.observe(SectionRef.current);
+		const currentRef = SectionRef.current;
+		if (currentRef) {
+			observer.observe(currentRef);
 		}
 
 		return () => {
-			if (SectionRef.current) {
-				observer.unobserve(SectionRef.current);
+			if (currentRef) {
+				observer.unobserve(currentRef);
 			}
 		};
-	}, []);
+	}, [SectionRef]);
 
 	return (
 		<div className="mb-32">
 			<section
 				ref={SectionRef}
-				className={`min-h-screen transition-opacity duration-700 ease-in-out ${
-					inView
-						? 'opacity-100 translate-y-0'
-						: 'opacity-0 translate-y-10'
+				className={`min-h-screen transition-opacity duration-1000 ease-in-out ${
+					inView ? 'opacity-100' : 'opacity-0'
 				}`}
 			>
 				<h1 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-20">

@@ -1,6 +1,6 @@
 // CustomRenderer.tsx
 import ReactMarkdown, { Components } from 'react-markdown';
-import { H2 } from './Headings';
+import { H2, H3 } from './Headings';
 
 type RenderMarkdownProps = {
 	content: string;
@@ -15,11 +15,7 @@ export const Markdown = (props: RenderMarkdownProps) => {
 				{
 					h1: () => null,
 					h2: (props) => <H2>{props.children}</H2>,
-					h3: (props) => (
-						<h3 className="text-lg font-bold mt-2 mb-2">
-							{props.children}
-						</h3>
-					),
+					h3: (props) => <H3>{props.children}</H3>,
 					ul: (props) => (
 						<ul className="list-disc list-dashed">
 							{props.children}
@@ -44,23 +40,24 @@ export const ResumeMarkdown = (props: RenderMarkdownProps) => {
 			components={
 				{
 					h1: () => null,
-					h2: () => null,
+					h2: (props) => <H2>{props.children}</H2>,
 					h3: (props) => (
-						<h3 className="text-lg w-1/3 text-right font-bold mt-2 mb-2 pr-5 ">
-							{props.children}
-						</h3>
+						<div>
+							<div className="w-3 h-3 -ml-[5px] bg-gray-500 rounded-full fill-slate-100" />
+							<div className="border-l-2 pl-6">
+								<H3>{props.children}</H3>
+							</div>
+						</div>
 					),
 					p: (props) => (
-						<p className="w-1/3 text-right pr-5">
-							{props.children}
-						</p>
+						<p className="pr-5 border-l-2 pl-6">{props.children}</p>
 					),
 					ul: (props) => (
-						<ul className="border-l-2 pr-12 pl-8 ml-96 -mt-20 list-disc mb-8">
+						<ul className="pl-10 list-disc border-l-2">
 							{props.children}
 						</ul>
 					),
-					li: (props) => <li className="mb-1">{props.children}</li>,
+					li: (props) => <li className="pl-1">{props.children}</li>,
 					// handle ** **
 					strong: (props) => (
 						<strong className="font-bold">{props.children}</strong>
