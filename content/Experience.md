@@ -5,10 +5,10 @@
 ### SOFTWARE DEVELOPER
 
 [**StructureCraft**](https://structurecraft.com/)  
-_2023 – 2024_
+_2023 – Current_
 
 - Helped to design, develop and refactor [Branch3D](https://www.branch3d.com/), a computational modelling application for designing and detailing structural systems built on C# and React.
-- Resolved 200+ tickets, 80+ bugs and implemented 10+ new features.
+- Solved 200+ tickets, 80+ bugs, designed and implemented new features.
 - Provided user support, troubleshooting and refining the app from user feedback.
 - Designed and developed interactive interfaces for editing 2D drawings.
 - Authored comprehensive unit, integration and behavior-driven tests.
