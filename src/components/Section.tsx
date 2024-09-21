@@ -40,10 +40,10 @@ export const Section = (props: SectionProps) => {
 	}, [SectionRef]);
 
 	return (
-		<div className="mb-32">
+		<div className="mb-32 w-full justify-center flex">
 			<section
 				ref={SectionRef}
-				className={`min-h-screen transition-opacity duration-1000 ease-in-out ${
+				className={`min-h-screen w-[80vw] max-w-screen-2xl transition-opacity duration-1000 ease-in-out ${
 					inView ? 'opacity-100' : 'opacity-0'
 				}`}
 			>

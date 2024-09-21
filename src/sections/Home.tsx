@@ -7,9 +7,9 @@ import { ClickableIcon } from '../components/ClickableIcon';
 
 export const Home = () => {
 	return (
-		<div className="flex flex-row w-full h-screen">
-			<div className="w-6/12 text-left items-center flex pb-52 text-gray-700">
-				<div className="flex-col">
+		<div className="flex flex-row w-full h-screen justify-between">
+			<div className="w-6/12 items-center h-full flex -translate-y-28 text-gray-700">
+				<div className="flex-col text-left items-center justify-center">
 					<h1 className="font-bold text-6xl">Nicholas Martino</h1>
 					<TypewriterEffect />
 					<SocialNetworkLinks />

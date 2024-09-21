@@ -65,7 +65,7 @@ export const Projects = () => {
 						className={`h-full w-full object-cover rounded-xl`}
 					/>
 
-					<div className="absolute top-0 z-10 w-full h-full items-center flex flex-col justify-center rounded-xl hover:bg-gray-500 group-hover:bg-opacity-50 text-white transition-colors ease-in-out">
+					<div className="absolute top-0 z-10 w-full h-full items-center flex flex-col justify-center rounded-xl hover:bg-gray-500 group-hover:bg-opacity-50 text-white transition-colors ease-in-out hover:cursor-pointer">
 						<h1 className="group-hover:opacity-100 opacity-0 text-lg font-bold transition-opacity ease-in-out">
 							{project.Title}
 						</h1>

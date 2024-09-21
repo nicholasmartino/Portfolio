@@ -51,7 +51,7 @@ export const App = () => {
 	return (
 		<div className="w-full h-full text-gray-600">
 			<SideMenu sections={sections} />
-			<div className="pl-60 pr-52 bg-white">
+			<div className="bg-white">
 				{sections.map((s) => (
 					<Section {...s} key={s.Name} />
 				))}

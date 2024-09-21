@@ -26,12 +26,10 @@ export const About = () => {
 				</div>
 			</div>
 
-			<div className="flex flex-row gap-4">
-				<div className="w-2/3 justify-between flex flex-row">
-					<Markdown content={softSkills} />
-					<Markdown content={technicalSkills} className="pr-6" />
-				</div>
-				<Markdown content={toolKit} className="mt-5 pl-6" />
+			<div className="flex flex-row gap-6">
+				<Markdown content={softSkills} />
+				<Markdown content={technicalSkills} className="pr-6" />
+				<Markdown content={toolKit} className="mt-8 pl-6" />
 			</div>
 		</div>
 	);
