@@ -9,7 +9,7 @@ import { ArrowForwardIcon } from '../../assets/svg/ArrowForwardIcon';
 export const About = () => {
 	return (
 		<div>
-			<H2>Software Engineer</H2>
+			<H2>SOFTWARE DEVELOPER</H2>
 			<div className="flex flex-row">
 				<div>
 					<img></img>
@@ -29,7 +29,7 @@ export const About = () => {
 			<div className="flex flex-row gap-6">
 				<Markdown content={softSkills} />
 				<Markdown content={technicalSkills} className="pr-6" />
-				<Markdown content={toolKit} className="mt-8 pl-6" />
+				<Markdown content={toolKit} className="mt-12 pl-6" />
 			</div>
 		</div>
 	);

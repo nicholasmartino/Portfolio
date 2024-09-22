@@ -1,6 +1,4 @@
-# SKILLS
-
-## TECHNICAL SKILLS
+### TECHNICAL SKILLS
 
 - Data Structures & Algorithms
 - Design Patterns

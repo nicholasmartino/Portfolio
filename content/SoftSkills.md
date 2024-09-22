@@ -1,6 +1,4 @@
-# SKILLS
-
-## SOFT SKILLS
+### SOFT SKILLS
 
 - Effective Communicator
 - Problem-Solver
