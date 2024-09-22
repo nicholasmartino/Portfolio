@@ -1,4 +1,4 @@
-import { useState } from 'react';
+// import { useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 
 type Project = {
@@ -99,7 +99,7 @@ const projects: Project[] = [
 ];
 
 export const Projects = () => {
-	const [isCarouselOpen, setIsCarouselOpen] = useState(false);
+	// const [isCarouselOpen, setIsCarouselOpen] = useState(false);
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
