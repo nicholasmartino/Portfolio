@@ -119,7 +119,7 @@ const ProjectCard = (project: Project) => {
 			className="bg-gray-200 rounded-xl h-60 relative group"
 		>
 			<img
-				src={`../../assets/img/${project.Image}`}
+				src={`../horizons/assets/img/${project.Image}`}
 				alt={project.Title}
 				className={`w-full h-full object-cover rounded-xl opacity-90`}
 			/>
