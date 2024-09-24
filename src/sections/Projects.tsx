@@ -1,7 +1,9 @@
-// import { useState } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
+import { Canvas, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import { MeshWobbleMaterial } from '@react-three/drei';
 
 type Project = {
 	Title: string;
@@ -98,17 +100,31 @@ const projects: Project[] = [
 		Image: 'walking-patterns.png',
 		Stack: [Stack.Python, Stack.Postgres],
 	},
-];
+].sort((a, b) => b.Date.getTime() - a.Date.getTime());
 
 export const Projects = () => {
-	const [openProject, setOpenProject] = useState<Project>();
+	const [openProject, setOpenProject] = useState<number | undefined>(
+		undefined
+	);
 
-	const openCarousel = (project: Project) => {
-		setOpenProject(project);
+	const openCarousel = (i: number) => {
+		setOpenProject(i);
 	};
 
 	const closeCarousel = () => {
 		setOpenProject(undefined);
+	};
+
+	const nextProject = () => {
+		if (openProject != undefined && openProject < projects.length - 1) {
+			setOpenProject(openProject + 1);
+		}
+	};
+
+	const previousProject = () => {
+		if (openProject != undefined && openProject > 0) {
+			setOpenProject(openProject - 1);
+		}
 	};
 
 	// Disable body scroll when component is open
@@ -127,19 +143,26 @@ export const Projects = () => {
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
-			{openProject && (
-				<Carousel project={openProject} closeHandler={closeCarousel} />
+			{openProject != undefined && (
+				<Carousel
+					project={projects[openProject]}
+					closeHandler={closeCarousel}
+					setNext={nextProject}
+					setPrevious={previousProject}
+				>
+					{projects.map((p, i) => (
+						<CarouselCard position={i} />
+					))}
+				</Carousel>
 			)}
-			{projects
-				.sort((a, b) => b.Date.getTime() - a.Date.getTime())
-				.map((project: Project) => (
-					<ProjectCard
-						key={project.Title}
-						project={project}
-						clickHandler={() => openCarousel(project)}
-						interact={openProject == undefined}
-					/>
-				))}
+			{projects.map((project: Project, i: number) => (
+				<ProjectCard
+					key={project.Title + i}
+					project={project}
+					clickHandler={() => openCarousel(i)}
+					interact={openProject == undefined}
+				/>
+			))}
 		</div>
 	);
 };
@@ -186,11 +209,40 @@ const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 };
 
 type CarouselProps = {
+	children: React.ReactElement<typeof CarouselCard>[];
 	project: Project;
 	closeHandler: () => void;
+	setNext: () => void;
+	setPrevious: () => void;
 };
 
-const Carousel = ({ project, closeHandler }: CarouselProps) => {
+const Carousel = (props: CarouselProps) => {
+	const { children, project, closeHandler, setNext, setPrevious } = props;
+	const [offset, setOffset] = useState<number>(0); // Control the position shift for the carousel
+	const cardSpacing = 3; // Distance between each card
+	const totalCards = children.length; // Number of cards
+
+	// Handle arrow key navigation
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'ArrowRight') {
+				setNext();
+				setOffset((prev) =>
+					Math.max(
+						prev - cardSpacing,
+						-(totalCards - 1) * cardSpacing
+					)
+				); // Limit how far it scrolls
+			} else if (event.key === 'ArrowLeft') {
+				setPrevious();
+				setOffset((prev) => Math.min(prev + cardSpacing, 0)); // Prevent overflow to the left
+			}
+		};
+
+		window.addEventListener('keydown', handleKeyDown);
+		return () => window.removeEventListener('keydown', handleKeyDown);
+	}, [setNext, setPrevious, totalCards]);
+
 	return (
 		<div className="fixed left-0 top-0 bg-opacity-80 h-screen justify-between w-screen bg-white z-10">
 			{project.Title}
@@ -198,6 +250,53 @@ const Carousel = ({ project, closeHandler }: CarouselProps) => {
 				className="hover:text-gray-50 hover:cursor-pointer"
 				onClick={closeHandler}
 			/>
+			<Canvas shadows camera={{ position: [0, 0, 10], fov: 40 }}>
+				<CarouselScene offset={offset}>{children}</CarouselScene>
+			</Canvas>
 		</div>
+	);
+};
+
+type CarouselSceneProps = {
+	children: React.ReactElement<typeof CarouselCard>[];
+	offset: number;
+};
+
+const CarouselScene = (props: CarouselSceneProps) => {
+	const { children, offset } = props;
+	const groupRef = useRef<THREE.Group>(null!);
+
+	// Apply the position offset for the carousel
+	useFrame(() => {
+		if (groupRef.current) {
+			groupRef.current.position.x = offset;
+		}
+	});
+
+	return (
+		<scene>
+			<ambientLight intensity={0.5} />
+			<group ref={groupRef}>{children}</group>
+		</scene>
+	);
+};
+
+type CarouselCardProps = {
+	position: number;
+};
+
+const CarouselCard = ({ position }: CarouselCardProps) => {
+	const meshRef = useRef<THREE.Mesh>(null!);
+	console.log('position', position);
+	return (
+		<mesh ref={meshRef} position={[position * 3, 0, 0]}>
+			<boxGeometry args={[2, 3, 0.1]} />
+			<MeshWobbleMaterial
+				color="lightblue"
+				speed={1}
+				factor={0.2}
+				opacity={Math.abs(position) / 10}
+			/>
+		</mesh>
 	);
 };
