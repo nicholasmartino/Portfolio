@@ -1,4 +1,5 @@
 // import { useState } from 'react';
+import { useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 
 type Project = {
@@ -99,24 +100,38 @@ const projects: Project[] = [
 ];
 
 export const Projects = () => {
-	// const [isCarouselOpen, setIsCarouselOpen] = useState(false);
+	const [openProject, setOpenProject] = useState<Project>();
+
+	const openCarousel = (project: Project) => {
+		setOpenProject(project);
+	};
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
+			{openProject && Carousel(openProject)}
 			{projects
 				.sort((a, b) => b.Date.getTime() - a.Date.getTime())
 				.map((project: Project) => (
-					<ProjectCard {...project} />
+					<ProjectCard
+						project={project}
+						clickHandler={() => openCarousel(project)}
+					/>
 				))}
 		</div>
 	);
 };
 
-const ProjectCard = (project: Project) => {
+type ProjectCardProps = {
+	project: Project;
+	clickHandler: () => void;
+};
+
+const ProjectCard = ({ project, clickHandler }: ProjectCardProps) => {
 	return (
 		<div
 			key={project.Title}
 			className="bg-gray-200 rounded-xl h-60 relative group"
+			onClick={clickHandler}
 		>
 			<img
 				src={`../horizons/assets/img/${project.Image}`}
@@ -142,6 +157,14 @@ const ProjectCard = (project: Project) => {
 					)}
 				</div>
 			</div>
+		</div>
+	);
+};
+
+const Carousel = (project: Project) => {
+	return (
+		<div className="fixed top-20 left-20 bg-opacity-80 h-screen w-screen bg-white z-10">
+			{project.Title}
 		</div>
 	);
 };
