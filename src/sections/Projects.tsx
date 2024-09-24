@@ -1,6 +1,7 @@
 // import { useState } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
+import { XIcon } from '../../assets/svg/XIcon';
 
 type Project = {
 	Title: string;
@@ -106,15 +107,37 @@ export const Projects = () => {
 		setOpenProject(project);
 	};
 
+	const closeCarousel = () => {
+		setOpenProject(undefined);
+	};
+
+	// Disable body scroll when component is open
+	useEffect(() => {
+		if (openProject != undefined) {
+			document.body.classList.add('overflow-hidden');
+		} else {
+			document.body.classList.remove('overflow-hidden');
+		}
+
+		// Clean up when the component is unmounted or closed
+		return () => {
+			document.body.classList.remove('overflow-hidden');
+		};
+	}, [openProject]);
+
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
-			{openProject && Carousel(openProject)}
+			{openProject && (
+				<Carousel project={openProject} closeHandler={closeCarousel} />
+			)}
 			{projects
 				.sort((a, b) => b.Date.getTime() - a.Date.getTime())
 				.map((project: Project) => (
 					<ProjectCard
+						key={project.Title}
 						project={project}
 						clickHandler={() => openCarousel(project)}
+						interact={openProject == undefined}
 					/>
 				))}
 		</div>
@@ -124,13 +147,14 @@ export const Projects = () => {
 type ProjectCardProps = {
 	project: Project;
 	clickHandler: () => void;
+	interact?: boolean;
 };
 
-const ProjectCard = ({ project, clickHandler }: ProjectCardProps) => {
+const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 	return (
 		<div
 			key={project.Title}
-			className="bg-gray-200 rounded-xl h-60 relative group"
+			className={`bg-gray-200 rounded-xl h-60 relative group ${interact ? 'pointer-events-auto' : 'pointer-events-none'}`}
 			onClick={clickHandler}
 		>
 			<img
@@ -161,10 +185,19 @@ const ProjectCard = ({ project, clickHandler }: ProjectCardProps) => {
 	);
 };
 
-const Carousel = (project: Project) => {
+type CarouselProps = {
+	project: Project;
+	closeHandler: () => void;
+};
+
+const Carousel = ({ project, closeHandler }: CarouselProps) => {
 	return (
-		<div className="fixed top-20 left-20 bg-opacity-80 h-screen w-screen bg-white z-10">
+		<div className="fixed left-0 top-0 bg-opacity-80 h-screen justify-between w-screen bg-white z-10">
 			{project.Title}
+			<XIcon
+				className="hover:text-gray-50 hover:cursor-pointer"
+				onClick={closeHandler}
+			/>
 		</div>
 	);
 };
