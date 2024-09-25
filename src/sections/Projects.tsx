@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { Canvas, useThree } from '@react-three/fiber';
-import { Text } from '@react-three/drei';
+import { RoundedBox, Text } from '@react-three/drei';
 import { useSpring, a } from '@react-spring/three';
 
 type Project = {
@@ -175,6 +175,7 @@ export const Projects = () => {
 							key={p.Title + i}
 							position={i * spacing}
 							title={p.Title}
+							description={p.Description}
 							highlighted={i == openProject}
 							width={cardWidth}
 							height={cardHeight}
@@ -305,6 +306,7 @@ const CarouselScene = (props: CarouselSceneProps) => {
 type CarouselCardProps = {
 	position: number;
 	title: string;
+	description: string;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -312,7 +314,15 @@ type CarouselCardProps = {
 };
 
 const CarouselCard = (props: CarouselCardProps) => {
-	const { position, title, width, height, cameraX, highlighted } = props;
+	const {
+		position,
+		title,
+		description,
+		width,
+		height,
+		cameraX,
+		highlighted,
+	} = props;
 	const factor = 1.1;
 	const phi = 1.618; // Golden ratio
 
@@ -332,7 +342,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 				? Math.PI / 2 // Rotate slightly clockwise
 				: -Math.PI / 2, // Rotate slightly counterclockwise
 		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
-		opacity: highlighted ? 0.9 : 0.1,
+		opacity: highlighted ? 0.7 : 0.1,
 		config: {
 			tension: 90,
 			friction: 10,
@@ -348,18 +358,20 @@ const CarouselCard = (props: CarouselCardProps) => {
 			rotation-y={rotY}
 			scale={scale}
 		>
-			<boxGeometry
+			<RoundedBox
 				args={[
 					highlighted ? width * factor : width,
 					highlighted ? height * factor : height,
 					0.02,
 				]}
-			/>
-			<a.meshStandardMaterial
-				color="white"
-				opacity={opacity}
-				transparent
-			/>
+			>
+				<a.meshStandardMaterial
+					attach="material"
+					color="white"
+					opacity={opacity}
+					transparent
+				/>
+			</RoundedBox>
 
 			<Text
 				position={[
@@ -373,6 +385,20 @@ const CarouselCard = (props: CarouselCardProps) => {
 				anchorY="top"
 			>
 				{highlighted ? title : ''}
+			</Text>
+
+			<Text
+				position={[
+					-width / 2,
+					highlighted ? height * 0.3 : height * 0.25,
+					0.2,
+				]}
+				fontSize={0.1}
+				color="black"
+				anchorX="left"
+				anchorY="top"
+			>
+				{highlighted ? description : ''}
 			</Text>
 		</a.mesh>
 	);
