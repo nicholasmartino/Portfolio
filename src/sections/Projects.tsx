@@ -301,25 +301,28 @@ const CarouselCard = (props: CarouselCardProps) => {
 
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
-	// Create animated springs for position and rotation
+	// Create animated springs for position, rotation, and scale
 	const { posX, posZ, rotY, scale } = useSpring({
 		posX: highlighted
 			? position
 			: position < cameraX
 				? position - width / phi
 				: position + width / phi, // Move to the center when highlighted
-		posZ: highlighted ? 0 : -5,
+		posZ: highlighted ? 0 : -5, // Move forward when highlighted
 		rotY: highlighted
-			? 0
+			? 0 // No rotation for the highlighted card (facing forward)
 			: position < cameraX
-				? Math.PI / phi
-				: -Math.PI / phi, // Rotate when not highlighted
+				? Math.PI / 2 // Rotate slightly clockwise
+				: -Math.PI / 2, // Rotate slightly counterclockwise
 		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
-		config: { tension: 100, friction: 10, mass: 0.05 }, // Controls the smoothness of transitions
-		clamp: true,
-		easing: customEase, // Apply custom easing function here
+		config: {
+			tension: 90,
+			friction: 10,
+			mass: 0.1, // Adjust for smoothness
+			easing: customEase, // Apply custom easing function
+		},
+		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
 	});
-
 	return (
 		<a.mesh
 			position-x={posX}
