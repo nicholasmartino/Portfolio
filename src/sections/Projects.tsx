@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
-import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { MeshWobbleMaterial } from '@react-three/drei';
+import { Canvas, useThree } from '@react-three/fiber';
+import { Text } from '@react-three/drei';
 
 type Project = {
 	Title: string;
@@ -139,19 +138,32 @@ export const Projects = () => {
 		return () => {
 			document.body.classList.remove('overflow-hidden');
 		};
-	}, [openProject]);
+	}, []);
 
+	const cardScreen = 0.005;
+	const cardWidth = window.innerWidth * cardScreen;
+	const cardHeight = window.innerHeight * cardScreen;
+	const spacing = cardWidth * 1.1;
+	console.log('openproject', openProject);
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
 				<Carousel
-					project={projects[openProject]}
-					closeHandler={closeCarousel}
+					position={openProject}
+					onClose={closeCarousel}
 					setNext={nextProject}
 					setPrevious={previousProject}
+					spacing={spacing}
 				>
 					{projects.map((p, i) => (
-						<CarouselCard position={i} />
+						<CarouselCard
+							key={p.Title + i}
+							position={i * spacing}
+							title={p.Title}
+							highlighted={i == openProject}
+							width={cardWidth}
+							height={cardHeight}
+						/>
 					))}
 				</Carousel>
 			)}
@@ -210,48 +222,41 @@ const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
-	project: Project;
-	closeHandler: () => void;
+	position: number;
+	spacing: number;
+	onClose: () => void;
 	setNext: () => void;
 	setPrevious: () => void;
 };
 
 const Carousel = (props: CarouselProps) => {
-	const { children, project, closeHandler, setNext, setPrevious } = props;
-	const [offset, setOffset] = useState<number>(0); // Control the position shift for the carousel
-	const cardSpacing = 3; // Distance between each card
+	const { children, position, spacing, onClose, setNext, setPrevious } =
+		props;
 	const totalCards = children.length; // Number of cards
 
 	// Handle arrow key navigation
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === 'ArrowRight') {
+			if (event.key === 'ArrowRight' && position < totalCards - 1) {
 				setNext();
-				setOffset((prev) =>
-					Math.max(
-						prev - cardSpacing,
-						-(totalCards - 1) * cardSpacing
-					)
-				); // Limit how far it scrolls
-			} else if (event.key === 'ArrowLeft') {
+			} else if (event.key === 'ArrowLeft' && position > 0) {
 				setPrevious();
-				setOffset((prev) => Math.min(prev + cardSpacing, 0)); // Prevent overflow to the left
 			}
 		};
-
 		window.addEventListener('keydown', handleKeyDown);
 		return () => window.removeEventListener('keydown', handleKeyDown);
-	}, [setNext, setPrevious, totalCards]);
+	}, [setNext, setPrevious, position, totalCards]);
 
 	return (
 		<div className="fixed left-0 top-0 bg-opacity-80 h-screen justify-between w-screen bg-white z-10">
-			{project.Title}
 			<XIcon
 				className="hover:text-gray-50 hover:cursor-pointer"
-				onClick={closeHandler}
+				onClick={onClose}
 			/>
-			<Canvas shadows camera={{ position: [0, 0, 10], fov: 40 }}>
-				<CarouselScene offset={offset}>{children}</CarouselScene>
+			<Canvas shadows>
+				<CarouselScene cameraX={position * spacing}>
+					{children}
+				</CarouselScene>
 			</Canvas>
 		</div>
 	);
@@ -259,44 +264,58 @@ const Carousel = (props: CarouselProps) => {
 
 type CarouselSceneProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
-	offset: number;
+	cameraX: number;
 };
 
 const CarouselScene = (props: CarouselSceneProps) => {
-	const { children, offset } = props;
-	const groupRef = useRef<THREE.Group>(null!);
+	const { children, cameraX } = props;
 
-	// Apply the position offset for the carousel
-	useFrame(() => {
-		if (groupRef.current) {
-			groupRef.current.position.x = offset;
-		}
+	useThree(({ camera }) => {
+		console.log('useTree');
+		camera.position.setX(cameraX);
 	});
 
 	return (
 		<scene>
-			<ambientLight intensity={0.5} />
-			<group ref={groupRef}>{children}</group>
+			<ambientLight intensity={0.9} />
+			<directionalLight position={[0, 0, 5]} intensity={0.9} />
+			<group>{children}</group>
 		</scene>
 	);
 };
 
 type CarouselCardProps = {
 	position: number;
+	title: string;
+	width: number;
+	height: number;
+	highlighted?: boolean;
 };
 
-const CarouselCard = ({ position }: CarouselCardProps) => {
-	const meshRef = useRef<THREE.Mesh>(null!);
-	console.log('position', position);
+const CarouselCard = (props: CarouselCardProps) => {
+	const { position, title, width, height, highlighted } = props;
+	const factor = 1.1;
+
 	return (
-		<mesh ref={meshRef} position={[position * 3, 0, 0]}>
-			<boxGeometry args={[2, 3, 0.1]} />
-			<MeshWobbleMaterial
-				color="lightblue"
-				speed={1}
-				factor={0.2}
-				opacity={Math.abs(position) / 10}
+		<mesh position={[position, 0, 0]}>
+			<boxGeometry
+				args={[
+					highlighted ? width * factor : width,
+					highlighted ? height * factor : height,
+					0.025,
+				]}
 			/>
+			<meshStandardMaterial color="lightblue" opacity={0.8} transparent />
+
+			<Text
+				position={[0, highlighted ? height * 0.5 : height * 0.45, 0.2]} // Adjust this position to place it above the box
+				fontSize={0.2} // Control the font size
+				color="black" // Set text color
+				anchorX="center" // Center the text horizontally
+				anchorY="top" // Align the text vertically
+			>
+				{title}
+			</Text>
 		</mesh>
 	);
 };
