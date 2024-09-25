@@ -141,10 +141,24 @@ export const Projects = () => {
 		};
 	}, []);
 
-	const cardScreen = 0.00618;
-	const cardWidth = window.innerWidth * cardScreen;
-	const cardHeight = window.innerHeight * cardScreen;
-	const spacing = cardWidth / 3;
+	const getCardDimensions = () => ({
+		width: window.innerWidth * 0.00618,
+		height: window.innerHeight * 0.00618,
+		spacing: (window.innerWidth * 0.00618) / 3,
+	});
+
+	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
+
+	useEffect(() => {
+		const handleResize = () => {
+			setCardDimensions(getCardDimensions());
+		};
+
+		window.addEventListener('resize', handleResize);
+		return () => window.removeEventListener('resize', handleResize);
+	}, []);
+
+	const { width: cardWidth, height: cardHeight, spacing } = cardDimensions;
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
@@ -194,11 +208,14 @@ const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 			className={`bg-gray-200 rounded-xl h-60 relative group ${interact ? 'pointer-events-auto' : 'pointer-events-none'}`}
 			onClick={clickHandler}
 		>
-			<img
-				src={`../horizons/assets/img/${project.Image}`}
-				alt={project.Title}
-				className={`w-full h-full object-cover rounded-xl opacity-90`}
-			/>
+			{interact && (
+				<img
+					src={`../horizons/assets/img/${project.Image}`}
+					alt={project.Title}
+					className={`w-full h-full object-cover rounded-xl opacity-90`}
+					loading="lazy"
+				/>
+			)}
 			<div className="absolute top-0 z-10 w-full h-full items-center flex flex-col justify-center rounded-xl hover:bg-gray-500 group-hover:bg-opacity-80 text-white transition-colors ease-in-out hover:cursor-pointer">
 				<h1 className="group-hover:opacity-100 opacity-0 text-lg font-bold transition-opacity ease-in-out">
 					{project.Title}
@@ -250,9 +267,9 @@ const Carousel = (props: CarouselProps) => {
 	}, [setNext, setPrevious, position, totalCards]);
 
 	return (
-		<div className="fixed left-0 top-0 bg-opacity-80 h-screen justify-between w-screen bg-white z-10">
+		<div className="fixed left-0 top-0 h-screen w-screen bg-white z-10">
 			<XIcon
-				className="hover:text-gray-50 hover:cursor-pointer"
+				className="hover:text-gray-50 hover:cursor-pointer absolute top-4 right-4 z-20"
 				onClick={onClose}
 			/>
 			<Canvas shadows>
@@ -302,7 +319,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
 	// Create animated springs for position, rotation, and scale
-	const { posX, posZ, rotY, scale } = useSpring({
+	const { posX, posZ, rotY, scale, opacity } = useSpring({
 		posX: highlighted
 			? position
 			: position < cameraX
@@ -315,6 +332,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 				? Math.PI / 2 // Rotate slightly clockwise
 				: -Math.PI / 2, // Rotate slightly counterclockwise
 		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
+		opacity: highlighted ? 0.9 : 0.1,
 		config: {
 			tension: 90,
 			friction: 10,
@@ -337,9 +355,9 @@ const CarouselCard = (props: CarouselCardProps) => {
 					0.02,
 				]}
 			/>
-			<meshStandardMaterial
-				color="lightblue"
-				opacity={highlighted ? 0.9 : 0.2}
+			<a.meshStandardMaterial
+				color="white"
+				opacity={opacity}
 				transparent
 			/>
 
