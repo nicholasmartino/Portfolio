@@ -3,6 +3,7 @@ import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Text } from '@react-three/drei';
+import { useSpring, a } from '@react-spring/three';
 
 type Project = {
 	Title: string;
@@ -163,6 +164,7 @@ export const Projects = () => {
 							highlighted={i == openProject}
 							width={cardWidth}
 							height={cardHeight}
+							cameraX={openProject * spacing}
 						/>
 					))}
 				</Carousel>
@@ -288,17 +290,42 @@ type CarouselCardProps = {
 	title: string;
 	width: number;
 	height: number;
+	cameraX: number;
 	highlighted?: boolean;
 };
 
 const CarouselCard = (props: CarouselCardProps) => {
-	const { position, title, width, height, highlighted } = props;
+	const { position, title, width, height, cameraX, highlighted } = props;
 	const factor = 1.1;
+	const phi = 1.618; // Golden ratio
+
+	const customEase = (t: number) => t * (3 - t); // A simple ease-out
+
+	// Create animated springs for position and rotation
+	const { posX, posZ, rotY, scale } = useSpring({
+		posX: highlighted
+			? position
+			: position < cameraX
+				? position - width / phi
+				: position + width / phi, // Move to the center when highlighted
+		posZ: highlighted ? 0 : -5,
+		rotY: highlighted
+			? 0
+			: position < cameraX
+				? Math.PI / phi
+				: -Math.PI / phi, // Rotate when not highlighted
+		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
+		config: { tension: 100, friction: 10, mass: 0.05 }, // Controls the smoothness of transitions
+		clamp: true,
+		easing: customEase, // Apply custom easing function here
+	});
 
 	return (
-		<mesh
-			position={highlighted ? [position, 0, 0] : [position, 0, -5]}
-			rotation={highlighted ? [0, 0, 0] : [0, Math.PI / 2, 0]}
+		<a.mesh
+			position-x={posX}
+			position-z={posZ}
+			rotation-y={rotY}
+			scale={scale}
 		>
 			<boxGeometry
 				args={[
@@ -324,8 +351,8 @@ const CarouselCard = (props: CarouselCardProps) => {
 				anchorX="left"
 				anchorY="top"
 			>
-				{title}
+				{highlighted ? title : ''}
 			</Text>
-		</mesh>
+		</a.mesh>
 	);
 };
