@@ -140,11 +140,11 @@ export const Projects = () => {
 		};
 	}, []);
 
-	const cardScreen = 0.005;
+	const cardScreen = 0.00618;
 	const cardWidth = window.innerWidth * cardScreen;
 	const cardHeight = window.innerHeight * cardScreen;
-	const spacing = cardWidth * 1.1;
-	console.log('openproject', openProject);
+	const spacing = cardWidth / 3;
+
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
@@ -271,7 +271,6 @@ const CarouselScene = (props: CarouselSceneProps) => {
 	const { children, cameraX } = props;
 
 	useThree(({ camera }) => {
-		console.log('useTree');
 		camera.position.setX(cameraX);
 	});
 
@@ -297,22 +296,33 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const factor = 1.1;
 
 	return (
-		<mesh position={[position, 0, 0]}>
+		<mesh
+			position={highlighted ? [position, 0, 0] : [position, 0, -5]}
+			rotation={highlighted ? [0, 0, 0] : [0, Math.PI / 2, 0]}
+		>
 			<boxGeometry
 				args={[
 					highlighted ? width * factor : width,
 					highlighted ? height * factor : height,
-					0.025,
+					0.02,
 				]}
 			/>
-			<meshStandardMaterial color="lightblue" opacity={0.8} transparent />
+			<meshStandardMaterial
+				color="lightblue"
+				opacity={highlighted ? 0.9 : 0.2}
+				transparent
+			/>
 
 			<Text
-				position={[0, highlighted ? height * 0.5 : height * 0.45, 0.2]} // Adjust this position to place it above the box
-				fontSize={0.2} // Control the font size
-				color="black" // Set text color
-				anchorX="center" // Center the text horizontally
-				anchorY="top" // Align the text vertically
+				position={[
+					-width / 2,
+					highlighted ? height * 0.5 : height * 0.45,
+					0.2,
+				]}
+				fontSize={0.2}
+				color="black"
+				anchorX="left"
+				anchorY="top"
 			>
 				{title}
 			</Text>
