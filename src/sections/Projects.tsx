@@ -4,7 +4,7 @@ import { XIcon } from '../../assets/svg/XIcon';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { RoundedBox, Text } from '@react-three/drei';
 import { useSpring, a } from '@react-spring/three';
-import { TextureLoader } from 'three';
+import { DoubleSide, TextureLoader } from 'three';
 
 type Project = {
 	Title: string;
@@ -326,8 +326,7 @@ const CarouselScene = (props: CarouselSceneProps) => {
 
 	return (
 		<scene>
-			<ambientLight intensity={0.9} />
-			<directionalLight position={[0, 0, 5]} intensity={0.9} />
+			<ambientLight intensity={3} />
 			<group>{children}</group>
 		</scene>
 	);
@@ -376,7 +375,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 				? Math.PI / 2 // Rotate slightly clockwise
 				: -Math.PI / 2, // Rotate slightly counterclockwise
 		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
-		opacity: highlighted ? 0.7 : 0.1,
+		opacity: highlighted ? 1 : 0.2,
 		config: {
 			tension: 90,
 			friction: 10,
@@ -410,26 +409,28 @@ const CarouselCard = (props: CarouselCardProps) => {
 					color="white"
 					opacity={opacity}
 					transparent
+					side={DoubleSide}
+					depthWrite={false}
 				/>
 			</RoundedBox>
 
 			{/* Adding image as a plane */}
-			<mesh
-				position={[highlighted ? -width / 4.6 : -width / 5.8, 0, 0.03]}
-			>
-				{/* Slightly in front of the box */}
-				<planeGeometry
-					attach="geometry"
-					args={[
-						width * 0.66,
-						(width * 0.66 * texture.image.height) /
-							texture.image.width,
-					]}
-				/>{' '}
-				{/* Updated to planeGeometry */}
-				<meshBasicMaterial attach="material" map={texture} />{' '}
-				{/* Image texture */}
-			</mesh>
+			{highlighted && (
+				<mesh position={[width / 4.6, 0, 0.02]}>
+					{/* Slightly in front of the box */}
+					<planeGeometry
+						attach="geometry"
+						args={[
+							width * 0.66,
+							(width * 0.66 * texture.image.height) /
+								texture.image.width,
+						]}
+					/>{' '}
+					{/* Updated to planeGeometry */}
+					<meshBasicMaterial attach="material" map={texture} />{' '}
+					{/* Image texture */}
+				</mesh>
+			)}
 
 			<Text
 				position={[titleX, titleY, 0.2]}
@@ -455,13 +456,14 @@ const CarouselCard = (props: CarouselCardProps) => {
 			</Text>
 
 			<Text
-				position={[width / 8, 0, 0.2]}
+				position={[titleX, 0, 0.2]}
 				overflowWrap="break-word"
 				fontSize={0.12}
 				color="black"
 				anchorX="left"
 				anchorY="middle"
-				maxWidth={width * 0.38}
+				textAlign="justify"
+				maxWidth={width * 0.36}
 			>
 				{highlighted ? description : ''}
 			</Text>
