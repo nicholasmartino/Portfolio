@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { RoundedBox, Text } from '@react-three/drei';
 import { useSpring, a } from '@react-spring/three';
+import { TextureLoader } from 'three';
 
 type Project = {
 	Title: string;
+	Subtitle: string;
 	Date: Date;
 	Description: string;
 	Image: string;
@@ -32,72 +34,80 @@ enum Stack {
 	R,
 }
 
+const imgPath = (img: string) => `../horizons/assets/img/${img}`;
 const projects: Project[] = [
 	{
 		Title: 'Property Feasibility Estimator',
+		Subtitle: 'Freelance project for a property feasibility calculator.',
 		Date: new Date(2022, 1),
 		Description:
-			'Freelance project for a property feasibility calculator. The app allows users to input property details and get an estimate of the property value. The app uses Mapbox to display the property location.',
-		Image: 'feasibility-estimator.png',
+			'The app allows users to input property details and get an estimate of the property value. The app uses Mapbox to display the property location.',
+		Image: imgPath('feasibility-estimator.png'),
 		Stack: [Stack.VueJS, Stack.MongoDB, Stack.Mapbox],
 	},
 	{
 		Title: 'Typological Design Generator',
+		Subtitle: 'This personal project is an urban development generator.',
 		Date: new Date(2021, 11),
 		Description:
-			'This personal project is an urban development generator. It uses a typological approach to generate urban designs configurations across multiple scales based on parameters of 10 development types: Single-Unit Detached, Bungalow Court, Duplexes, Townhouse, Live/Work, Mini Mid-Rise, Courtyard, Podium Tower, Cascading Tower and Detached Tower. An integrated model estimates a rough (yet customizable) feasibility study. The frontend was developed using [Dash-Deck](https://community.plotly.com/t/initial-release-of-dash-deck-a-library-for-rendering-webgl-3d-maps-with-pydeck-and-deck-gl-in-dash/44528/14) and the whole project is written in Python.',
-		Image: 'typological-design-generator.gif',
+			'It uses a typological approach to generate urban designs configurations across multiple scales based on parameters of 10 development types: Single-Unit Detached, Bungalow Court, Duplexes, Townhouse, Live/Work, Mini Mid-Rise, Courtyard, Podium Tower, Cascading Tower and Detached Tower. An integrated model estimates a rough (yet customizable) feasibility study. The frontend was developed using [Dash-Deck](https://community.plotly.com/t/initial-release-of-dash-deck-a-library-for-rendering-webgl-3d-maps-with-pydeck-and-deck-gl-in-dash/44528/14) and the whole project is written in Python.',
+		Image: imgPath('typological-design-generator.gif'),
 		Stack: [Stack.Python, Stack.Plotly],
 	},
 	{
 		Title: '3D Modelling Portfolio',
-		Date: new Date(2021, 10),
-		Description:
+		Subtitle:
 			'Experimental web app to showcase a 3D modelling portfolio of works that I did back in design school.',
-		Image: 'portfolio-3d-static.gif',
+		Date: new Date(2021, 10),
+		Description: 'a',
+		Image: imgPath('portfolio-3d-static.gif'),
 		Stack: [Stack.ThreeJS],
 		GitHub: 'https://github.com/nicholasmartino/3d-portfolio',
 	},
 	{
 		Title: 'Time Management Dashboard',
-		Date: new Date(2021, 9),
-		Description:
+		Subtitle:
 			'Project that scrapes data from .ics files and summarizes hours of events per calendar.',
-		Image: 'calendar-dashboard.png',
+		Date: new Date(2021, 9),
+		Description: '',
+		Image: imgPath('calendar-dashboard.png'),
 		Stack: [Stack.Python, Stack.Plotly],
 		GitHub: 'https://github.com/nicholasmartino/calendar-dashboard',
 	},
 	{
 		Title: 'Site Divider',
+		Subtitle: 'Freelance project for a site divider.',
 		Date: new Date(2021, 6),
 		Description:
-			'Freelance project for a site divider. The app allows users to input site geometry and parameters and get a subdivided site configuration. The app uses Mapbox to display the site location.',
-		Image: 'site-divider.gif',
+			'The app allows users to input site geometry and parameters and get a subdivided site configuration. The app uses Mapbox to display the site location.',
+		Image: imgPath('site-divider.gif'),
 		Stack: [Stack.VueJS, Stack.Mapbox],
 		GitHub: 'https://github.com/nicholasmartino/site-divider',
 	},
 	{
 		Title: 'Neighborhood Type Sandbox',
+		Subtitle: '',
 		Date: new Date(2021, 8),
-		Description:
-			'Cities are complex systems composed of multiple parts constantly interacting with each other in nonlinear ways. Investigating the physical form urban neighborhoods is one way of better understanding such complexity. Which types of urban neighborhoods can be found when a machine is trained to look for similarities? Where can we find similarities and differences between urban spaces? This collaborative project between the elementslab and the City of Vancouver aimed to answer these questions by applying machine learning methods in an attempt to classify complex patterns into simpler types. Nine neighborhood types were identified based on land use, street network, building form and urban forestry data. A Gaussian Mixture Model algorithm was used to identify neighborhood types of 150x150m tiles.',
-		Image: 'urban-types-sandbox.jpg',
+		Description: `Cities are complex systems composed of multiple parts constantly interacting with each other in nonlinear ways. Investigating the physical form urban neighborhoods is one way of better understanding such complexity. Which types of urban neighborhoods can be found when a machine is trained to look for similarities? Where can we find similarities and differences between urban spaces? \n\nThis collaborative project between the elementslab and the City of Vancouver aimed to answer these questions by applying machine learning methods in an attempt to classify complex patterns into simpler types. Nine neighborhood types were identified based on land use, street network, building form and urban forestry data. A Gaussian Mixture Model algorithm was used to identify neighborhood types of 150x150m tiles.`,
+		Image: imgPath('urban-types-sandbox.jpg'),
 		Stack: [Stack.Python, Stack.Plotly],
 		GitHub: 'https://github.com/nicholasmartino/urban-design-sandbox',
 	},
 	{
 		Title: 'Spatial Network Analysis',
+		Subtitle: '',
 		Date: new Date(2021, 7),
 		Description: '',
-		Image: 'network-reach-analysis.gif',
+		Image: imgPath('network-reach-analysis.gif'),
 		Stack: [Stack.R],
 		GitHub: 'https://github.com/nicholasmartino/geomatics-textbook',
 	},
 	{
 		Title: 'Modelling Walking Patterns',
+		Subtitle: '',
 		Date: new Date(2021, 3),
 		Description: '',
-		Image: 'walking-patterns.png',
+		Image: imgPath('walking-patterns.png'),
 		Stack: [Stack.Python, Stack.Postgres],
 	},
 ].sort((a, b) => b.Date.getTime() - a.Date.getTime());
@@ -163,26 +173,30 @@ export const Projects = () => {
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
-				<Carousel
-					position={openProject}
-					onClose={closeCarousel}
-					setNext={nextProject}
-					setPrevious={previousProject}
-					spacing={spacing}
-				>
-					{projects.map((p, i) => (
-						<CarouselCard
-							key={p.Title + i}
-							position={i * spacing}
-							title={p.Title}
-							description={p.Description}
-							highlighted={i == openProject}
-							width={cardWidth}
-							height={cardHeight}
-							cameraX={openProject * spacing}
-						/>
-					))}
-				</Carousel>
+				<div>
+					<Carousel
+						position={openProject}
+						onClose={closeCarousel}
+						setNext={nextProject}
+						setPrevious={previousProject}
+						spacing={spacing}
+					>
+						{projects.map((p, i) => (
+							<CarouselCard
+								key={p.Title + i}
+								position={i * spacing}
+								title={p.Title}
+								subtitle={p.Subtitle}
+								description={p.Description}
+								image={p.Image}
+								highlighted={i == openProject}
+								width={cardWidth}
+								height={cardHeight}
+								cameraX={openProject * spacing}
+							/>
+						))}
+					</Carousel>
+				</div>
 			)}
 			{projects.map((project: Project, i: number) => (
 				<ProjectCard
@@ -210,11 +224,10 @@ const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 			onClick={clickHandler}
 		>
 			{interact && (
-				<img
-					src={`../horizons/assets/img/${project.Image}`}
+				<Image
+					src={project.Image}
 					alt={project.Title}
-					className={`w-full h-full object-cover rounded-xl opacity-90`}
-					loading="lazy"
+					className="rounded-xl object-cover"
 				/>
 			)}
 			<div className="absolute top-0 z-10 w-full h-full items-center flex flex-col justify-center rounded-xl hover:bg-gray-500 group-hover:bg-opacity-80 text-white transition-colors ease-in-out hover:cursor-pointer">
@@ -237,6 +250,23 @@ const ProjectCard = ({ project, clickHandler, interact }: ProjectCardProps) => {
 				</div>
 			</div>
 		</div>
+	);
+};
+
+type ImageProps = {
+	src: string;
+	alt: string;
+	className?: string;
+};
+
+const Image = ({ src, alt, className }: ImageProps) => {
+	return (
+		<img
+			src={src}
+			alt={alt}
+			className={`w-full h-full opacity-90 ${className}`}
+			loading="lazy"
+		/>
 	);
 };
 
@@ -306,7 +336,9 @@ const CarouselScene = (props: CarouselSceneProps) => {
 type CarouselCardProps = {
 	position: number;
 	title: string;
+	subtitle: string;
 	description: string;
+	image: string;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -317,7 +349,9 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const {
 		position,
 		title,
+		subtitle,
 		description,
+		image,
 		width,
 		height,
 		cameraX,
@@ -351,6 +385,11 @@ const CarouselCard = (props: CarouselCardProps) => {
 		},
 		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
 	});
+
+	const texture = useLoader(TextureLoader, image);
+
+	const titleX = -width / 2;
+	const titleY = highlighted ? height * 0.5 : height * 0.45;
 	return (
 		<a.mesh
 			position-x={posX}
@@ -364,6 +403,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 					highlighted ? height * factor : height,
 					0.02,
 				]}
+				radius={0}
 			>
 				<a.meshStandardMaterial
 					attach="material"
@@ -373,30 +413,55 @@ const CarouselCard = (props: CarouselCardProps) => {
 				/>
 			</RoundedBox>
 
+			{/* Adding image as a plane */}
+			<mesh
+				position={[highlighted ? -width / 4.6 : -width / 5.8, 0, 0.03]}
+			>
+				{/* Slightly in front of the box */}
+				<planeGeometry
+					attach="geometry"
+					args={[
+						width * 0.66,
+						(width * 0.66 * texture.image.height) /
+							texture.image.width,
+					]}
+				/>{' '}
+				{/* Updated to planeGeometry */}
+				<meshBasicMaterial attach="material" map={texture} />{' '}
+				{/* Image texture */}
+			</mesh>
+
 			<Text
-				position={[
-					-width / 2,
-					highlighted ? height * 0.5 : height * 0.45,
-					0.2,
-				]}
+				position={[titleX, titleY, 0.2]}
 				fontSize={0.2}
 				color="black"
 				anchorX="left"
 				anchorY="top"
+				fontWeight={700}
 			>
 				{highlighted ? title : ''}
 			</Text>
 
 			<Text
-				position={[
-					-width / 2,
-					highlighted ? height * 0.3 : height * 0.25,
-					0.2,
-				]}
-				fontSize={0.1}
+				position={[titleX + 0.012, titleY - 0.3, 0.2]}
+				overflowWrap="break-word"
+				fontSize={0.12}
 				color="black"
 				anchorX="left"
 				anchorY="top"
+				maxWidth={width * 0.38}
+			>
+				{highlighted ? subtitle : ''}
+			</Text>
+
+			<Text
+				position={[width / 8, 0, 0.2]}
+				overflowWrap="break-word"
+				fontSize={0.12}
+				color="black"
+				anchorX="left"
+				anchorY="middle"
+				maxWidth={width * 0.38}
 			>
 				{highlighted ? description : ''}
 			</Text>
