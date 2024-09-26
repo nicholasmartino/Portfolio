@@ -50,7 +50,7 @@ const projects: Project[] = [
 		Subtitle: 'This personal project is an urban development generator.',
 		Date: new Date(2021, 11),
 		Description:
-			'It uses a typological approach to generate urban designs configurations across multiple scales based on parameters of 10 development types: Single-Unit Detached, Bungalow Court, Duplexes, Townhouse, Live/Work, Mini Mid-Rise, Courtyard, Podium Tower, Cascading Tower and Detached Tower. An integrated model estimates a rough (yet customizable) feasibility study. The frontend was developed using [Dash-Deck](https://community.plotly.com/t/initial-release-of-dash-deck-a-library-for-rendering-webgl-3d-maps-with-pydeck-and-deck-gl-in-dash/44528/14) and the whole project is written in Python.',
+			'It uses a typological approach to generate urban designs configurations across multiple scales based on parameters of 10 development types: Single-Unit Detached, Bungalow Court, Duplexes, Townhouse, Live/Work, Mini Mid-Rise, Courtyard, Podium Tower, Cascading Tower and Detached Tower. \n\nAn integrated model estimates a rough (yet customizable) feasibility study. The frontend was developed using [Dash-Deck](https://community.plotly.com/t/initial-release-of-dash-deck-a-library-for-rendering-webgl-3d-maps-with-pydeck-and-deck-gl-in-dash/44528/14) and the whole project is written in Python.',
 		Image: imgPath('typological-design-generator.gif'),
 		Stack: [Stack.Python, Stack.Plotly],
 	},
@@ -152,9 +152,9 @@ export const Projects = () => {
 	}, []);
 
 	const getCardDimensions = () => ({
-		width: window.innerWidth * 0.00618,
-		height: window.innerHeight * 0.00618,
-		spacing: (window.innerWidth * 0.00618) / 3,
+		cardWidth: window.innerWidth * 0.00618,
+		cardHeight: window.innerHeight * 0.00618,
+		spacing: (window.innerWidth * 0.00618) / 10,
 	});
 
 	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
@@ -168,7 +168,7 @@ export const Projects = () => {
 		return () => window.removeEventListener('resize', handleResize);
 	}, []);
 
-	const { width: cardWidth, height: cardHeight, spacing } = cardDimensions;
+	const { cardWidth, cardHeight, spacing } = cardDimensions;
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
@@ -356,8 +356,8 @@ const CarouselCard = (props: CarouselCardProps) => {
 		cameraX,
 		highlighted,
 	} = props;
-	const factor = 1.1;
 	const phi = 1.618; // Golden ratio
+	const factor = 1.1;
 
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
@@ -366,20 +366,20 @@ const CarouselCard = (props: CarouselCardProps) => {
 		posX: highlighted
 			? position
 			: position < cameraX
-				? position - width / phi
-				: position + width / phi, // Move to the center when highlighted
+				? position - width / 1.2
+				: position + width / 1.2, // Move to the center when highlighted
 		posZ: highlighted ? 0 : -5, // Move forward when highlighted
 		rotY: highlighted
 			? 0 // No rotation for the highlighted card (facing forward)
 			: position < cameraX
-				? Math.PI / 2 // Rotate slightly clockwise
-				: -Math.PI / 2, // Rotate slightly counterclockwise
-		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
+				? Math.PI / phi // Rotate slightly clockwise
+				: -Math.PI / phi, // Rotate slightly counterclockwise
+		scale: highlighted ? 1 : 0.9, // Scale up when highlighted
 		opacity: highlighted ? 1 : 0.2,
 		config: {
 			tension: 90,
-			friction: 10,
-			mass: 0.1, // Adjust for smoothness
+			friction: 15,
+			mass: 0.01, // Adjust for smoothness
 			easing: customEase, // Apply custom easing function
 		},
 		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
