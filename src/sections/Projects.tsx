@@ -5,6 +5,7 @@ import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { RoundedBox, Text } from '@react-three/drei';
 import { useSpring, a } from '@react-spring/three';
 import { DoubleSide, TextureLoader } from 'three';
+import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 
 type Project = {
 	Title: string;
@@ -152,9 +153,9 @@ export const Projects = () => {
 	}, []);
 
 	const getCardDimensions = () => ({
-		cardWidth: window.innerWidth * 0.00618,
-		cardHeight: window.innerHeight * 0.00618,
-		spacing: (window.innerWidth * 0.00618) / 10,
+		cardWidth: window.innerWidth * (0.003 * window.devicePixelRatio),
+		cardHeight: window.innerHeight * (0.004 * window.devicePixelRatio),
+		spacing: (window.innerWidth * (0.003 * window.devicePixelRatio)) / 10,
 	});
 
 	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
@@ -307,6 +308,14 @@ const Carousel = (props: CarouselProps) => {
 				<CarouselScene cameraX={position * spacing}>
 					{children}
 				</CarouselScene>
+				<EffectComposer>
+					<Bloom
+						luminanceThreshold={0}
+						luminanceSmoothing={0.9}
+						height={300}
+					/>
+					<Vignette eskil={false} offset={0.1} darkness={1.1} />
+				</EffectComposer>
 			</Canvas>
 		</div>
 	);
@@ -326,7 +335,9 @@ const CarouselScene = (props: CarouselSceneProps) => {
 
 	return (
 		<scene>
-			<ambientLight intensity={3} />
+			<ambientLight intensity={0.2} />
+			<directionalLight intensity={5} position={[10, 10, 10]} />
+			<pointLight intensity={5} position={[10, 10, 10]} />
 			<group>{children}</group>
 		</scene>
 	);
@@ -390,83 +401,104 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const titleX = -width / 2;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
 	return (
-		<a.mesh
-			position-x={posX}
-			position-z={posZ}
-			rotation-y={rotY}
-			scale={scale}
-		>
+		<>
 			<RoundedBox
-				args={[
-					highlighted ? width * factor : width,
-					highlighted ? height * factor : height,
-					0.02,
-				]}
-				radius={0}
+				args={[width * 3, 0.01, 0.01]}
+				radius={0.01}
+				position={[0, -height * 0.7, 0]}
 			>
 				<a.meshStandardMaterial
 					attach="material"
-					color="white"
-					opacity={opacity}
+					color="cyan"
+					opacity={0.5}
 					transparent
 					side={DoubleSide}
 					depthWrite={false}
 				/>
 			</RoundedBox>
-
-			{/* Adding image as a plane */}
-			{highlighted && (
-				<mesh position={[width / 4.6, 0, 0.02]}>
-					{/* Slightly in front of the box */}
-					<planeGeometry
-						attach="geometry"
-						args={[
-							width * 0.66,
-							(width * 0.66 * texture.image.height) /
-								texture.image.width,
-						]}
-					/>{' '}
-					{/* Updated to planeGeometry */}
-					<meshBasicMaterial attach="material" map={texture} />{' '}
-					{/* Image texture */}
-				</mesh>
-			)}
-
-			<Text
-				position={[titleX, titleY, 0.2]}
-				fontSize={0.2}
-				color="black"
-				anchorX="left"
-				anchorY="top"
-				fontWeight={700}
+			<a.mesh
+				position-x={posX}
+				position-z={posZ}
+				rotation-y={rotY}
+				scale={scale}
 			>
-				{highlighted ? title : ''}
-			</Text>
+				<RoundedBox
+					args={[
+						highlighted ? width * factor : width,
+						highlighted ? height * factor : height,
+						0.01,
+					]}
+					radius={0.05}
+				>
+					<a.meshStandardMaterial
+						attach="material"
+						color="black"
+						opacity={0.5}
+						transparent
+						side={DoubleSide}
+						depthWrite={false}
+					/>
+				</RoundedBox>
 
-			<Text
-				position={[titleX + 0.012, titleY - 0.3, 0.2]}
-				overflowWrap="break-word"
-				fontSize={0.12}
-				color="black"
-				anchorX="left"
-				anchorY="top"
-				maxWidth={width * 0.38}
-			>
-				{highlighted ? subtitle : ''}
-			</Text>
+				{/* Adding image as a plane */}
+				{highlighted && (
+					<>
+						<mesh position={[width / 4.6, 0, 0.02]}>
+							{/* Slightly in front of the box */}
+							<planeGeometry
+								attach="geometry"
+								args={[
+									width * 0.66,
+									(width * 0.66 * texture.image.height) /
+										texture.image.width,
+								]}
+							/>{' '}
+							{/* Updated to planeGeometry */}
+							<meshBasicMaterial
+								attach="material"
+								map={texture}
+							/>{' '}
+							{/* Image texture */}
+						</mesh>
+					</>
+				)}
 
-			<Text
-				position={[titleX, 0, 0.2]}
-				overflowWrap="break-word"
-				fontSize={0.12}
-				color="black"
-				anchorX="left"
-				anchorY="middle"
-				textAlign="justify"
-				maxWidth={width * 0.36}
-			>
-				{highlighted ? description : ''}
-			</Text>
-		</a.mesh>
+				<Text
+					position={[titleX, titleY, 0.2]}
+					fontSize={0.2}
+					color="white"
+					anchorX="left"
+					anchorY="top"
+					fontWeight={700}
+				>
+					{highlighted ? title : ''}
+				</Text>
+
+				<Text
+					position={[titleX + 0.012, titleY - 0.3, 0.2]}
+					overflowWrap="break-word"
+					fontSize={0.12}
+					color="white"
+					anchorX="left"
+					anchorY="top"
+					maxWidth={width * 0.38}
+				>
+					{highlighted ? subtitle : ''}
+				</Text>
+
+				<Text
+					position={[titleX, 0, 0.2]}
+					overflowWrap="break-word"
+					fontSize={0.1}
+					color="lightgray"
+					anchorX="left"
+					anchorY="middle"
+					textAlign="justify"
+					maxWidth={width * 0.36}
+				>
+					{highlighted ? description : ''}
+				</Text>
+			</a.mesh>
+		</>
 	);
 };
