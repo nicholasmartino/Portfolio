@@ -11,6 +11,7 @@ import {
 	Shape,
 	ShapeGeometry,
 	EdgesGeometry,
+	Mesh,
 } from 'three';
 
 type Project = {
@@ -346,7 +347,14 @@ const CarouselScene = (props: CarouselSceneProps) => {
 	);
 };
 
-function RoundedOutline({ width, height }: { width: number; height: number }) {
+const RoundedOutline = ({
+	width,
+	height,
+}: {
+	width: number;
+	height: number;
+}) => {
+	const shapeRef = useRef<Mesh>(null);
 	const lineRef = useRef<LineSegments>(null);
 
 	// Create a rounded rectangle shape with typed parameters
@@ -378,18 +386,28 @@ function RoundedOutline({ width, height }: { width: number; height: number }) {
 	};
 
 	// Define dimensions for the rounded rectangle
-	const shape: Shape = createRoundedRectShape(width, height, 0.5);
+	const shape: Shape = createRoundedRectShape(width, height, 0.15);
 
 	// Use the edges of the geometry to create an outline
 	const geometry: ShapeGeometry = new ShapeGeometry(shape);
 	const edges: EdgesGeometry = new EdgesGeometry(geometry);
 
 	return (
-		<lineSegments ref={lineRef} geometry={edges}>
-			<lineBasicMaterial color="darkgray" />
-		</lineSegments>
+		<>
+			<mesh ref={shapeRef} geometry={geometry}>
+				<meshStandardMaterial
+					color="white"
+					attach="material"
+					opacity={0.8}
+					transparent
+				/>
+			</mesh>
+			<lineSegments ref={lineRef} geometry={edges}>
+				<lineBasicMaterial color="darkgray" />
+			</lineSegments>
+		</>
 	);
-}
+};
 
 type CarouselCardProps = {
 	position: number;
@@ -453,27 +471,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 			rotation-y={rotY}
 			scale={scale}
 		>
-			{highlighted && (
-				<RoundedOutline width={width * 1.1} height={height * 1.1} />
-			)}
-
-			{!highlighted && (
-				<Box
-					args={[
-						highlighted ? width * 1.1 : width,
-						highlighted ? height * 1.1 : height,
-						0.01,
-					]}
-				>
-					<meshStandardMaterial
-						attach="material"
-						color="white"
-						opacity={0.1}
-						transparent
-						side={DoubleSide}
-					/>
-				</Box>
-			)}
+			<RoundedOutline width={width * 1.1} height={height * 1.1} />
 
 			{/* Adding image as a plane */}
 			{highlighted && (
@@ -501,7 +499,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 			<Text
 				position={[titleX, titleY, 0.2]}
 				fontSize={0.2}
-				color="darkgray"
+				color="#333333"
 				anchorX="left"
 				anchorY="top"
 				fontWeight={700}
@@ -513,7 +511,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 				position={[titleX + 0.012, titleY - 0.3, 0.2]}
 				overflowWrap="break-word"
 				fontSize={0.12}
-				color="darkgray"
+				color="#333333"
 				anchorX="left"
 				anchorY="top"
 				maxWidth={width * 0.38}
@@ -525,7 +523,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 				position={[titleX, 0, 0.2]}
 				overflowWrap="break-word"
 				fontSize={0.1}
-				color="darkgray"
+				color="#333333"
 				anchorX="left"
 				anchorY="middle"
 				textAlign="left"
