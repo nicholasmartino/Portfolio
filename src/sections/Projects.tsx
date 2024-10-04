@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
-import { RoundedBox, Text } from '@react-three/drei';
+import { Box, Text } from '@react-three/drei';
 import { useSpring, a } from '@react-spring/three';
-import { DoubleSide, TextureLoader } from 'three';
-import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
+import {
+	DoubleSide,
+	TextureLoader,
+	LineSegments,
+	Shape,
+	ShapeGeometry,
+	EdgesGeometry,
+} from 'three';
 
 type Project = {
 	Title: string;
@@ -152,11 +158,16 @@ export const Projects = () => {
 		};
 	}, []);
 
-	const getCardDimensions = () => ({
-		cardWidth: window.innerWidth * (0.003 * window.devicePixelRatio),
-		cardHeight: window.innerHeight * (0.004 * window.devicePixelRatio),
-		spacing: (window.innerWidth * (0.003 * window.devicePixelRatio)) / 10,
-	});
+	const getCardDimensions = () => {
+		const factor = 0.0033;
+		const height = window.innerHeight * (factor * window.devicePixelRatio);
+		return {
+			cardHeight: height,
+			cardWidth: window.innerWidth * factor * window.devicePixelRatio,
+			spacing:
+				(window.innerWidth * (factor * window.devicePixelRatio)) / 33,
+		};
+	};
 
 	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
 
@@ -308,14 +319,6 @@ const Carousel = (props: CarouselProps) => {
 				<CarouselScene cameraX={position * spacing}>
 					{children}
 				</CarouselScene>
-				<EffectComposer>
-					<Bloom
-						luminanceThreshold={0}
-						luminanceSmoothing={0.9}
-						height={300}
-					/>
-					<Vignette eskil={false} offset={0.1} darkness={1.1} />
-				</EffectComposer>
 			</Canvas>
 		</div>
 	);
@@ -343,6 +346,51 @@ const CarouselScene = (props: CarouselSceneProps) => {
 	);
 };
 
+function RoundedOutline({ width, height }: { width: number; height: number }) {
+	const lineRef = useRef<LineSegments>(null);
+
+	// Create a rounded rectangle shape with typed parameters
+	const createRoundedRectShape = (
+		width: number,
+		height: number,
+		radius: number
+	): Shape => {
+		const shape = new Shape();
+		const x = -width / 2;
+		const y = -height / 2;
+
+		shape.moveTo(x + radius, y);
+		shape.lineTo(x + width - radius, y);
+		shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+		shape.lineTo(x + width, y + height - radius);
+		shape.quadraticCurveTo(
+			x + width,
+			y + height,
+			x + width - radius,
+			y + height
+		);
+		shape.lineTo(x + radius, y + height);
+		shape.quadraticCurveTo(x, y + height, x, y + height - radius);
+		shape.lineTo(x, y + radius);
+		shape.quadraticCurveTo(x, y, x + radius, y);
+
+		return shape;
+	};
+
+	// Define dimensions for the rounded rectangle
+	const shape: Shape = createRoundedRectShape(width, height, 0.5);
+
+	// Use the edges of the geometry to create an outline
+	const geometry: ShapeGeometry = new ShapeGeometry(shape);
+	const edges: EdgesGeometry = new EdgesGeometry(geometry);
+
+	return (
+		<lineSegments ref={lineRef} geometry={edges}>
+			<lineBasicMaterial color="darkgray" />
+		</lineSegments>
+	);
+}
+
 type CarouselCardProps = {
 	position: number;
 	title: string;
@@ -367,8 +415,6 @@ const CarouselCard = (props: CarouselCardProps) => {
 		cameraX,
 		highlighted,
 	} = props;
-	const phi = 1.618; // Golden ratio
-	const factor = 1.1;
 
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
@@ -377,15 +423,15 @@ const CarouselCard = (props: CarouselCardProps) => {
 		posX: highlighted
 			? position
 			: position < cameraX
-				? position - width / 1.2
-				: position + width / 1.2, // Move to the center when highlighted
+				? position - width * 2
+				: position + width / 1, // Move to the center when highlighted
 		posZ: highlighted ? 0 : -5, // Move forward when highlighted
 		rotY: highlighted
 			? 0 // No rotation for the highlighted card (facing forward)
 			: position < cameraX
-				? Math.PI / phi // Rotate slightly clockwise
-				: -Math.PI / phi, // Rotate slightly counterclockwise
-		scale: highlighted ? 1 : 0.9, // Scale up when highlighted
+				? 0 // Rotate slightly clockwise
+				: -Math.PI / 1.5, // Rotate slightly counterclockwise
+		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
 		opacity: highlighted ? 1 : 0.2,
 		config: {
 			tension: 90,
@@ -401,104 +447,92 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const titleX = -width / 2;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
 	return (
-		<>
-			<RoundedBox
-				args={[width * 3, 0.01, 0.01]}
-				radius={0.01}
-				position={[0, -height * 0.7, 0]}
-			>
-				<a.meshStandardMaterial
-					attach="material"
-					color="cyan"
-					opacity={0.5}
-					transparent
-					side={DoubleSide}
-					depthWrite={false}
-				/>
-			</RoundedBox>
-			<a.mesh
-				position-x={posX}
-				position-z={posZ}
-				rotation-y={rotY}
-				scale={scale}
-			>
-				<RoundedBox
+		<a.mesh
+			position-x={posX}
+			position-z={posZ}
+			rotation-y={rotY}
+			scale={scale}
+		>
+			{highlighted && (
+				<RoundedOutline width={width * 1.1} height={height * 1.1} />
+			)}
+
+			{!highlighted && (
+				<Box
 					args={[
-						highlighted ? width * factor : width,
-						highlighted ? height * factor : height,
+						highlighted ? width * 1.1 : width,
+						highlighted ? height * 1.1 : height,
 						0.01,
 					]}
-					radius={0.05}
 				>
-					<a.meshStandardMaterial
+					<meshStandardMaterial
 						attach="material"
-						color="black"
-						opacity={0.5}
+						color="white"
+						opacity={0.1}
 						transparent
 						side={DoubleSide}
-						depthWrite={false}
 					/>
-				</RoundedBox>
+				</Box>
+			)}
 
-				{/* Adding image as a plane */}
-				{highlighted && (
-					<>
-						<mesh position={[width / 4.6, 0, 0.02]}>
-							{/* Slightly in front of the box */}
-							<planeGeometry
-								attach="geometry"
-								args={[
-									width * 0.66,
-									(width * 0.66 * texture.image.height) /
-										texture.image.width,
-								]}
-							/>{' '}
-							{/* Updated to planeGeometry */}
-							<meshBasicMaterial
-								attach="material"
-								map={texture}
-							/>{' '}
-							{/* Image texture */}
-						</mesh>
-					</>
-				)}
+			{/* Adding image as a plane */}
+			{highlighted && (
+				<>
+					<mesh position={[width / 4.6, 0, 0.02]}>
+						{/* Slightly in front of the box */}
+						<planeGeometry
+							attach="geometry"
+							args={[
+								width * 0.66,
+								(width * 0.66 * texture.image.height) /
+									texture.image.width,
+							]}
+						/>{' '}
+						{/* Updated to planeGeometry */}
+						<meshBasicMaterial
+							attach="material"
+							map={texture}
+						/>{' '}
+						{/* Image texture */}
+					</mesh>
+				</>
+			)}
 
-				<Text
-					position={[titleX, titleY, 0.2]}
-					fontSize={0.2}
-					color="white"
-					anchorX="left"
-					anchorY="top"
-					fontWeight={700}
-				>
-					{highlighted ? title : ''}
-				</Text>
+			<Text
+				position={[titleX, titleY, 0.2]}
+				fontSize={0.2}
+				color="darkgray"
+				anchorX="left"
+				anchorY="top"
+				fontWeight={700}
+			>
+				{highlighted ? title : ''}
+			</Text>
 
-				<Text
-					position={[titleX + 0.012, titleY - 0.3, 0.2]}
-					overflowWrap="break-word"
-					fontSize={0.12}
-					color="white"
-					anchorX="left"
-					anchorY="top"
-					maxWidth={width * 0.38}
-				>
-					{highlighted ? subtitle : ''}
-				</Text>
+			<Text
+				position={[titleX + 0.012, titleY - 0.3, 0.2]}
+				overflowWrap="break-word"
+				fontSize={0.12}
+				color="darkgray"
+				anchorX="left"
+				anchorY="top"
+				maxWidth={width * 0.38}
+			>
+				{highlighted ? subtitle : ''}
+			</Text>
 
-				<Text
-					position={[titleX, 0, 0.2]}
-					overflowWrap="break-word"
-					fontSize={0.1}
-					color="lightgray"
-					anchorX="left"
-					anchorY="middle"
-					textAlign="justify"
-					maxWidth={width * 0.36}
-				>
-					{highlighted ? description : ''}
-				</Text>
-			</a.mesh>
-		</>
+			<Text
+				position={[titleX, 0, 0.2]}
+				overflowWrap="break-word"
+				fontSize={0.1}
+				color="darkgray"
+				anchorX="left"
+				anchorY="middle"
+				textAlign="left"
+				maxWidth={width * 0.36}
+			>
+				{highlighted ? description : ''}
+			</Text>
+		</a.mesh>
 	);
 };
