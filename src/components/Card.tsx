@@ -1,7 +1,7 @@
 type CardProps = {
 	title: string;
 	image: string;
-	date: Date;
+	date: [Date, Date];
 	children: React.ReactNode;
 	clickHandler: () => void;
 	interact?: boolean;
@@ -9,6 +9,15 @@ type CardProps = {
 
 export const Card = (props: CardProps) => {
 	const { title, image, date, children, clickHandler, interact } = props;
+
+	const formatDate = (date: [Date, Date]) => {
+		return `${date[0].toLocaleString('default', {
+			month: 'long',
+		})}, ${date[0].getFullYear()} - ${date[1].toLocaleString('default', {
+			month: 'long',
+		})}, ${date[1].getFullYear()}`;
+	};
+
 	return (
 		<div
 			key={title}
@@ -27,10 +36,7 @@ export const Card = (props: CardProps) => {
 					{title}
 				</h1>
 				<p className="flex items-start group-hover:opacity-100 opacity-0 transition-opacity ease-in-out">
-					{date.toLocaleString('default', {
-						month: 'long',
-					})}
-					, {date.getFullYear()}
+					{formatDate(date)}
 				</p>
 				<div className="mt-2">{children}</div>
 			</div>
