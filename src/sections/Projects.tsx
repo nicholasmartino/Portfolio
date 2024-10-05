@@ -443,7 +443,7 @@ const CarouselCard = (props: CarouselCardProps) => {
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
 	// Create animated springs for position, rotation, and scale
-	const { posX, posZ, rotY, scale, opacity } = useSpring({
+	const { posX, posZ, rotY, scale } = useSpring({
 		posX: highlighted
 			? position
 			: position < cameraX
