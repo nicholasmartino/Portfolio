@@ -1,5 +1,5 @@
 import { a, useSpring } from '@react-spring/three';
-import { Text } from '@react-three/drei';
+import { Text, useVideoTexture } from '@react-three/drei';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import {
@@ -171,8 +171,8 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		posX: highlighted
 			? position
 			: position < cameraX
-				? (position - width * 2) / window.devicePixelRatio
-				: (position + width * 1.2) / window.devicePixelRatio, // Move to the center when highlighted
+				? position - width * 2
+				: (position + width * 2) / window.devicePixelRatio, // Move to the center when highlighted
 		posZ: highlighted ? 0 : -5, // Move forward when highlighted
 		rotY: highlighted
 			? 0 // No rotation for the highlighted card (facing forward)
@@ -190,7 +190,9 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
 	});
 
-	const texture = useLoader(TextureLoader, image);
+	const texture = image.endsWith('.mp4')
+		? useVideoTexture(image)
+		: useLoader(TextureLoader, image);
 
 	const titleX = -width / 2;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
@@ -264,9 +266,13 @@ const CarouselCardText = (props: CarouselCardTextProps) => {
 			</Text>
 
 			<Text
-				position={[titleX + 0.012, titleY - 0.3, 0.2]}
+				position={[
+					titleX + 0.012,
+					titleY - 0.25 * window.devicePixelRatio,
+					0.2,
+				]}
 				overflowWrap="break-word"
-				fontSize={0.1 * window.devicePixelRatio}
+				fontSize={0.08 * window.devicePixelRatio}
 				color="#77777"
 				anchorX="left"
 				anchorY="top"

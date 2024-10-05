@@ -10,6 +10,7 @@ export type Project = {
 };
 
 enum Stack {
+	CSharp,
 	React,
 	Next,
 	Typescript,
@@ -29,6 +30,24 @@ enum Stack {
 const imgPath = (img: string) => `../horizons/assets/img/${img}`;
 
 export const projects: Project[] = [
+	{
+		Title: 'Branch 3D',
+		Subtitle: 'Structural analysis software',
+		Date: new Date(2024, 1),
+		Description: '',
+		Image: 'https://video.wixstatic.com/video/f23e0a_9acf635eb9c0460eab0f515bd888c6ba/360p/mp4/file.mp4',
+		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
+		GitHub: '',
+	},
+	{
+		Title: 'Intelligent City',
+		Subtitle: 'Intelligent city',
+		Date: new Date(2022, 4),
+		Description: '',
+		Image: 'https://intelligent-city.com/wp-content/uploads/2020/11/Intelligent-City-PROCESS_top_HD-2.mp4',
+		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
+		GitHub: '',
+	},
 	{
 		Title: 'Property Feasibility Estimator',
 		Subtitle:

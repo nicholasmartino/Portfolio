@@ -45,12 +45,25 @@ type ImageProps = {
 };
 
 const Image = ({ src, alt, className }: ImageProps) => {
-	return (
-		<img
-			src={src}
-			alt={alt}
-			className={`w-full h-full opacity-90 ${className}`}
-			loading="lazy"
-		/>
-	);
+	if (src.endsWith('.mp4')) {
+		return (
+			<video
+				src={src}
+				className={`w-full h-full opacity-90 ${className}`}
+				autoPlay
+				loop
+				muted
+				playsInline
+			/>
+		);
+	} else {
+		return (
+			<img
+				src={src}
+				alt={alt}
+				className={`w-full h-full opacity-90 ${className}`}
+				loading="lazy"
+			/>
+		);
+	}
 };
