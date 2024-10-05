@@ -34,20 +34,21 @@ export const projects: Project[] = [
 		Title: 'Branch 3D',
 		Subtitle: 'Structural design, analysis and documentation software',
 		Date: [new Date(2023, 7), new Date(Date.now())] as [Date, Date],
-		Description: '',
+		Description:
+			'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler, a structural analysis engine, and a drawing generator.',
 		Image: 'https://video.wixstatic.com/video/f23e0a_9acf635eb9c0460eab0f515bd888c6ba/360p/mp4/file.mp4',
 		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
-		GitHub: '',
+		GitHub: 'https://github.com/nicholasmartino-branch',
 	},
 	{
 		Title: 'Intelligent City',
 		Subtitle: 'Architectural design and fabrication software',
 		Date: [new Date(2022, 4), new Date(2023, 6)] as [Date, Date],
 		Description:
-			'The housing market requires a new approach to design and construction. \n\nAt Intelligent City, I worked on a software suite to streamline design and documentation for prefabricated and modular homes. This included a 3D modelling tool to assess project feasibility, generate building components, and create construction documentation. The software also generates machine-readable fabrication drawings for CNC and robotic fabrication.',
+			'The housing market requires a new approach to design and construction. \n\nAt Intelligent City, I worked on Delta, a software suite to streamline design and documentation for prefabricated and modular homes. This included a 3D modelling tool to assess project feasibility, generate building components, and create construction documentation. The software also generates machine-readable fabrication drawings for CNC and robotic fabrication.',
 		Image: 'https://intelligent-city.com/wp-content/uploads/2020/11/Intelligent-City-PROCESS_top_HD-2.mp4',
 		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
-		GitHub: '',
+		GitHub: 'https://github.com/nicholasmartino-ic',
 	},
 	{
 		Title: 'Property Feasibility Estimator',
