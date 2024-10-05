@@ -38,7 +38,7 @@ export const projects: Project[] = [
 			'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler, a structural analysis engine, and a drawing generator.',
 		Image: 'https://video.wixstatic.com/video/f23e0a_9acf635eb9c0460eab0f515bd888c6ba/360p/mp4/file.mp4',
 		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
-		GitHub: 'https://github.com/nicholasmartino-branch',
+		Link: 'https://branch3d.com/',
 	},
 	{
 		Title: 'Intelligent City',
@@ -48,6 +48,7 @@ export const projects: Project[] = [
 			'The housing market requires a new approach to design and construction. \n\nAt Intelligent City, I worked on Delta, a software suite to streamline design and documentation for prefabricated and modular homes. This included a 3D modelling tool to assess project feasibility, generate building components, and create construction documentation. The software also generates machine-readable fabrication drawings for CNC and robotic fabrication.',
 		Image: 'https://intelligent-city.com/wp-content/uploads/2020/11/Intelligent-City-PROCESS_top_HD-2.mp4',
 		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
+		Link: 'https://intelligent-city.com/',
 		GitHub: 'https://github.com/nicholasmartino-ic',
 	},
 	{
@@ -58,6 +59,8 @@ export const projects: Project[] = [
 			'Property investors and developers often need a fast, reliable way to estimate property value based on specific parameters. \n\nI developed this app as a freelance projectto help users input key property details and get a reliable estimate of the property’s value. It includes Mapbox integration to easily visualize property locations, providing a smooth and interactive user experience for real estate analysis.',
 		Image: imgPath('feasibility-estimator.png'),
 		Stack: [Stack.VueJS, Stack.MongoDB, Stack.Mapbox],
+		Link: 'https://nicholasmartino.github.io/krahn-gis-app/',
+		GitHub: 'https://github.com/nicholasmartino/krahn-gis-app',
 	},
 	{
 		Title: 'Typological Design Generator',
@@ -77,6 +80,7 @@ export const projects: Project[] = [
 			'Design professionals often need a visually engaging way to showcase their work. \n\nI built this web app to showcase 3D models I created during my time in design school. Using Three.js, I designed an immersive gallery to bring these models to life, highlighting my early work and design exploration.',
 		Image: imgPath('portfolio-3d-static.gif'),
 		Stack: [Stack.ThreeJS],
+		Link: 'https://nicholasmartino.github.io/3d-portfolio/',
 		GitHub: 'https://github.com/nicholasmartino/3d-portfolio',
 	},
 	{
@@ -97,6 +101,7 @@ export const projects: Project[] = [
 			'Site planners often need quick, automated solutions for subdividing large plots based on specific regulations and parameters. \n\nI created this app to help users quickly subdivide sites based on their geometry and specific parameters. The integration with Mapbox makes it easy to visualize the subdivided plots in real-world locations.',
 		Image: imgPath('site-divider.gif'),
 		Stack: [Stack.VueJS, Stack.Mapbox],
+		Link: 'https://nicholasmartino.github.io/site-divider/',
 		GitHub: 'https://github.com/nicholasmartino/site-divider',
 	},
 	{
@@ -119,6 +124,7 @@ export const projects: Project[] = [
 			'Understanding how urban spaces connect can reveal valuable insights for city planning and infrastructure development. \n\nI explored how well-connected urban spaces are by analyzing spatial networks using R. The project focused on visualizing the reach of urban networks, revealing how different areas are linked or isolated.',
 		Image: imgPath('network-reach-analysis.gif'),
 		Stack: [Stack.R],
+		Link: 'https://www.opengeomatics.ca/network-analysis.html',
 		GitHub: 'https://github.com/nicholasmartino/geomatics-textbook',
 	},
 	{
@@ -129,5 +135,6 @@ export const projects: Project[] = [
 			'Urban designers and planners need a better understanding of how pedestrians interact with city layouts to create more walkable and livable environments. \n\nThis project models how pedestrians navigate urban spaces, analyzing their movement patterns. Built with Python and PostgreSQL, it aims to shed light on how the design of public spaces impacts walking behavior, offering insights for improving walkability in cities.',
 		Image: imgPath('walking-patterns.png'),
 		Stack: [Stack.Python, Stack.Postgres],
+		Link: 'https://dl.acm.org/doi/abs/10.5555/3390098.3390117',
 	},
 ].sort((a, b) => b.Date[1].getTime() - a.Date[1].getTime());

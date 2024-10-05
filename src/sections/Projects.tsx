@@ -1,3 +1,4 @@
+import { Link } from '@mui/icons-material';
 import { useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
@@ -106,12 +107,30 @@ export const Projects = () => {
 					clickHandler={() => openCarousel(i)}
 					interact={openProject == undefined}
 				>
-					{project.GitHub && (
-						<GitHubIcon
-							className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
-							onClick={() => window.open(project.GitHub)}
-						/>
-					)}
+					<div className="flex gap-2">
+						{project.Link && (
+							<Link
+								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+								onClick={(
+									e: React.MouseEvent<SVGSVGElement>
+								) => {
+									e.stopPropagation();
+									window.open(project.Link);
+								}}
+							/>
+						)}
+						{project.GitHub && (
+							<GitHubIcon
+								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+								onClick={(
+									e: React.MouseEvent<SVGSVGElement>
+								) => {
+									e.stopPropagation();
+									window.open(project.GitHub);
+								}}
+							/>
+						)}
+					</div>
 				</Card>
 			))}
 		</div>
