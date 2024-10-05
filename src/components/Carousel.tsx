@@ -171,8 +171,8 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		posX: highlighted
 			? position
 			: position < cameraX
-				? position - width * 2
-				: position + width / 1, // Move to the center when highlighted
+				? (position - width * 2) / window.devicePixelRatio
+				: (position + width * 1.2) / window.devicePixelRatio, // Move to the center when highlighted
 		posZ: highlighted ? 0 : -5, // Move forward when highlighted
 		rotY: highlighted
 			? 0 // No rotation for the highlighted card (facing forward)

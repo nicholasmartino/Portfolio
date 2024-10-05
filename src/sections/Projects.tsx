@@ -11,10 +11,12 @@ export const Projects = () => {
 
 	const openCarousel = (i: number) => {
 		setOpenProject(i);
+		document.body.classList.add('overflow-hidden');
 	};
 
 	const closeCarousel = () => {
 		setOpenProject(undefined);
+		document.body.classList.remove('overflow-hidden');
 	};
 
 	const nextProject = () => {
