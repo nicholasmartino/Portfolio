@@ -27,8 +27,6 @@ enum Stack {
 	R,
 }
 
-const imgPath = (img: string) => `../portfolio/assets/img/${img}`;
-
 export const projects: Project[] = [
 	{
 		Title: 'Branch 3D',
@@ -57,7 +55,7 @@ export const projects: Project[] = [
 		Date: [new Date(2021, 3), new Date(2022, 3)] as [Date, Date],
 		Description:
 			'Property investors and developers often need a fast, reliable way to estimate property value based on specific parameters. \n\nI developed this app as a freelance projectto help users input key property details and get a reliable estimate of the property’s value. It includes Mapbox integration to easily visualize property locations, providing a smooth and interactive user experience for real estate analysis.',
-		Image: imgPath('feasibility-estimator.png'),
+		Image: 'https://lh3.googleusercontent.com/d/1F0HTbit9548bgeCbi4S3-zUt-HrIij8c', // feasibility-estimator.png
 		Stack: [Stack.VueJS, Stack.MongoDB, Stack.Mapbox],
 		Link: 'https://nicholasmartino.github.io/krahn-gis-app/',
 		GitHub: 'https://github.com/nicholasmartino/krahn-gis-app',
@@ -69,7 +67,7 @@ export const projects: Project[] = [
 		Date: [new Date(2021, 1), new Date(2021, 11)] as [Date, Date],
 		Description:
 			'Urban designers need tools to explore multiple design scenarios efficiently across different development types. \n\nThis tool generates urban design layouts by using parameters from 10 different development types (like townhouses, mid-rises, and towers). It’s built to streamline the design process and includes a customizable feasibility study feature. I used Python and Plotly’s Dash-Deck to create 3D visualizations for an intuitive, engaging interface.',
-		Image: imgPath('typological-design-generator.gif'),
+		Image: 'https://lh3.googleusercontent.com/d/1F0Rrfxt2XYKiXqzsTQo7kbfYetiqAgzl', // typological-design-generator.gif
 		Stack: [Stack.Python, Stack.Plotly],
 	},
 	{
@@ -78,7 +76,7 @@ export const projects: Project[] = [
 		Date: [new Date(2022, 1), new Date(2022, 2)] as [Date, Date],
 		Description:
 			'Design professionals often need a visually engaging way to showcase their work. \n\nI built this web app to showcase 3D models I created during my time in design school. Using Three.js, I designed an immersive gallery to bring these models to life, highlighting my early work and design exploration.',
-		Image: imgPath('portfolio-3d-static.gif'),
+		Image: 'https://lh3.googleusercontent.com/d/1ExmlAuKpG2fKyilg3kDJ8MLql4lm4XIq', // 3d-portfolio.gif
 		Stack: [Stack.ThreeJS],
 		Link: 'https://nicholasmartino.github.io/3d-portfolio/',
 		GitHub: 'https://github.com/nicholasmartino/3d-portfolio',
@@ -89,7 +87,7 @@ export const projects: Project[] = [
 		Date: [new Date(2021, 10), new Date(2022, 2)] as [Date, Date],
 		Description:
 			'Managing multiple calendars across personal and professional life can be overwhelming. \n\nI built this dashboard to scrape .ics calendar files and summarize the hours spent across different events and calendars. It’s a great tool for gaining insights into how time is managed, especially for busy professionals balancing multiple calendars.',
-		Image: imgPath('calendar-dashboard.png'),
+		Image: 'https://lh3.googleusercontent.com/d/1EwlF0IbxnOXVDByfXRzRz2ahMYwRYNNv', // calendar-dashboard.png
 		Stack: [Stack.Python, Stack.Plotly],
 		GitHub: 'https://github.com/nicholasmartino/calendar-dashboard',
 	},
@@ -99,7 +97,7 @@ export const projects: Project[] = [
 		Date: [new Date(2021, 12), new Date(2022, 0)] as [Date, Date],
 		Description:
 			'Site planners often need quick, automated solutions for subdividing large plots based on specific regulations and parameters. \n\nI created this app to help users quickly subdivide sites based on their geometry and specific parameters. The integration with Mapbox makes it easy to visualize the subdivided plots in real-world locations.',
-		Image: imgPath('site-divider.gif'),
+		Image: 'https://lh3.googleusercontent.com/d/1F0Xr1xXpGd0i3bH3WbEOuuEuABjJfUIP', // site-divider.gif
 		Stack: [Stack.VueJS, Stack.Mapbox],
 		Link: 'https://nicholasmartino.github.io/site-divider/',
 		GitHub: 'https://github.com/nicholasmartino/site-divider',
@@ -111,7 +109,7 @@ export const projects: Project[] = [
 		Date: [new Date(2021, 11), new Date(2022, 3)] as [Date, Date],
 		Description:
 			'Urban planners and researchers need advanced tools to understand complex neighborhood patterns and improve city design. \n\nThis collaborative project with elementslab and the City of Vancouver applies machine learning to identify and classify different neighborhood types. We analyzed complex urban patterns based on land use, street networks, building forms, and urban forestry, simplifying them into nine distinct types. It was fascinating to see how cities could be broken down into these key patterns.',
-		Image: imgPath('urban-types-sandbox.jpg'),
+		Image: 'https://lh3.googleusercontent.com/d/1EucjE8tPz02vVmilKDDvxPMpkfesMXWj', // urban-types-sandbox.jpg
 		Stack: [Stack.Python, Stack.Plotly],
 		GitHub: 'https://github.com/nicholasmartino/urban-design-sandbox',
 	},
@@ -122,7 +120,7 @@ export const projects: Project[] = [
 		Date: [new Date(2020, 1), new Date(2020, 8)] as [Date, Date],
 		Description:
 			'Understanding how urban spaces connect can reveal valuable insights for city planning and infrastructure development. \n\nI explored how well-connected urban spaces are by analyzing spatial networks using R. The project focused on visualizing the reach of urban networks, revealing how different areas are linked or isolated.',
-		Image: imgPath('network-reach-analysis.gif'),
+		Image: 'https://lh3.googleusercontent.com/d/1EysxviO5SrTpXw5wwhA3RRtM9g8-5_PT', // network-reach-analysis.gif
 		Stack: [Stack.R],
 		Link: 'https://www.opengeomatics.ca/network-analysis.html',
 		GitHub: 'https://github.com/nicholasmartino/geomatics-textbook',
@@ -133,7 +131,7 @@ export const projects: Project[] = [
 		Date: [new Date(2019, 6), new Date(2020, 0)] as [Date, Date],
 		Description:
 			'Urban designers and planners need a better understanding of how pedestrians interact with city layouts to create more walkable and livable environments. \n\nThis project models how pedestrians navigate urban spaces, analyzing their movement patterns. Built with Python and PostgreSQL, it aims to shed light on how the design of public spaces impacts walking behavior, offering insights for improving walkability in cities.',
-		Image: imgPath('walking-patterns.png'),
+		Image: 'https://lh3.googleusercontent.com/d/1F-9daa97wcUGAmRlYyOBVuhZxbzfVQx0', // walking-patterns.png
 		Stack: [Stack.Python, Stack.Postgres],
 		Link: 'https://dl.acm.org/doi/abs/10.5555/3390098.3390117',
 	},
