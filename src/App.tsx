@@ -1,18 +1,18 @@
 import { useRef } from 'react';
-import { SideMenu } from './components/SideMenu';
 import { Section, SectionProps } from './components/Section';
+import { SideMenu } from './components/SideMenu';
 
+import { About } from './sections/About';
+import { Contact } from './sections/Contact';
 import { Home } from './sections/Home';
 import { Projects } from './sections/Projects';
 import { Resume } from './sections/Resume';
-import { About } from './sections/About';
-import { Contact } from './sections/Contact';
 
-import { HomeIcon } from '../assets/svg/HomeIcon';
-import { RamenIcon } from '../assets/svg/RamenIcon';
-import { FingerprintIcon } from '../assets/svg/FingerprintIcon';
 import { AnchorIcon } from '../assets/svg/AnchorIcon';
 import { CodeIcon } from '../assets/svg/CodeIcon';
+import { FingerprintIcon } from '../assets/svg/FingerprintIcon';
+import { HomeIcon } from '../assets/svg/HomeIcon';
+import { RamenIcon } from '../assets/svg/RamenIcon';
 
 export const App = () => {
 	const sections = [

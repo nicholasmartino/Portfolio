@@ -12,6 +12,11 @@
 **University of British Columbia**  
 _2019 – Current_
 
+### APPLYING FUNCTIONAL PRINCIPLES IN C#
+
+**Pluralsight**
+_October 2024_
+
 ### M.Sc. ARCHITECTURE & URBAN DESIGN
 
 **F. University of Rio Grande do Norte**  
