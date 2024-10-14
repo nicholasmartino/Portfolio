@@ -1,5 +1,5 @@
 {
-	"name": "software-developer",
+	"name": "software",
 	"private": true,
 	"version": "0.0.0",
 	"type": "module",
@@ -11,7 +11,7 @@
 		"predeploy": "npm run build",
 		"deploy": "gh-pages -d dist"
 	},
-	"homepage": "https://nicholasmartino.github.io/software-developer/",
+	"homepage": "https://nicholasmartino.github.io/software/",
 	"dependencies": {
 		"@emotion/react": "^11.13.3",
 		"@emotion/styled": "^11.13.0",
