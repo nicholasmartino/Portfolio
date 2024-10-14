@@ -1,5 +1,5 @@
 {
-	"name": "horizon",
+	"name": "software-developer",
 	"private": true,
 	"version": "0.0.0",
 	"type": "module",
@@ -11,7 +11,7 @@
 		"predeploy": "npm run build",
 		"deploy": "gh-pages -d dist"
 	},
-	"homepage": "https://nicholasmartino.github.io/horizons/",
+	"homepage": "https://nicholasmartino.github.io/software-developer/",
 	"dependencies": {
 		"@emotion/react": "^11.13.3",
 		"@emotion/styled": "^11.13.0",

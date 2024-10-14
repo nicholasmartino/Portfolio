@@ -27,7 +27,7 @@ enum Stack {
 	R,
 }
 
-const imgPath = (img: string) => `../horizons/assets/img/${img}`;
+const imgPath = (img: string) => `../software-developer/assets/img/${img}`;
 
 export const projects: Project[] = [
 	{

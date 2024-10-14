@@ -1,4 +1,4 @@
-# Software Engineering Portfolio
+# Software Development Portfolio
 
 This is a portfolio website built with React, TypeScript and Three.js. It is a single-page application that displays a list of projects and a carousel of images for each project.
 
