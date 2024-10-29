@@ -29,6 +29,16 @@ enum Stack {
 
 export const projects: Project[] = [
 	{
+		Title: 'Graph-Hop',
+		Subtitle: 'Version control for Grasshopper definitions.',
+		Date: [new Date(2024, 10), new Date(2024, 10)] as [Date, Date],
+		Description:
+			'Visual programming languages scripts are hard to track. Graphs can be used to compare different versions and track changes. Best overall hack in the hackathon at the AEC Tech NYC 2024.',
+		Image: 'https://lh3.googleusercontent.com/d/1F9WzTLy2bsP3wtUOHqamMcZgJRu3OEMl',
+		Stack: [Stack.CSharp, Stack.React, Stack.Typescript, Stack.ThreeJS],
+		Link: 'https://github.com/graphhop',
+	},
+	{
 		Title: 'Branch 3D',
 		Subtitle: 'Structural design, analysis and documentation software',
 		Date: [new Date(2023, 7), new Date(Date.now())] as [Date, Date],
