@@ -1,7 +1,9 @@
 import { NodeData, SpeckleLoader, TreeNode, WorldTree } from '@speckle/viewer';
+import dotenv from 'dotenv';
 import { useEffect, useState } from 'react';
 import * as THREE from 'three';
-import { AUTH_TOKEN, STREAM_URL } from '../utils/Secrets';
+
+dotenv.config();
 
 export const Site = () => {
 	const [geometries, setGeometries] = useState<THREE.BufferGeometry[]>([]);
@@ -50,7 +52,11 @@ export const Site = () => {
 
 	useEffect(() => {
 		const tree = new WorldTree();
-		const loader = new SpeckleLoader(tree, STREAM_URL, AUTH_TOKEN);
+		const loader = new SpeckleLoader(
+			tree,
+			process.env.STREAM_URL ?? '',
+			process.env.AUTH_TOKEN
+		);
 		loader.load().then(() => {
 			const geometryNodes: NodeData[] = [];
 			getGeometryRecursive(tree.root, geometryNodes);
