@@ -5,6 +5,9 @@ on:
         branches:
             - main # Change this to your default branch if it's not 'main'
 
+permissions:
+    contents: write # This grants write access to the repository contents
+
 jobs:
     Build:
         runs-on: ubuntu-latest
