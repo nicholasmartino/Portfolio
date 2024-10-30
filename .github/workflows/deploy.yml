@@ -40,3 +40,5 @@ jobs:
               with:
                   github_token: ${{ secrets.GITHUB_TOKEN }}
                   publish_dir: ./dist # Adjust this if your build output directory is different
+                  publish_branch: gh-pages # Ensure this is set to the correct branch
+                  force: true # Force push to the branch
