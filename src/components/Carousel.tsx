@@ -223,8 +223,8 @@ export const CarouselCard = (props: CarouselCardProps) => {
 							attach="geometry"
 							args={[
 								width * 0.66,
-								(width * 0.66 * texture?.image.height ?? 1) /
-									texture?.image.width ?? 1,
+								(width * 0.66 * texture?.image.height) /
+									texture?.image.width,
 							]}
 						/>{' '}
 						{/* Updated to planeGeometry */}
