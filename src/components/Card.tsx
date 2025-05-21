@@ -69,6 +69,7 @@ const Image = ({ src, alt, className }: ImageProps) => {
 				alt={alt}
 				className={`w-full h-full opacity-90 ${className}`}
 				loading="lazy"
+				referrerPolicy="no-referrer"
 			/>
 		);
 	}
