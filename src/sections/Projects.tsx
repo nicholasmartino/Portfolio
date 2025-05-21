@@ -1,11 +1,19 @@
 import { Link } from '@mui/icons-material';
+import { useLoader } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
+import { Texture, TextureLoader } from 'three';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
 import { Card } from '../components/Card';
 import { Carousel, CarouselCard } from '../components/Carousel';
 
+export type CachedImage = {
+	htmlImage: HTMLImageElement;
+	texture: Texture;
+};
+
 export const Projects = () => {
+	const [cachedImages, setCachedImages] = useState<{ [key: string]: CachedImage }>({});
 	const [openProject, setOpenProject] = useState<number | undefined>(
 		undefined
 	);
@@ -39,6 +47,17 @@ export const Projects = () => {
 		} else {
 			document.body.classList.remove('overflow-hidden');
 		}
+
+		// Cache images
+		projects.forEach((project) => {
+			if (!project.Image) return;
+			const image = new Image();
+			image.src = project.Image;
+			image.onload = () => {
+				const texture = useLoader(TextureLoader, image.src);
+				setCachedImages((prev) => ({ ...prev, [project.Image]: { htmlImage: image, texture: texture } }));
+			};
+		});
 
 		// Clean up when the component is unmounted or closed
 		return () => {
@@ -88,7 +107,7 @@ export const Projects = () => {
 								title={p.Title}
 								subtitle={p.Subtitle}
 								description={p.Description}
-								image={p.Image}
+								image={cachedImages[p.Image]}
 								highlighted={i == openProject}
 								width={cardWidth}
 								height={cardHeight}

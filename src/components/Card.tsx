@@ -1,3 +1,4 @@
+
 type CardProps = {
 	title: string;
 	image: string;
@@ -17,6 +18,9 @@ export const Card = (props: CardProps) => {
 			month: 'long',
 		})}, ${date[1].getFullYear()}`;
 	};
+
+	// // use gifuct to extract the first frame of the gif
+	// const firstFrame = parseGIF(image);
 
 	return (
 		<div

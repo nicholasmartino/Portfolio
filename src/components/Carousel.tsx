@@ -1,16 +1,16 @@
 import { a, useSpring } from '@react-spring/three';
 import { Text } from '@react-three/drei';
-import { Canvas, useLoader, useThree } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import {
 	EdgesGeometry,
 	LineSegments,
 	Mesh,
 	Shape,
-	ShapeGeometry,
-	TextureLoader,
+	ShapeGeometry
 } from 'three';
 import { XIcon } from '../../assets/svg/XIcon';
+import { CachedImage } from '../sections/Projects';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -144,7 +144,7 @@ type CarouselCardProps = {
 	title: string;
 	subtitle: string;
 	description: string;
-	image: string;
+	image: CachedImage;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -190,13 +190,11 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
 	});
 
-	// If the image is an mp4, use video texture
-	const isVideo = image.endsWith('.mp4');
-	const texture = isVideo ? null : useLoader(TextureLoader, image); // Else load regular texture
-
 	const titleX = -width / 2;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
 	return (
+		<>
+
 		<a.mesh
 			position-x={posX}
 			position-z={posZ}
@@ -214,6 +212,7 @@ export const CarouselCard = (props: CarouselCardProps) => {
 				maxWidth={width * 0.38}
 			/>
 
+
 			{/* Adding image as a plane */}
 			{highlighted && (
 				<>
@@ -223,20 +222,20 @@ export const CarouselCard = (props: CarouselCardProps) => {
 							attach="geometry"
 							args={[
 								width * 0.66,
-								(width * 0.66 * texture?.image.height) /
-									texture?.image.width,
+								(width * 0.66 * image.htmlImage.height) / image.htmlImage.width,
 							]}
 						/>{' '}
 						{/* Updated to planeGeometry */}
 						<meshBasicMaterial
 							attach="material"
-							map={texture}
+							map={image.texture}
 						/>{' '}
 						{/* Image texture */}
 					</mesh>
 				</>
 			)}
-		</a.mesh>
+		</a.mesh>		</>
+
 	);
 };
 
