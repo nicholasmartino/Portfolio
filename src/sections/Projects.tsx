@@ -72,7 +72,7 @@ export const Projects = () => {
 			cardHeight: height,
 			cardWidth: window.innerWidth * factor * window.devicePixelRatio,
 			spacing:
-				(window.innerWidth * (factor * window.devicePixelRatio)) / 33,
+				(window.innerWidth * (factor * window.devicePixelRatio)) / 22,
 		};
 	};
 

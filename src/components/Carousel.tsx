@@ -69,8 +69,8 @@ const CarouselScene = (props: CarouselSceneProps) => {
 	return (
 		<scene>
 			<ambientLight intensity={0.2} />
-			<directionalLight intensity={5} position={[10, 10, 10]} />
-			<pointLight intensity={5} position={[10, 10, 10]} />
+			<directionalLight intensity={7} position={[10, 10, 10]} />
+			<pointLight intensity={10} position={[10, 10, 10]} />
 			<group>{children}</group>
 		</scene>
 	);
@@ -79,13 +79,15 @@ const CarouselScene = (props: CarouselSceneProps) => {
 type RoundedOutlineProps = {
 	width: number;
 	height: number;
+	positionX: number;
+	positionY: number;
 };
 
 const RoundedOutline = (props: RoundedOutlineProps) => {
 	const shapeRef = useRef<Mesh>(null);
 	const lineRef = useRef<LineSegments>(null);
 
-	const { width, height } = props;
+	const { width, height, positionX, positionY } = props;
 
 	// Create a rounded rectangle shape with typed parameters
 	const createRoundedRectShape = (
@@ -94,8 +96,8 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 		radius: number
 	): Shape => {
 		const shape = new Shape();
-		const x = -width / 2;
-		const y = -height / 2;
+		const x = positionX;
+		const y = positionY;
 
 		shape.moveTo(x + radius, y);
 		shape.lineTo(x + width - radius, y);
@@ -128,7 +130,7 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 				<meshStandardMaterial
 					color="white"
 					attach="material"
-					opacity={0.2}
+					opacity={0.4}
 					transparent
 				/>
 			</mesh>
@@ -190,18 +192,20 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
 	});
 
-	const titleX = -width / 2;
+	const titleX = -width / 2 + 0.15;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
-	return (
-		<>
 
+	const imageWidth = width * 0.6;
+	const imageHeight = (imageWidth * image.htmlImage.height) / image.htmlImage.width;
+
+	return (
 		<a.mesh
 			position-x={posX}
 			position-z={posZ}
 			rotation-y={rotY}
 			scale={scale}
 		>
-			<RoundedOutline width={width * 1.1} height={height * 1.1} />
+			<RoundedOutline width={width} height={imageHeight} positionX={-width / 2} positionY={- imageHeight / 2} />
 
 			<CarouselCardText
 				title={highlighted ? title : ''}
@@ -212,17 +216,16 @@ export const CarouselCard = (props: CarouselCardProps) => {
 				maxWidth={width * 0.38}
 			/>
 
-
 			{/* Adding image as a plane */}
 			{highlighted && (
 				<>
-					<mesh position={[width / 4.6, 0, -0.02]}>
+					<mesh position={[-width * 0.2, 0, -0.02]}>
 						{/* Slightly in front of the box */}
 						<planeGeometry
 							attach="geometry"
 							args={[
-								width * 0.66,
-								(width * 0.66 * image.htmlImage.height) / image.htmlImage.width,
+								imageWidth,
+								imageHeight,
 							]}
 						/>{' '}
 						{/* Updated to planeGeometry */}
@@ -234,8 +237,7 @@ export const CarouselCard = (props: CarouselCardProps) => {
 					</mesh>
 				</>
 			)}
-		</a.mesh>		</>
-
+		</a.mesh>
 	);
 };
 
@@ -281,14 +283,14 @@ const CarouselCardText = (props: CarouselCardTextProps) => {
 			</Text>
 
 			<Text
-				position={[titleX, 0, 0.2]}
+				position={[1.1, 0, 0.2]}
 				overflowWrap="break-word"
-				fontSize={0.08 * window.devicePixelRatio}
+				fontSize={0.06 * window.devicePixelRatio}
 				color="#777777"
 				anchorX="left"
 				anchorY="middle"
 				textAlign="left"
-				maxWidth={maxWidth}
+				maxWidth={maxWidth * 0.9}
 			>
 				{description}
 			</Text>
