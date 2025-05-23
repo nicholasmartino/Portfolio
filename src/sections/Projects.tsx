@@ -124,7 +124,7 @@ export const Projects = () => {
 						<div className="flex gap-2">
 							{project.Link && (
 								<Link
-									className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+									className={`hover:fill-gray-400 opacity-0 ${openProject == undefined ? 'group-hover:opacity-100' : ''}`}
 									onClick={(
 										e: React.MouseEvent<SVGSVGElement>
 									) => {
@@ -135,7 +135,7 @@ export const Projects = () => {
 							)}
 							{project.GitHub && (
 								<GitHubIcon
-									className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+									className={`hover:fill-gray-400 opacity-0 ${openProject == undefined ? 'group-hover:opacity-100' : ''}`}
 									onClick={(
 										e: React.MouseEvent<SVGSVGElement>
 									) => {

@@ -61,7 +61,7 @@ export const Card = (props: CardProps) => {
 	return (
 		<div
 			key={title}
-			className={`bg-gray-800 rounded-xl h-60 w-full relative group ${interact ? 'pointer-events-auto' : 'pointer-events-none'}`}
+			className={`bg-gray-800 rounded-xl h-60 w-full relative ${interact ? 'group pointer-events-auto' : 'pointer-events-none'}`}
 			onClick={clickHandler}
 			style={{ overflow: 'hidden' }}
 		>
@@ -79,14 +79,22 @@ export const Card = (props: CardProps) => {
 				<pointLight position={[10, 10, 10]} intensity={1} />
 				{texture && <CardPlaneInternal texture={texture} />}
 			</Canvas>
-			<div className="absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all ease-in-out hover:cursor-pointer">
-				<h1 className="text-lg font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+			<div
+				className={`absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 ${interact ? 'group-hover:bg-opacity-50 hover:cursor-pointer' : ''} transition-all ease-in-out`}
+			>
+				<h1
+					className={`text-lg font-bold opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+				>
 					{title}
 				</h1>
-				<p className="text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+				<p
+					className={`text-sm opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+				>
 					{formatDate(date)}
 				</p>
-				<div className="mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+				<div
+					className={`mt-2 opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+				>
 					{children}
 				</div>
 			</div>
