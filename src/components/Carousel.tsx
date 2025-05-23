@@ -1,5 +1,5 @@
 import { a, useSpring } from '@react-spring/three';
-import { Text } from '@react-three/drei';
+import { Html } from '@react-three/drei';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
@@ -90,8 +90,9 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 		radius: number
 	): Shape => {
 		const shape = new Shape();
-		const x = positionX;
-		const y = positionY;
+		// Center the shape around origin to match plane geometry positioning
+		const x = -width / 2;
+		const y = -height / 2;
 
 		shape.moveTo(x + radius, y);
 		shape.lineTo(x + width - radius, y);
@@ -120,19 +121,31 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 
 	return (
 		<>
-			<mesh ref={shapeRef} geometry={geometry}>
+			<mesh
+				ref={shapeRef}
+				geometry={geometry}
+				position={[positionX, positionY, 0]}
+			>
 				<meshStandardMaterial
 					color="white"
 					attach="material"
-					opacity={0.4}
+					opacity={0.1}
 					transparent
 				/>
 			</mesh>
-			<lineSegments ref={lineRef} geometry={edges}>
+			<lineSegments
+				ref={lineRef}
+				geometry={edges}
+				position={[positionX, positionY, 0]}
+			>
 				<lineBasicMaterial color="darkgray" />
 			</lineSegments>
 		</>
 	);
+};
+
+const normalizeSize = (size: number) => {
+	return size * window.devicePixelRatio;
 };
 
 type CarouselCardProps = {
@@ -196,9 +209,6 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		delay: highlighted ? 100 : 0,
 	});
 
-	const titleX = -width / 2 + 0.15;
-	const titleY = highlighted ? height * 0.5 : height * 0.45;
-
 	const imageWidth = width * 0.6;
 	const imgElement = texture?.image as HTMLImageElement;
 	const naturalImgWidth = imgElement?.naturalWidth || 1;
@@ -210,6 +220,10 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		return null;
 	}
 
+	const imagePosition = [-width * 0.2, 0, 0];
+	const titleX = imagePosition[0] - imageWidth / 2 + normalizeSize(0.1);
+	const titleY = imagePosition[1] + imageHeight / 2 + normalizeSize(0.25);
+
 	return (
 		<a.mesh
 			position-x={posX}
@@ -218,63 +232,54 @@ export const CarouselCard = (props: CarouselCardProps) => {
 			scale={scale}
 		>
 			<RoundedOutline
-				width={width}
-				height={imageHeight}
-				positionX={-width / 2}
-				positionY={-imageHeight / 2}
+				width={imageWidth + 0.1618}
+				height={imageHeight + 0.1618}
+				positionX={imagePosition[0]}
+				positionY={imagePosition[1]}
 			/>
-
-			<Text
-				position={[titleX, titleY, 0.2]}
-				fontSize={0.15 * window.devicePixelRatio}
-				color="#777777"
-				anchorX="left"
-				anchorY="top"
-				fontWeight={700}
-			>
-				{highlighted ? title : ''}
-			</Text>
-
-			<Text
-				position={[
-					titleX + 0.012,
-					titleY - 0.25 * window.devicePixelRatio,
-					0.2,
-				]}
-				overflowWrap="break-word"
-				fontSize={0.08 * window.devicePixelRatio}
-				color="#77777"
-				anchorX="left"
-				anchorY="top"
-				maxWidth={width * 0.4}
-			>
-				{highlighted ? subtitle : ''}
-			</Text>
-
-			<Text
-				position={[0, 0, 0.2]}
-				overflowWrap="break-word"
-				fontSize={0.06 * window.devicePixelRatio}
-				color="#777777"
-				anchorX="left"
-				anchorY="middle"
-				textAlign="left"
-				maxWidth={width}
-			>
-				{highlighted ? description : ''}
-			</Text>
 
 			{highlighted && texture && (
 				<>
-					<mesh position={[-width * 0.2, 0, -0.02]}>
+					<mesh
+						position={[imagePosition[0], imagePosition[1], -0.02]}
+					>
 						<planeGeometry
 							attach="geometry"
-							args={[imageWidth * 0.95, imageHeight * 0.95]}
+							args={[imageWidth, imageHeight]}
 						/>
 						<meshBasicMaterial attach="material" map={texture} />
 					</mesh>
 				</>
 			)}
+
+			<Html
+				position={[
+					-width / 2,
+					+imageHeight / 2 + normalizeSize(0.33),
+					0,
+				]}
+				className="text-md w-screen text-base h-full"
+			>
+				<h2 className="text-lg absolute top-0 left-0 font-bold">
+					{highlighted ? title : ''}
+				</h2>
+				<p className="text-md absolute top-6 left-0 text-base">
+					{highlighted ? subtitle : ''}
+				</p>
+			</Html>
+
+			<Html
+				position={[
+					imagePosition[0] + imageWidth / 2 + normalizeSize(0.1),
+					imagePosition[1] + imageHeight / 2,
+					0,
+				]}
+				className="text-md"
+			>
+				<p className="absolute text-sm w-96">
+					{highlighted ? description : ''}
+				</p>
+			</Html>
 		</a.mesh>
 	);
 };
