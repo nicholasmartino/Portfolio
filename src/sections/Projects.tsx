@@ -91,9 +91,10 @@ export const Projects = () => {
 									subtitle={p.Subtitle}
 									description={p.Description}
 									imageUrl={p.Image}
+									gitHubUrl={p.GitHub}
+									demoUrl={p.Link}
 									highlighted={i == openProject}
 									width={cardWidth}
-									height={cardHeight}
 									cameraX={openProject * spacing}
 								/>
 							</Suspense>

@@ -27,7 +27,11 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 	const distance = 5; // Camera z position
 	const fov = 50 * (Math.PI / 180); // Convert to radians
 	const visibleHeight = 2 * Math.tan(fov / 2) * distance;
-	const visibleWidth = visibleHeight * (16 / 9); // Approximate card aspect ratio
+
+	// Use actual texture aspect ratio instead of hardcoded 16:9
+	const textureAspectRatio =
+		props.texture.image.width / props.texture.image.height;
+	const visibleWidth = visibleHeight * textureAspectRatio;
 
 	return (
 		<mesh
@@ -36,7 +40,11 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 			position={[0, 0, 0]}
 		>
 			<planeGeometry args={[1, 1]} />
-			<meshBasicMaterial map={props.texture} transparent={false} />
+			<meshBasicMaterial
+				map={props.texture}
+				transparent={true}
+				toneMapped={false} // Preserve original colors without tone mapping
+			/>
 		</mesh>
 	);
 };
@@ -98,8 +106,8 @@ export const Card = (props: CardProps) => {
 					height: '100%',
 				}}
 			>
+				{/* Minimal lighting for Canvas (not needed for meshBasicMaterial) */}
 				<ambientLight intensity={0.5} />
-				<pointLight position={[10, 10, 10]} intensity={1} />
 
 				{(!hover || !videoUrl) && texture && (
 					<CardPlaneInternal texture={texture} />
@@ -111,20 +119,37 @@ export const Card = (props: CardProps) => {
 			</Canvas>
 
 			<div
-				className={`absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 ${interact ? 'group-hover:bg-opacity-50 hover:cursor-pointer' : ''} transition-all ease-in-out`}
+				className={`absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-gray-600 transition-all duration-300 ease-in-out ${
+					interact
+						? `group-hover:backdrop-blur-sm group-hover:bg-white/10 group-hover:shadow-inner hover:cursor-pointer`
+						: ''
+				}`}
+				style={{
+					background:
+						interact && hover
+							? 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)'
+							: 'transparent',
+					backdropFilter:
+						interact && hover ? 'blur(8px) saturate(120%)' : 'none',
+					border:
+						interact && hover
+							? '1px solid rgba(255, 255, 255, 0.2)'
+							: 'none',
+					borderRadius: '12px',
+				}}
 			>
 				<h1
-					className={`text-lg font-bold text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+					className={`text-lg font-bold text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity duration-300 drop-shadow-lg`}
 				>
 					{title}
 				</h1>
 				<p
-					className={`text-sm text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+					className={`text-sm text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity duration-300 drop-shadow-lg`}
 				>
 					{formatDate(date)}
 				</p>
 				<div
-					className={`mt-2 opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+					className={`mt-2 opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity duration-300 drop-shadow-lg`}
 				>
 					{children}
 				</div>

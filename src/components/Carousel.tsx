@@ -1,8 +1,10 @@
+import { Link } from '@mui/material';
 import { a, useSpring } from '@react-spring/three';
 import { Html } from '@react-three/drei';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
+import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
@@ -62,9 +64,6 @@ const CarouselScene = (props: CarouselSceneProps) => {
 
 	return (
 		<scene>
-			<ambientLight intensity={0.2} />
-			<directionalLight intensity={7} position={[10, 10, 10]} />
-			<pointLight intensity={10} position={[10, 10, 10]} />
 			<group>{children}</group>
 		</scene>
 	);
@@ -129,7 +128,7 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 				<meshStandardMaterial
 					color="white"
 					attach="material"
-					opacity={0.1}
+					opacity={0.02}
 					transparent
 				/>
 			</mesh>
@@ -155,7 +154,8 @@ type CarouselCardProps = {
 	description: string;
 	imageUrl?: string;
 	width: number;
-	height: number;
+	gitHubUrl?: string;
+	demoUrl?: string;
 	cameraX: number;
 	highlighted?: boolean;
 };
@@ -168,7 +168,8 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		description,
 		imageUrl,
 		width,
-		height,
+		gitHubUrl,
+		demoUrl,
 		cameraX,
 		highlighted,
 	} = props;
@@ -249,7 +250,11 @@ export const CarouselCard = (props: CarouselCardProps) => {
 							attach="geometry"
 							args={[imageWidth, imageHeight]}
 						/>
-						<meshBasicMaterial attach="material" map={texture} />
+						<meshBasicMaterial
+							attach="material"
+							map={texture}
+							toneMapped={false}
+						/>
 					</mesh>
 				</>
 			)}
@@ -282,6 +287,31 @@ export const CarouselCard = (props: CarouselCardProps) => {
 					{highlighted ? description : ''}
 				</p>
 			</Html>
+
+			{highlighted && (
+				<Html
+					position={[
+						imagePosition[0] + imageWidth / 2 + normalizeSize(0.1),
+						imagePosition[1] - imageHeight / 2 + normalizeSize(0.1),
+						0,
+					]}
+					className="text-md"
+				>
+					{gitHubUrl && (
+						<GitHubIcon
+							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
+							onClick={() => window.open(gitHubUrl, '_blank')}
+						/>
+					)}
+
+					{demoUrl && (
+						<Link
+							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
+							onClick={() => window.open(demoUrl, '_blank')}
+						/>
+					)}
+				</Html>
+			)}
 		</a.mesh>
 	);
 };
