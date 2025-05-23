@@ -71,7 +71,7 @@ export const Projects = () => {
 
 	const { cardWidth, cardHeight, spacing } = cardDimensions;
 
-	const texturizedProjects: { project: Project; texture: Texture }[] =
+	const textureProjects: { project: Project; texture: Texture }[] =
 		projects.map((p) => {
 			const texture = useLoader(PortfolioTextureLoader, p.Image);
 			return { project: p, texture: texture };
@@ -88,7 +88,7 @@ export const Projects = () => {
 						setPrevious={previousProject}
 						spacing={spacing}
 					>
-						{texturizedProjects.map((p, i) => (
+						{textureProjects.map((p, i) => (
 							<CarouselCard
 								key={p.project.Title + i}
 								position={i * spacing}
@@ -105,7 +105,7 @@ export const Projects = () => {
 					</Carousel>
 				</div>
 			)}
-			{texturizedProjects.map((p, i) => (
+			{textureProjects.map((p, i) => (
 				<Card
 					key={p.project.Title + i}
 					title={p.project.Title}
