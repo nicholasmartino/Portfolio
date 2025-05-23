@@ -1,21 +1,21 @@
 import { Canvas } from '@react-three/fiber';
-import { Scene } from '../components/Scene';
 import Typewriter from 'typewriter-effect';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { LinkedInIcon } from '../../assets/svg/LinkedInIcon';
 import { ClickableIcon } from '../components/ClickableIcon';
+import { Scene } from '../components/Scene';
 
 export const Home = () => {
 	return (
 		<div className="flex flex-row w-full h-screen justify-between">
-			<div className="w-6/12 items-center h-full flex -translate-y-28 text-gray-700">
+			<div className="w-7/12 items-center h-full flex ml-28 -translate-y-28 text-gray-700">
 				<div className="flex-col text-left items-center justify-center">
 					<h1 className="font-bold text-6xl">Nicholas Martino</h1>
 					<TypewriterEffect />
 					<SocialNetworkLinks />
 				</div>
 			</div>
-			<div className="w-6/12">
+			<div className="w-5/12">
 				<Canvas shadows>
 					<Scene />
 				</Canvas>
