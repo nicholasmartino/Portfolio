@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Mesh, Texture } from 'three';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
@@ -42,6 +42,7 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 
 export const Card = (props: CardProps) => {
 	const { title, imageUrl, date, children, clickHandler, interact } = props;
+	const [hover, setHover] = useState(false);
 
 	if (!imageUrl) {
 		return (
@@ -70,31 +71,38 @@ export const Card = (props: CardProps) => {
 			className={`bg-gray-800 rounded-xl h-60 w-full relative ${interact ? 'group pointer-events-auto' : 'pointer-events-none'}`}
 			onClick={clickHandler}
 			style={{ overflow: 'hidden' }}
+			onMouseEnter={() => setHover(true)}
+			onMouseLeave={() => setHover(false)}
 		>
-			<Canvas
-				camera={{ position: [0, 0, 5], fov: 50 }}
-				style={{
-					position: 'absolute',
-					top: 0,
-					left: 0,
-					width: '100%',
-					height: '100%',
-				}}
-			>
-				<ambientLight intensity={0.5} />
-				<pointLight position={[10, 10, 10]} intensity={1} />
-				{texture && <CardPlaneInternal texture={texture} />}
-			</Canvas>
+			{!hover && (
+				<Canvas
+					camera={{ position: [0, 0, 5], fov: 50 }}
+					style={{
+						position: 'absolute',
+						top: 0,
+						left: 0,
+						width: '100%',
+						height: '100%',
+					}}
+				>
+					<ambientLight intensity={0.5} />
+					<pointLight position={[10, 10, 10]} intensity={1} />
+					{texture && <CardPlaneInternal texture={texture} />}
+				</Canvas>
+			)}
+
+			{/* {hover && texture.image} */}
+
 			<div
 				className={`absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 ${interact ? 'group-hover:bg-opacity-50 hover:cursor-pointer' : ''} transition-all ease-in-out`}
 			>
 				<h1
-					className={`text-lg font-bold opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+					className={`text-lg font-bold text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
 				>
 					{title}
 				</h1>
 				<p
-					className={`text-sm opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
+					className={`text-sm text-center opacity-0 ${interact ? 'group-hover:opacity-100' : ''} transition-opacity`}
 				>
 					{formatDate(date)}
 				</p>
