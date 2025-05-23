@@ -194,10 +194,14 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		posX: highlighted
 			? position
 			: position < cameraX
-				? position - width * 1.8
-				: (position + width * 2) / window.devicePixelRatio,
+				? position - width * 1.25
+				: (position + width * 2.5) / window.devicePixelRatio,
 		posZ: highlighted ? 0 : -5,
-		rotY: highlighted ? 0 : position < cameraX ? 0 : -Math.PI / 1.5,
+		rotY: highlighted
+			? 0
+			: position < cameraX
+				? Math.PI / 2
+				: -Math.PI / 1.2,
 		scale: highlighted ? 1 : 0.8,
 		opacity: highlighted ? 1 : 0.2,
 		config: {
@@ -221,8 +225,6 @@ export const CarouselCard = (props: CarouselCardProps) => {
 	}
 
 	const imagePosition = [-width * 0.2, 0, 0];
-	const titleX = imagePosition[0] - imageWidth / 2 + normalizeSize(0.1);
-	const titleY = imagePosition[1] + imageHeight / 2 + normalizeSize(0.25);
 
 	return (
 		<a.mesh
