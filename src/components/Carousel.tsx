@@ -1,16 +1,10 @@
 import { a, useSpring } from '@react-spring/three';
 import { Text } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
-import {
-	EdgesGeometry,
-	LineSegments,
-	Mesh,
-	Shape,
-	ShapeGeometry
-} from 'three';
+import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
 import { XIcon } from '../../assets/svg/XIcon';
-import { CachedImage } from '../sections/Projects';
+import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -146,7 +140,7 @@ type CarouselCardProps = {
 	title: string;
 	subtitle: string;
 	description: string;
-	image: CachedImage;
+	imageUrl: string;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -159,12 +153,15 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		title,
 		subtitle,
 		description,
-		image,
+		imageUrl,
 		width,
 		height,
 		cameraX,
 		highlighted,
 	} = props;
+
+	// Use the custom loader
+	const loadedTexture = useLoader(PortfolioTextureLoader, imageUrl);
 
 	const customEase = (t: number) => t * (3 - t); // A simple ease-out
 
@@ -196,7 +193,11 @@ export const CarouselCard = (props: CarouselCardProps) => {
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
 
 	const imageWidth = width * 0.6;
-	const imageHeight = (imageWidth * image.htmlImage.height) / image.htmlImage.width;
+	// Use loadedTexture.image for dimensions.
+	const imgElement = loadedTexture?.image as HTMLImageElement;
+	const naturalImgWidth = imgElement?.naturalWidth || 1;
+	const naturalImgHeight = imgElement?.naturalHeight || 1;
+	const imageHeight = (imageWidth * naturalImgHeight) / naturalImgWidth;
 
 	return (
 		<a.mesh
@@ -205,7 +206,12 @@ export const CarouselCard = (props: CarouselCardProps) => {
 			rotation-y={rotY}
 			scale={scale}
 		>
-			<RoundedOutline width={width} height={imageHeight} positionX={-width / 2} positionY={- imageHeight / 2} />
+			<RoundedOutline
+				width={width}
+				height={imageHeight}
+				positionX={-width / 2}
+				positionY={-imageHeight / 2}
+			/>
 
 			<CarouselCardText
 				title={highlighted ? title : ''}
@@ -216,24 +222,17 @@ export const CarouselCard = (props: CarouselCardProps) => {
 				maxWidth={width * 0.38}
 			/>
 
-			{/* Adding image as a plane */}
-			{highlighted && (
+			{highlighted && loadedTexture && (
 				<>
 					<mesh position={[-width * 0.2, 0, -0.02]}>
-						{/* Slightly in front of the box */}
 						<planeGeometry
 							attach="geometry"
-							args={[
-								imageWidth,
-								imageHeight,
-							]}
-						/>{' '}
-						{/* Updated to planeGeometry */}
+							args={[imageWidth, imageHeight]}
+						/>
 						<meshBasicMaterial
 							attach="material"
-							map={image.texture}
-						/>{' '}
-						{/* Image texture */}
+							map={loadedTexture}
+						/>
 					</mesh>
 				</>
 			)}

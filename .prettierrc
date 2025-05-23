@@ -5,6 +5,7 @@
 	"singleQuote": true,
 	"useTabs": true,
 	"eslintIntegration": true,
+	"editor.formatOnSave": true,
 	"overrides": [
 		{
 			"files": "*.md",
