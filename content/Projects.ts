@@ -3,8 +3,9 @@ export type Project = {
 	Subtitle: string;
 	Date: [Date, Date];
 	Description: string;
-	Image: string;
 	Stack: Stack[];
+	Image: string;
+	Video?: string;
 	Link?: string;
 	GitHub?: string;
 };
@@ -35,6 +36,7 @@ export const projects: Project[] = [
 		Description:
 			'Visual programming languages often struggle with version control, making it difficult to track changes in scripts. Graph-Hop addresses this challenge by providing a solution that allows users to compare different versions of their Grasshopper definitions seamlessly. This innovative tool was recognized as the Best Collaborative Hack at the AEC Tech NYC 2024 hackathon.',
 		Image: 'https://lh3.googleusercontent.com/d/1F9WzTLy2bsP3wtUOHqamMcZgJRu3OEMl',
+		Video: 'https://lh3.googleusercontent.com/d/1Er1OtLOGGOD2NFB5Dx7wYuF0oOCbYakf',
 		Stack: [Stack.CSharp, Stack.React, Stack.Typescript, Stack.ThreeJS],
 		Link: 'https://github.com/graphhop',
 	},
@@ -78,6 +80,7 @@ export const projects: Project[] = [
 		Description:
 			'Urban designers need tools to explore multiple design scenarios efficiently across different development types. \n\nThis tool generates urban design layouts by using parameters from 10 different development types (like townhouses, mid-rises, and towers). It’s built to streamline the design process and includes a customizable feasibility study feature. I used Python and Plotly’s Dash-Deck to create 3D visualizations for an intuitive, engaging interface.',
 		Image: 'https://lh3.googleusercontent.com/d/1F0Rrfxt2XYKiXqzsTQo7kbfYetiqAgzl', // typological-design-generator.gif
+		Video: 'https://lh3.googleusercontent.com/d/1oVTLLTJjlmTVyijevdfY9qpkfEOmz-Aw', // typological-design-generator.mp4
 		Stack: [Stack.Python, Stack.Plotly],
 	},
 	{

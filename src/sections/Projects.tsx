@@ -117,6 +117,7 @@ export const Projects = () => {
 						key={project.Title + i}
 						title={project.Title}
 						imageUrl={project.Image}
+						videoUrl={project.Video}
 						date={project.Date}
 						clickHandler={() => openCarousel(i)}
 						interact={openProject == undefined}

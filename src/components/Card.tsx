@@ -6,6 +6,7 @@ import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 type CardProps = {
 	title: string;
 	imageUrl?: string;
+	videoUrl?: string;
 	date: [Date, Date];
 	children: React.ReactNode;
 	clickHandler: () => void;
@@ -41,7 +42,15 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 };
 
 export const Card = (props: CardProps) => {
-	const { title, imageUrl, date, children, clickHandler, interact } = props;
+	const {
+		title,
+		imageUrl,
+		videoUrl,
+		date,
+		children,
+		clickHandler,
+		interact,
+	} = props;
 	const [hover, setHover] = useState(false);
 
 	if (!imageUrl) {
@@ -53,6 +62,11 @@ export const Card = (props: CardProps) => {
 	}
 
 	const texture = useLoader(PortfolioTextureLoader, imageUrl);
+
+	let videoTexture: Texture | null = null;
+	if (videoUrl) {
+		videoTexture = useLoader(PortfolioTextureLoader, videoUrl);
+	}
 
 	const formatDate = (dateTuple: [Date, Date]) => {
 		return `${dateTuple[0].toLocaleString('default', {
@@ -74,24 +88,27 @@ export const Card = (props: CardProps) => {
 			onMouseEnter={() => setHover(true)}
 			onMouseLeave={() => setHover(false)}
 		>
-			{!hover && (
-				<Canvas
-					camera={{ position: [0, 0, 5], fov: 50 }}
-					style={{
-						position: 'absolute',
-						top: 0,
-						left: 0,
-						width: '100%',
-						height: '100%',
-					}}
-				>
-					<ambientLight intensity={0.5} />
-					<pointLight position={[10, 10, 10]} intensity={1} />
-					{texture && <CardPlaneInternal texture={texture} />}
-				</Canvas>
-			)}
+			<Canvas
+				camera={{ position: [0, 0, 5], fov: 50 }}
+				style={{
+					position: 'absolute',
+					top: 0,
+					left: 0,
+					width: '100%',
+					height: '100%',
+				}}
+			>
+				<ambientLight intensity={0.5} />
+				<pointLight position={[10, 10, 10]} intensity={1} />
 
-			{/* {hover && texture.image} */}
+				{(!hover || !videoUrl) && texture && (
+					<CardPlaneInternal texture={texture} />
+				)}
+
+				{hover && videoUrl && videoTexture && (
+					<CardPlaneInternal texture={videoTexture} />
+				)}
+			</Canvas>
 
 			<div
 				className={`absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 ${interact ? 'group-hover:bg-opacity-50 hover:cursor-pointer' : ''} transition-all ease-in-out`}
