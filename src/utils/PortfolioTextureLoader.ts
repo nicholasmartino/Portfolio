@@ -24,8 +24,8 @@ class ImageLoaderWithReferrerPolicy extends ImageLoader {
 			'img'
 		) as HTMLImageElement;
 
-		// Set the referrerpolicy attribute before setting src
-		image.setAttribute('referrerpolicy', 'no-referrer');
+		// Set the referrer policy attribute before setting src
+		image.setAttribute('referrerPolicy', 'no-referrer');
 
 		function onImageLoad() {
 			image.removeEventListener('load', onImageLoad, false);

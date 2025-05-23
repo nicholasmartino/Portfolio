@@ -1,11 +1,10 @@
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { Mesh, Texture } from 'three';
-import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CardProps = {
 	title: string;
-	imageUrl?: string;
+	texture?: Texture;
 	date: [Date, Date];
 	children: React.ReactNode;
 	clickHandler: () => void;
@@ -39,11 +38,7 @@ const CardPlaneInternal = (props: { texture?: Texture }) => {
 };
 
 export const Card = (props: CardProps) => {
-	const { title, imageUrl, date, children, clickHandler, interact } = props;
-
-	const loadedTexture = imageUrl
-		? useLoader(PortfolioTextureLoader, imageUrl)
-		: undefined;
+	const { title, texture, date, children, clickHandler, interact } = props;
 
 	const formatDate = (dateTuple: [Date, Date]) => {
 		return `${dateTuple[0].toLocaleString('default', {
@@ -75,7 +70,7 @@ export const Card = (props: CardProps) => {
 			>
 				<ambientLight intensity={0.5} />
 				<pointLight position={[10, 10, 10]} intensity={1} />
-				{loadedTexture && <CardPlaneInternal texture={loadedTexture} />}
+				{texture && <CardPlaneInternal texture={texture} />}
 			</Canvas>
 			<div className="absolute top-0 z-10 w-full h-full flex flex-col justify-center items-center p-4 text-white bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all ease-in-out hover:cursor-pointer">
 				<h1 className="text-lg font-bold opacity-0 group-hover:opacity-100 transition-opacity">

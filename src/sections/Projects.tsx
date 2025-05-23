@@ -1,9 +1,12 @@
 import { Link } from '@mui/icons-material';
+import { useLoader } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
+import { Texture } from 'three';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
 import { Card } from '../components/Card';
 import { Carousel, CarouselCard } from '../components/Carousel';
+import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 export const Projects = () => {
 	const [openProject, setOpenProject] = useState<number | undefined>(
@@ -68,6 +71,12 @@ export const Projects = () => {
 
 	const { cardWidth, cardHeight, spacing } = cardDimensions;
 
+	const texturizedProjects: { project: Project; texture: Texture }[] =
+		projects.map((p) => {
+			const texture = useLoader(PortfolioTextureLoader, p.Image);
+			return { project: p, texture: texture };
+		});
+
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
@@ -79,14 +88,14 @@ export const Projects = () => {
 						setPrevious={previousProject}
 						spacing={spacing}
 					>
-						{projects.map((p, i) => (
+						{texturizedProjects.map((p, i) => (
 							<CarouselCard
-								key={p.Title + i}
+								key={p.project.Title + i}
 								position={i * spacing}
-								title={p.Title}
-								subtitle={p.Subtitle}
-								description={p.Description}
-								imageUrl={p.Image}
+								title={p.project.Title}
+								subtitle={p.project.Subtitle}
+								description={p.project.Description}
+								texture={p.texture}
 								highlighted={i == openProject}
 								width={cardWidth}
 								height={cardHeight}
@@ -96,35 +105,35 @@ export const Projects = () => {
 					</Carousel>
 				</div>
 			)}
-			{projects.map((project: Project, i: number) => (
+			{texturizedProjects.map((p, i) => (
 				<Card
-					key={project.Title + i}
-					title={project.Title}
-					imageUrl={project.Image}
-					date={project.Date}
+					key={p.project.Title + i}
+					title={p.project.Title}
+					texture={p.texture}
+					date={p.project.Date}
 					clickHandler={() => openCarousel(i)}
 					interact={openProject == undefined}
 				>
 					<div className="flex gap-2">
-						{project.Link && (
+						{p.project.Link && (
 							<Link
 								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
 								onClick={(
 									e: React.MouseEvent<SVGSVGElement>
 								) => {
 									e.stopPropagation();
-									window.open(project.Link);
+									window.open(p.project.Link);
 								}}
 							/>
 						)}
-						{project.GitHub && (
+						{p.project.GitHub && (
 							<GitHubIcon
 								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
 								onClick={(
 									e: React.MouseEvent<SVGSVGElement>
 								) => {
 									e.stopPropagation();
-									window.open(project.GitHub);
+									window.open(p.project.GitHub);
 								}}
 							/>
 						)}

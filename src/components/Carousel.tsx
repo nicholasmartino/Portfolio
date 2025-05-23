@@ -1,10 +1,16 @@
 import { a, useSpring } from '@react-spring/three';
 import { Text } from '@react-three/drei';
-import { Canvas, useLoader, useThree } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
-import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
+import {
+	EdgesGeometry,
+	LineSegments,
+	Mesh,
+	Shape,
+	ShapeGeometry,
+	Texture,
+} from 'three';
 import { XIcon } from '../../assets/svg/XIcon';
-import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -140,7 +146,7 @@ type CarouselCardProps = {
 	title: string;
 	subtitle: string;
 	description: string;
-	imageUrl: string;
+	texture?: Texture;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -153,48 +159,39 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		title,
 		subtitle,
 		description,
-		imageUrl,
+		texture,
 		width,
 		height,
 		cameraX,
 		highlighted,
 	} = props;
 
-	// Use the custom loader
-	const loadedTexture = useLoader(PortfolioTextureLoader, imageUrl);
+	const customEase = (t: number) => t * (3 - t);
 
-	const customEase = (t: number) => t * (3 - t); // A simple ease-out
-
-	// Create animated springs for position, rotation, and scale
 	const { posX, posZ, rotY, scale } = useSpring({
 		posX: highlighted
 			? position
 			: position < cameraX
 				? position - width * 1.8
-				: (position + width * 2) / window.devicePixelRatio, // Move to the center when highlighted
-		posZ: highlighted ? 0 : -5, // Move forward when highlighted
-		rotY: highlighted
-			? 0 // No rotation for the highlighted card (facing forward)
-			: position < cameraX
-				? 0 // Rotate slightly clockwise
-				: -Math.PI / 1.5, // Rotate slightly counterclockwise
-		scale: highlighted ? 1 : 0.8, // Scale up when highlighted
+				: (position + width * 2) / window.devicePixelRatio,
+		posZ: highlighted ? 0 : -5,
+		rotY: highlighted ? 0 : position < cameraX ? 0 : -Math.PI / 1.5,
+		scale: highlighted ? 1 : 0.8,
 		opacity: highlighted ? 1 : 0.2,
 		config: {
 			tension: 90,
 			friction: 15,
-			mass: 0.01, // Adjust for smoothness
-			easing: customEase, // Apply custom easing function
+			mass: 0.01,
+			easing: customEase,
 		},
-		delay: highlighted ? 100 : 0, // Add a slight delay to the scaling for better fluidity
+		delay: highlighted ? 100 : 0,
 	});
 
 	const titleX = -width / 2 + 0.15;
 	const titleY = highlighted ? height * 0.5 : height * 0.45;
 
 	const imageWidth = width * 0.6;
-	// Use loadedTexture.image for dimensions.
-	const imgElement = loadedTexture?.image as HTMLImageElement;
+	const imgElement = texture?.image as HTMLImageElement;
 	const naturalImgWidth = imgElement?.naturalWidth || 1;
 	const naturalImgHeight = imgElement?.naturalHeight || 1;
 	const imageHeight = (imageWidth * naturalImgHeight) / naturalImgWidth;
@@ -222,17 +219,14 @@ export const CarouselCard = (props: CarouselCardProps) => {
 				maxWidth={width * 0.38}
 			/>
 
-			{highlighted && loadedTexture && (
+			{highlighted && texture && (
 				<>
 					<mesh position={[-width * 0.2, 0, -0.02]}>
 						<planeGeometry
 							attach="geometry"
 							args={[imageWidth, imageHeight]}
 						/>
-						<meshBasicMaterial
-							attach="material"
-							map={loadedTexture}
-						/>
+						<meshBasicMaterial attach="material" map={texture} />
 					</mesh>
 				</>
 			)}
