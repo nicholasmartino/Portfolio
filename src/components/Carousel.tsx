@@ -1,16 +1,10 @@
 import { a, useSpring } from '@react-spring/three';
 import { Text } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
-import {
-	EdgesGeometry,
-	LineSegments,
-	Mesh,
-	Shape,
-	ShapeGeometry,
-	Texture,
-} from 'three';
+import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
 import { XIcon } from '../../assets/svg/XIcon';
+import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -146,7 +140,7 @@ type CarouselCardProps = {
 	title: string;
 	subtitle: string;
 	description: string;
-	texture?: Texture;
+	imageUrl?: string;
 	width: number;
 	height: number;
 	cameraX: number;
@@ -159,12 +153,27 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		title,
 		subtitle,
 		description,
-		texture,
+		imageUrl,
 		width,
 		height,
 		cameraX,
 		highlighted,
 	} = props;
+
+	if (!imageUrl) {
+		// This component is usually part of a list that might be filtered by Projects.tsx
+		// or Projects.tsx Suspense handles its loading. If it can reach here without imageUrl,
+		// it means no texture to load. Render nothing or a placeholder.
+		// Considering it's for a carousel, usually an image is expected.
+		// For now, let's assume Projects.tsx filters out items with no p.Image for CarouselCard
+		// or the <Suspense> in Projects.tsx handles this by not rendering it until imageUrl is valid.
+		// If a placeholder is needed here, it would be simple: return <mesh><boxGeometry /></mesh> or null;
+		// Given useLoader will suspend, this check might be redundant if Projects.tsx always provides valid imageUrl.
+	}
+
+	const texture = imageUrl
+		? useLoader(PortfolioTextureLoader, imageUrl)
+		: null;
 
 	const customEase = (t: number) => t * (3 - t);
 
@@ -195,6 +204,11 @@ export const CarouselCard = (props: CarouselCardProps) => {
 	const naturalImgWidth = imgElement?.naturalWidth || 1;
 	const naturalImgHeight = imgElement?.naturalHeight || 1;
 	const imageHeight = (imageWidth * naturalImgHeight) / naturalImgWidth;
+
+	if (!texture) {
+		// Or return a placeholder mesh if this CarouselCard must render something
+		return null;
+	}
 
 	return (
 		<a.mesh

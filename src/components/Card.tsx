@@ -1,17 +1,18 @@
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { useRef } from 'react';
 import { Mesh, Texture } from 'three';
+import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CardProps = {
 	title: string;
-	texture?: Texture;
+	imageUrl?: string;
 	date: [Date, Date];
 	children: React.ReactNode;
 	clickHandler: () => void;
 	interact?: boolean;
 };
 
-const CardPlaneInternal = (props: { texture?: Texture }) => {
+const CardPlaneInternal = (props: { texture: Texture }) => {
 	const meshRef = useRef<Mesh>(null!);
 
 	useFrame(() => {
@@ -19,10 +20,6 @@ const CardPlaneInternal = (props: { texture?: Texture }) => {
 			// Example: meshRef.current.rotation.x += 0.01;
 		}
 	});
-
-	if (!props.texture) {
-		return null;
-	}
 
 	const img = props.texture.image as HTMLImageElement;
 	const aspect = img ? (img.naturalWidth || 1) / (img.naturalHeight || 1) : 1;
@@ -38,7 +35,17 @@ const CardPlaneInternal = (props: { texture?: Texture }) => {
 };
 
 export const Card = (props: CardProps) => {
-	const { title, texture, date, children, clickHandler, interact } = props;
+	const { title, imageUrl, date, children, clickHandler, interact } = props;
+
+	if (!imageUrl) {
+		return (
+			<div className="bg-gray-300 rounded-xl h-60 flex justify-center items-center text-gray-500">
+				Image not available
+			</div>
+		);
+	}
+
+	const texture = useLoader(PortfolioTextureLoader, imageUrl);
 
 	const formatDate = (dateTuple: [Date, Date]) => {
 		return `${dateTuple[0].toLocaleString('default', {

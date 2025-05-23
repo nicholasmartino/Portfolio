@@ -1,12 +1,9 @@
 import { Link } from '@mui/icons-material';
-import { useLoader } from '@react-three/fiber';
-import { useEffect, useState } from 'react';
-import { Texture } from 'three';
+import { Suspense, useEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
 import { Card } from '../components/Card';
 import { Carousel, CarouselCard } from '../components/Carousel';
-import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 export const Projects = () => {
 	const [openProject, setOpenProject] = useState<number | undefined>(
@@ -71,12 +68,6 @@ export const Projects = () => {
 
 	const { cardWidth, cardHeight, spacing } = cardDimensions;
 
-	const textureProjects: { project: Project; texture: Texture }[] =
-		projects.map((p) => {
-			const texture = useLoader(PortfolioTextureLoader, p.Image);
-			return { project: p, texture: texture };
-		});
-
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
@@ -88,57 +79,74 @@ export const Projects = () => {
 						setPrevious={previousProject}
 						spacing={spacing}
 					>
-						{textureProjects.map((p, i) => (
-							<CarouselCard
-								key={p.project.Title + i}
-								position={i * spacing}
-								title={p.project.Title}
-								subtitle={p.project.Subtitle}
-								description={p.project.Description}
-								texture={p.texture}
-								highlighted={i == openProject}
-								width={cardWidth}
-								height={cardHeight}
-								cameraX={openProject * spacing}
-							/>
+						{projects.map((p, i) => (
+							<Suspense
+								fallback={null}
+								key={p.Title + i + '-carousel-suspense'}
+							>
+								<CarouselCard
+									key={p.Title + i}
+									position={i * spacing}
+									title={p.Title}
+									subtitle={p.Subtitle}
+									description={p.Description}
+									imageUrl={p.Image}
+									highlighted={i == openProject}
+									width={cardWidth}
+									height={cardHeight}
+									cameraX={openProject * spacing}
+								/>
+							</Suspense>
 						))}
 					</Carousel>
 				</div>
 			)}
-			{textureProjects.map((p, i) => (
-				<Card
-					key={p.project.Title + i}
-					title={p.project.Title}
-					texture={p.texture}
-					date={p.project.Date}
-					clickHandler={() => openCarousel(i)}
-					interact={openProject == undefined}
+			{projects.map((project: Project, i: number) => (
+				<Suspense
+					fallback={
+						<div
+							key={`card-placeholder-${i}`}
+							className="bg-gray-200 rounded-xl h-60 flex justify-center items-center"
+						>
+							Loading...
+						</div>
+					}
+					key={project.Title + i + '-card'}
 				>
-					<div className="flex gap-2">
-						{p.project.Link && (
-							<Link
-								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
-								onClick={(
-									e: React.MouseEvent<SVGSVGElement>
-								) => {
-									e.stopPropagation();
-									window.open(p.project.Link);
-								}}
-							/>
-						)}
-						{p.project.GitHub && (
-							<GitHubIcon
-								className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
-								onClick={(
-									e: React.MouseEvent<SVGSVGElement>
-								) => {
-									e.stopPropagation();
-									window.open(p.project.GitHub);
-								}}
-							/>
-						)}
-					</div>
-				</Card>
+					<Card
+						key={project.Title + i}
+						title={project.Title}
+						imageUrl={project.Image}
+						date={project.Date}
+						clickHandler={() => openCarousel(i)}
+						interact={openProject == undefined}
+					>
+						<div className="flex gap-2">
+							{project.Link && (
+								<Link
+									className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+									onClick={(
+										e: React.MouseEvent<SVGSVGElement>
+									) => {
+										e.stopPropagation();
+										window.open(project.Link);
+									}}
+								/>
+							)}
+							{project.GitHub && (
+								<GitHubIcon
+									className="hover:fill-gray-400 group-hover:opacity-100 opacity-0"
+									onClick={(
+										e: React.MouseEvent<SVGSVGElement>
+									) => {
+										e.stopPropagation();
+										window.open(project.GitHub);
+									}}
+								/>
+							)}
+						</div>
+					</Card>
+				</Suspense>
 			))}
 		</div>
 	);
