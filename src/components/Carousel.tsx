@@ -224,44 +224,6 @@ export const CarouselCard = (props: CarouselCardProps) => {
 				positionY={-imageHeight / 2}
 			/>
 
-			<CarouselCardText
-				title={highlighted ? title : ''}
-				subtitle={highlighted ? subtitle : ''}
-				description={highlighted ? description : ''}
-				titleX={titleX}
-				titleY={titleY}
-				maxWidth={width * 0.38}
-			/>
-
-			{highlighted && texture && (
-				<>
-					<mesh position={[-width * 0.2, 0, -0.02]}>
-						<planeGeometry
-							attach="geometry"
-							args={[imageWidth, imageHeight]}
-						/>
-						<meshBasicMaterial attach="material" map={texture} />
-					</mesh>
-				</>
-			)}
-		</a.mesh>
-	);
-};
-
-type CarouselCardTextProps = {
-	title: string;
-	subtitle: string;
-	description: string;
-	titleX: number;
-	titleY: number;
-	maxWidth: number;
-};
-
-const CarouselCardText = (props: CarouselCardTextProps) => {
-	const { title, subtitle, description, titleX, titleY, maxWidth } = props;
-
-	return (
-		<>
 			<Text
 				position={[titleX, titleY, 0.2]}
 				fontSize={0.15 * window.devicePixelRatio}
@@ -270,7 +232,7 @@ const CarouselCardText = (props: CarouselCardTextProps) => {
 				anchorY="top"
 				fontWeight={700}
 			>
-				{title}
+				{highlighted ? title : ''}
 			</Text>
 
 			<Text
@@ -284,23 +246,35 @@ const CarouselCardText = (props: CarouselCardTextProps) => {
 				color="#77777"
 				anchorX="left"
 				anchorY="top"
-				maxWidth={maxWidth}
+				maxWidth={width * 0.4}
 			>
-				{subtitle}
+				{highlighted ? subtitle : ''}
 			</Text>
 
 			<Text
-				position={[1.1, 0, 0.2]}
+				position={[0, 0, 0.2]}
 				overflowWrap="break-word"
 				fontSize={0.06 * window.devicePixelRatio}
 				color="#777777"
 				anchorX="left"
 				anchorY="middle"
 				textAlign="left"
-				maxWidth={maxWidth * 0.9}
+				maxWidth={width}
 			>
-				{description}
+				{highlighted ? description : ''}
 			</Text>
-		</>
+
+			{highlighted && texture && (
+				<>
+					<mesh position={[-width * 0.2, 0, -0.02]}>
+						<planeGeometry
+							attach="geometry"
+							args={[imageWidth * 0.95, imageHeight * 0.95]}
+						/>
+						<meshBasicMaterial attach="material" map={texture} />
+					</mesh>
+				</>
+			)}
+		</a.mesh>
 	);
 };

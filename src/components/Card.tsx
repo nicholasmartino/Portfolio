@@ -21,15 +21,21 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 		}
 	});
 
-	const img = props.texture.image as HTMLImageElement;
-	const aspect = img ? (img.naturalWidth || 1) / (img.naturalHeight || 1) : 1;
-	const planeWidth = 4;
-	const planeHeight = planeWidth / aspect;
+	// Calculate the plane size to fill the entire canvas/card area
+	// The camera is at z=5 with fov=50, so we need to calculate the visible area
+	const distance = 5; // Camera z position
+	const fov = 50 * (Math.PI / 180); // Convert to radians
+	const visibleHeight = 2 * Math.tan(fov / 2) * distance;
+	const visibleWidth = visibleHeight * (16 / 9); // Approximate card aspect ratio
 
 	return (
-		<mesh ref={meshRef} scale={[planeWidth, planeHeight, 1]}>
+		<mesh
+			ref={meshRef}
+			scale={[visibleWidth, visibleHeight, 1]}
+			position={[0, 0, 0]}
+		>
 			<planeGeometry args={[1, 1]} />
-			<meshBasicMaterial map={props.texture} transparent />
+			<meshBasicMaterial map={props.texture} transparent={false} />
 		</mesh>
 	);
 };
