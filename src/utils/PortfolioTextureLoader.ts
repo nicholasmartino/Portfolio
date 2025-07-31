@@ -17,6 +17,7 @@ class ImageLoaderWithReferrerPolicy extends ImageLoader {
 		onProgress?: (event: ProgressEvent) => void,
 		onError?: (event: unknown) => void
 	): HTMLImageElement {
+		console.log(onProgress);
 		const scope = this; // To access 'this' (ImageLoader instance) in callbacks
 
 		const image = document.createElementNS(

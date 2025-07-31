@@ -66,7 +66,7 @@ export const Projects = () => {
 		return () => window.removeEventListener('resize', handleResize);
 	}, []);
 
-	const { cardWidth, cardHeight, spacing } = cardDimensions;
+	const { cardWidth, spacing } = cardDimensions;
 
 	return (
 		<div className="grid grid-cols-3 gap-4 mt-10">
