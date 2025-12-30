@@ -33,7 +33,7 @@ export const SideMenu = (props: SideMenuProps) => {
 	}, [sections]);
 
 	return (
-		<div className="fixed left-2 pb-14 transform -translate-y-1/2 top-1/2 flex flex-col">
+		<div className="fixed bottom-0 w-full md:w-auto justify-center flex flex-row md:left-2 md:flex-col z-10 md:pb-14 md:transform md:-translate-y-1/2 md:top-1/2">
 			{sections.map((section, i) => (
 				<Button
 					key={i + section.Name}

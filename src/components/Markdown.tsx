@@ -43,7 +43,7 @@ export const ResumeMarkdown = (props: RenderMarkdownProps) => {
 					h2: (props) => <H2>{props.children}</H2>,
 					h3: (props) => (
 						<div>
-							<div className="w-3 h-3 -ml-[5px] bg-gray-500 rounded-full fill-slate-100" />
+							<div className="w-2 h-2 -ml-[3px] bg-gray-500 rounded-full fill-slate-100" />
 							<div className="border-l-2 pl-6">
 								<H3>{props.children}</H3>
 							</div>

@@ -15,7 +15,7 @@ export const About = () => {
 					<img></img>
 				</div>
 				<div>
-					<div className="flex flex-row">
+					<div className="md:flex">
 						<Highlight title="City:" description="Vancouver, BC" />
 						<Highlight
 							title="E-mail:"
@@ -26,10 +26,10 @@ export const About = () => {
 				</div>
 			</div>
 
-			<div className="flex flex-row gap-6">
+			<div className="md:flex gap-6">
 				<Markdown content={softSkills} />
 				<Markdown content={technicalSkills} className="pr-6" />
-				<Markdown content={toolKit} className="mt-12 pl-6" />
+				<Markdown content={toolKit} className="mt-12 md:pl-6" />
 			</div>
 		</div>
 	);

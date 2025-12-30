@@ -69,7 +69,7 @@ export const Projects = () => {
 	const { cardWidth, spacing } = cardDimensions;
 
 	return (
-		<div className="grid grid-cols-3 gap-4 mt-10">
+		<div className="grid md:grid-cols-3 gap-4 mt-10">
 			{openProject != undefined && (
 				<div>
 					<Carousel
