@@ -2,7 +2,7 @@ import { Link } from '@mui/material';
 import { a, useSpring } from '@react-spring/three';
 import { Html } from '@react-three/drei';
 import { Canvas, useLoader, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
@@ -57,9 +57,14 @@ type CarouselSceneProps = {
 
 const CarouselScene = (props: CarouselSceneProps) => {
 	const { children, cameraX } = props;
+	const prevCameraXRef = useRef<number>(cameraX);
 
 	useThree(({ camera }) => {
-		camera.position.setX(cameraX);
+		// Only update camera if position has actually changed
+		if (prevCameraXRef.current !== cameraX) {
+			camera.position.setX(cameraX);
+			prevCameraXRef.current = cameraX;
+		}
 	});
 
 	return (
@@ -79,50 +84,51 @@ type RoundedOutlineProps = {
 const RoundedOutline = (props: RoundedOutlineProps) => {
 	const shapeRef = useRef<Mesh>(null);
 	const lineRef = useRef<LineSegments>(null);
+	const geometryRef = useRef<ShapeGeometry | null>(null);
+	const edgesRef = useRef<EdgesGeometry | null>(null);
 
 	const { width, height, positionX, positionY } = props;
 
-	// Create a rounded rectangle shape with typed parameters
-	const createRoundedRectShape = (
-		width: number,
-		height: number,
-		radius: number
-	): Shape => {
-		const shape = new Shape();
-		// Center the shape around origin to match plane geometry positioning
-		const x = -width / 2;
-		const y = -height / 2;
+	// Create geometry only once and cache it
+	if (!geometryRef.current) {
+		const createRoundedRectShape = (
+			width: number,
+			height: number,
+			radius: number
+		): Shape => {
+			const shape = new Shape();
+			// Center the shape around origin to match plane geometry positioning
+			const x = -width / 2;
+			const y = -height / 2;
 
-		shape.moveTo(x + radius, y);
-		shape.lineTo(x + width - radius, y);
-		shape.quadraticCurveTo(x + width, y, x + width, y + radius);
-		shape.lineTo(x + width, y + height - radius);
-		shape.quadraticCurveTo(
-			x + width,
-			y + height,
-			x + width - radius,
-			y + height
-		);
-		shape.lineTo(x + radius, y + height);
-		shape.quadraticCurveTo(x, y + height, x, y + height - radius);
-		shape.lineTo(x, y + radius);
-		shape.quadraticCurveTo(x, y, x + radius, y);
+			shape.moveTo(x + radius, y);
+			shape.lineTo(x + width - radius, y);
+			shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+			shape.lineTo(x + width, y + height - radius);
+			shape.quadraticCurveTo(
+				x + width,
+				y + height,
+				x + width - radius,
+				y + height
+			);
+			shape.lineTo(x + radius, y + height);
+			shape.quadraticCurveTo(x, y + height, x, y + height - radius);
+			shape.lineTo(x, y + radius);
+			shape.quadraticCurveTo(x, y, x + radius, y);
 
-		return shape;
-	};
+			return shape;
+		};
 
-	// Define dimensions for the rounded rectangle
-	const shape: Shape = createRoundedRectShape(width, height, 0.15);
-
-	// Use the edges of the geometry to create an outline
-	const geometry: ShapeGeometry = new ShapeGeometry(shape);
-	const edges: EdgesGeometry = new EdgesGeometry(geometry);
+		const shape: Shape = createRoundedRectShape(width, height, 0.15);
+		geometryRef.current = new ShapeGeometry(shape);
+		edgesRef.current = new EdgesGeometry(geometryRef.current);
+	}
 
 	return (
 		<>
 			<mesh
 				ref={shapeRef}
-				geometry={geometry}
+				geometry={geometryRef.current!}
 				position={[positionX, positionY, 0]}
 			>
 				<meshStandardMaterial
@@ -134,7 +140,7 @@ const RoundedOutline = (props: RoundedOutlineProps) => {
 			</mesh>
 			<lineSegments
 				ref={lineRef}
-				geometry={edges}
+				geometry={edgesRef.current!}
 				position={[positionX, positionY, 0]}
 			>
 				<lineBasicMaterial color="darkgray" />
@@ -160,7 +166,7 @@ type CarouselCardProps = {
 	highlighted?: boolean;
 };
 
-export const CarouselCard = (props: CarouselCardProps) => {
+const CarouselCardComponent = (props: CarouselCardProps) => {
 	const {
 		position,
 		title,
@@ -174,20 +180,10 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		highlighted,
 	} = props;
 
-	if (!imageUrl) {
-		// This component is usually part of a list that might be filtered by Projects.tsx
-		// or Projects.tsx Suspense handles its loading. If it can reach here without imageUrl,
-		// it means no texture to load. Render nothing or a placeholder.
-		// Considering it's for a carousel, usually an image is expected.
-		// For now, let's assume Projects.tsx filters out items with no p.Image for CarouselCard
-		// or the <Suspense> in Projects.tsx handles this by not rendering it until imageUrl is valid.
-		// If a placeholder is needed here, it would be simple: return <mesh><boxGeometry /></mesh> or null;
-		// Given useLoader will suspend, this check might be redundant if Projects.tsx always provides valid imageUrl.
-	}
-
-	const texture = imageUrl
-		? useLoader(PortfolioTextureLoader, imageUrl)
-		: null;
+	// Hooks must be called unconditionally - always call useLoader
+	// Use a 1x1 transparent pixel as fallback if no imageUrl is provided
+	const fallbackUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+	const texture = useLoader(PortfolioTextureLoader, imageUrl || fallbackUrl);
 
 	const customEase = (t: number) => t * (3 - t);
 
@@ -214,16 +210,16 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		delay: highlighted ? 100 : 0,
 	});
 
+	// Return early if no texture
+	if (!texture) {
+		return null;
+	}
+
 	const imageWidth = width * 0.6;
-	const imgElement = texture?.image as HTMLImageElement;
+	const imgElement = texture.image as HTMLImageElement;
 	const naturalImgWidth = imgElement?.naturalWidth || 1;
 	const naturalImgHeight = imgElement?.naturalHeight || 1;
 	const imageHeight = (imageWidth * naturalImgHeight) / naturalImgWidth;
-
-	if (!texture) {
-		// Or return a placeholder mesh if this CarouselCard must render something
-		return null;
-	}
 
 	const imagePosition = [-width * 0.2, 0, 0];
 
@@ -315,3 +311,5 @@ export const CarouselCard = (props: CarouselCardProps) => {
 		</a.mesh>
 	);
 };
+
+export const CarouselCard = React.memo(CarouselCardComponent);
