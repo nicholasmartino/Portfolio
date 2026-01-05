@@ -58,11 +58,9 @@ export const ResumeMarkdown = (props: RenderMarkdownProps) => {
 						</ul>
 					),
 					li: (props) => <li className="pl-1">{props.children}</li>,
-					// handle ** **
 					strong: (props) => (
 						<strong className="font-bold">{props.children}</strong>
 					),
-					// divider
 					hr: () => <hr className="mt-4 mb-4 border-gray-300" />,
 				} as Components
 			}
