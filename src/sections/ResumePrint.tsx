@@ -7,7 +7,13 @@ import ToolKit from '../../content/ToolKit.md';
 import About from '../../content/About.md';
 import '../styles/resume-print.css';
 
-const PrintMarkdown = ({ content, className }: { content: string; className?: string }) => {
+const PrintMarkdown = ({
+	content,
+	className,
+}: {
+	content: string;
+	className?: string;
+}) => {
 	return (
 		<ReactMarkdown
 			className={className}
@@ -17,19 +23,32 @@ const PrintMarkdown = ({ content, className }: { content: string; className?: st
 					h2: ({ children }) => (
 						<h2 className="print-section-title">{children}</h2>
 					),
-					h3: ({ children }) => <h3 className="print-h3">{children}</h3>,
+					h3: ({ children }) => (
+						<h3 className="print-h3">{children}</h3>
+					),
 					p: ({ children }) => <p className="print-p">{children}</p>,
-					ul: ({ children }) => <ul className="print-ul">{children}</ul>,
-					li: ({ children }) => <li className="print-li">{children}</li>,
+					ul: ({ children }) => (
+						<ul className="print-ul">{children}</ul>
+					),
+					li: ({ children }) => (
+						<li className="print-li">{children}</li>
+					),
 					strong: ({ children }) => (
 						<strong className="print-strong">{children}</strong>
 					),
 					a: ({ children, href }) => (
-						<a href={href} className="print-link" target="_blank" rel="noopener noreferrer">
+						<a
+							href={href}
+							className="print-link"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
 							{children}
 						</a>
 					),
-					em: ({ children }) => <em className="print-em">{children}</em>,
+					em: ({ children }) => (
+						<em className="print-em">{children}</em>
+					),
 				} as Components
 			}
 		>
@@ -49,7 +68,9 @@ const SkillsMarkdown = ({ content }: { content: string }) => {
 					h3: ({ children }) => (
 						<h3 className="print-skills-title">{children}</h3>
 					),
-					p: ({ children }) => <p className="print-skills-p">{children}</p>,
+					p: ({ children }) => (
+						<p className="print-skills-p">{children}</p>
+					),
 					ul: ({ children }) => (
 						<ul className="print-skills-ul">{children}</ul>
 					),
@@ -79,13 +100,22 @@ const EducationMarkdown = ({ content }: { content: string }) => {
 					h3: ({ children }) => (
 						<h3 className="print-edu-title">{children}</h3>
 					),
-					p: ({ children }) => <p className="print-edu-p">{children}</p>,
+					p: ({ children }) => (
+						<p className="print-edu-p">{children}</p>
+					),
 					strong: ({ children }) => (
 						<strong className="print-strong">{children}</strong>
 					),
-					em: ({ children }) => <em className="print-edu-em">{children}</em>,
+					em: ({ children }) => (
+						<em className="print-edu-em">{children}</em>
+					),
 					a: ({ children, href }) => (
-						<a href={href} className="print-link" target="_blank" rel="noopener noreferrer">
+						<a
+							href={href}
+							className="print-link"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
 							{children}
 						</a>
 					),
@@ -112,9 +142,29 @@ export const ResumePrint = () => {
 				<p className="print-title">Software Engineer</p>
 				<p className="print-contact">
 					nicholas.martino@hotmail.com | +1 (236) 788 4287 |{' '}
-					<a href="https://www.linkedin.com/in/nicmartino/" target="_blank" rel="noopener noreferrer">LinkedIn</a> |{' '}
-					<a href="https://github.com/nicholasmartino/" target="_blank" rel="noopener noreferrer">GitHub</a> |{' '}
-					<a href="https://nicholasmartino.com" target="_blank" rel="noopener noreferrer">Portfolio</a>
+					<a
+						href="https://www.linkedin.com/in/nicmartino/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						LinkedIn
+					</a>{' '}
+					|{' '}
+					<a
+						href="https://github.com/nicholasmartino/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHub
+					</a>{' '}
+					|{' '}
+					<a
+						href="https://nicholasmartino.com"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Portfolio
+					</a>
 				</p>
 			</header>
 
@@ -127,9 +177,9 @@ export const ResumePrint = () => {
 			<div className="print-columns">
 				{/* Left sidebar */}
 				<aside className="print-sidebar">
-					<SkillsMarkdown content={ToolKit} />
 					<SkillsMarkdown content={TechnicalSkills} />
 					<SkillsMarkdown content={SoftSkills} />
+					<SkillsMarkdown content={ToolKit} />
 					<EducationMarkdown content={Education} />
 				</aside>
 
