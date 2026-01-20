@@ -8,14 +8,14 @@
 _2023 – Current_
 
 - Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
-- Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering software products.
-- Authored and reviewed software design documents for major features and performed code reviews on feature implementations.
+- Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering softwares.
+- Authored and reviewed software design documents for major features and performed several code reviews.
 - Provided user support, troubleshooting and refining the app from user feedback.
 - Authored unit, integration, and behavior-driven tests to enhance system quality and robustness.
 - Built interactive 3D visualization for building and structural models using Three.js and WebGL.
 - Built structural design generation systems following building design codes.
-- Design and implemented 3D and parametric modelling interactions in the web.
-- Architected multi-option data visualizations, dashboards and data exports for building statistics and carbon metrics.
+- Designed and implemented 3D and parametric modelling interactions in the web.
+- Architected multi-option data visualizations, dashboards and exports for building statistics and carbon metrics.
 - Developed and maintained 2D fabrication drawing systems.
 - Created and enhanced Grasshopper components for CAD integration.
 - Collaborated on language systems to perform queries 3D models for fabrications.
@@ -30,7 +30,7 @@ _2022 – 2023_
 - Led QA/QC framework implementation using test-driven development.
 - Developed and deployed a Vue.js web app with WebSocket server for real-time construction data visualization.
 - Created a technical documentation pipeline using DocFX and GitHub Actions.
-- Refactored legacy codebase: removed 200k+ lines of dead code, improved modularity, and increased test coverage.
+- Refactored legacy codebase: removed 200k+ lines of dead code, improved modularity and test coverage.
 - Integrated third-party APIs and automated Jira issue creation from commits.
 - Automated data extraction tasks including database backups and Lidar/GIS data scraping with Python.
 

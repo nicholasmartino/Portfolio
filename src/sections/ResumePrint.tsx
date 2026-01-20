@@ -139,7 +139,7 @@ export const ResumePrint = () => {
 			{/* Header */}
 			<header className="print-header">
 				<h1 className="print-name">NICHOLAS MARTINO</h1>
-				<p className="print-title">Software Engineer</p>
+				<p className="print-title">Software Developer</p>
 				<p className="print-contact">
 					nicholas.martino@hotmail.com | +1 (236) 788 4287 |{' '}
 					<a
