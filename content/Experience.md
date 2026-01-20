@@ -8,7 +8,7 @@
 _2023 – Current_
 
 - Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
-- Resolved 400+ tickets while implementing new features across cross-platform products.
+- Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering software products.
 - Authored and reviewed software design documents for major features and performed code reviews on feature implementations.
 - Provided user support, troubleshooting and refining the app from user feedback.
 - Authored unit, integration, and behavior-driven tests to enhance system quality and robustness.
