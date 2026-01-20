@@ -1,9 +1,9 @@
 ## EDUCATION
 
-### Ph.D. Computational Design
+### Ph.D. Candidate
 
 **University of British Columbia**
-_2019 – Current_
+_2019 – 2025_
 
 ### M.Sc. Architecture & Urban Design
 

@@ -4,65 +4,65 @@
 
 ### SOFTWARE DEVELOPER
 
-[**StructureCraft**](https://structurecraft.com/)  
+[**StructureCraft**](https://structurecraft.com/)
 _2023 – Current_
 
-- Helped to design, develop and refactor [Branch3D](https://www.branch3d.com/), a computational modelling application for designing and detailing structural systems built on C# and React.
-- Solved 200+ tickets, 80+ bugs, designed and implemented new features.
+- Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
+- Resolved 400+ tickets while implementing new features across cross-platform products.
+- Authored and reviewed software design documents for major features and performed code reviews on feature implementations.
 - Provided user support, troubleshooting and refining the app from user feedback.
-- Designed and developed interactive interfaces for editing 2D drawings.
-- Authored comprehensive unit, integration and behavior-driven tests.
-- Developed 3D interactions for structural design systems with Three.js.
-- Implemented DTOs to ensure robust and efficient communication between layers.
-- Spearheaded the implementation of parametric design features, allowing for dynamic adjustments and optimizations in real-time.
-- Collaborated on compiler optimizations to query a 3D model taking into account performance and computation time.
+- Authored unit, integration, and behavior-driven tests to enhance system quality and robustness.
+- Built interactive 3D visualization for building and structural models using Three.js and WebGL.
+- Built structural design generation systems following building design codes.
+- Design and implemented 3D and parametric modelling interactions in the web.
+- Architected multi-option data visualizations, dashboards and data exports for building statistics and carbon metrics.
+- Developed and maintained 2D fabrication drawing systems.
+- Created and enhanced Grasshopper components for CAD integration.
+- Collaborated on language systems to perform queries 3D models for fabrications.
 
 ### SOFTWARE DEVELOPER
 
-[**Intelligent City**](https://intelligent-city.com/)  
+[**Intelligent City**](https://intelligent-city.com/)
 _2022 – 2023_
 
-- Developed tools for generating building models for manufacturing and fabrication using C#, Python, and JavaScript. Automated hours of manual work.
-- Implemented domain-driven design. Enhanced clarity, defined contexts, and helped optimize the overall software architecture.
-- Led the implementation of QA/QC framework. Practiced TDD.
-- Developed and deployed a [Vue.js web app](#) and a WebSocket server to visualize construction data in real time connected with 3D and building information.
-- Developed a technical documentation pipeline using DocFX and GitHub Actions.
-- Integrated Jira issue creation from code commits.
-- Helped to refactor legacy code. Deleted more than 200k lines of code. Improved coupling and modularity. Increased stability, throughput, and test coverage.
-- Implemented API integrations with third-party applications.
-- Automated data scraping tasks such as low code database backups and Lidar/GIS data extraction with Python to construct scenarios for architectural visualization.
+- Built tools for generating building models for manufacturing and fabrication using C#, Python, and JavaScript, automating hours of manual work.
+- Implemented domain-driven design to define bounded contexts and optimize software architecture.
+- Led QA/QC framework implementation using test-driven development.
+- Developed and deployed a Vue.js web app with WebSocket server for real-time construction data visualization.
+- Created a technical documentation pipeline using DocFX and GitHub Actions.
+- Refactored legacy codebase: removed 200k+ lines of dead code, improved modularity, and increased test coverage.
+- Integrated third-party APIs and automated Jira issue creation from commits.
+- Automated data extraction tasks including database backups and Lidar/GIS data scraping with Python.
 
 ### SOFTWARE DEVELOPER
 
-[**Krahn Group of Companies**](https://krahn.com/) | Freelancer  
+[**Krahn Group of Companies**](https://krahn.com/) | Freelancer
 _2021 – 2022_
 
-- Developed a [web platform](#) to assess the feasibility of real estate properties across Metro Vancouver using Python Django and Vue.js.
-- Deployed user authentication API using Node and AWS Lambda.
-- Utilized Django REST Framework to build server-side geospatial APIs.
-- Handled development and management of front end and user interfaces with HTML, CSS, and JavaScript (Vue.js and Vuex).
-- Stored and managed geospatial data using MongoDB.
-- Collaborated with clients in the design process of user interfaces.
-- Helped to save hours on site selection and development feasibility research by automating manual tasks and data flows.
+- Developed a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
+- Built geospatial REST APIs with Django REST Framework and MongoDB.
+- Deployed serverless authentication using Node.js and AWS Lambda.
+- Designed and implemented frontend interfaces with Vue.js and Vuex.
+- Automated site selection workflows, reducing manual feasibility research time.
+- Collaborated with clients on UI/UX design decisions.
 
 ### DATA ANALYST
 
-**University of British Columbia** | [elementslab](https://elementslab.ca/)  
+**University of British Columbia** | [elementslab](https://elementslab.ca/)
 _2019 – 2022_
 
-- Applied data science and AI methods for tracking spatial problems. Generated [scenarios](#) using spatial algorithms.
-- Assessed spatial indicators with Python, Mapbox, and QGIS.
-- Developed Random Forests [predictive models](#) to forecast mobility behavior, rent prices, and land value based on urban form using Sci-Kit Learn.
-- Designed data visualization schemes and displayed results of spatial analysis processes using [Plotly dashboards](#) deployed on AWS.
-- Assisted in the implementation of a Gaussian Mixture [classification model](#) for clustering urban neighborhoods based on urban form data sets.
-- Acquired experience in data mining scraping more than 400,000 datapoints from Craigslist using Python.
-- Developed a Generative Adversarial Networks [deep learning model](#) to generate building footprints based on parcel shape and zoning using TensorFlow.
-- Contributed to urban planning decision-making in collaboration with the Cities of Vancouver, Prince George, and Victoria.
+- Applied data science and AI methods to analyze spatial problems using Python, Mapbox, and QGIS.
+- Built Random Forest predictive models to forecast mobility, rent prices, and land value using Scikit-learn.
+- Developed a GAN deep learning model with TensorFlow to generate building footprints from parcel data.
+- Implemented Gaussian Mixture clustering models for urban neighborhood classification.
+- Created Plotly dashboards deployed on AWS to visualize spatial analysis results.
+- Scraped and processed 400,000+ datapoints from Craigslist for urban research.
+- Contributed to urban planning decisions with the Cities of Vancouver, Prince George, and Victoria.
 
 ### GIS DEVELOPER
 
-**ESRI Canada** | [Mitacs Accelerate Scholarship](https://www.mitacs.ca/our-programs/accelerate-fellowship-students-postdocs/)  
+**ESRI Canada** | [Mitacs Accelerate Scholarship](https://www.mitacs.ca/our-programs/accelerate-fellowship-students-postdocs/)
 _2021 – 2022_
 
-- Designed and developed [dashboard applications](#) for comparing urban scenarios using Python and ESRI dashboards, allowing municipalities to quickly assess the effects of urban policy scenarios.
-- Collaborated using GitHub and version control.
+- Designed dashboard applications for comparing urban scenarios using Python and ESRI tools.
+- Enabled municipalities to assess effects of urban policy scenarios through interactive visualizations.
