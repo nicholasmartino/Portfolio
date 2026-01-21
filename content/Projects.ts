@@ -26,9 +26,19 @@ enum Stack {
 	Plotly,
 	ThreeJS,
 	R,
+	Supabase,
 }
 
 export const projects: Project[] = [
+	{
+		Title: 'Foredeck',
+		Subtitle: 'Finance and investment management platform',
+		Date: [new Date(2025, 6), new Date(2026, 1)] as [Date, Date],
+		Description:
+			'Side project for an integrated investment platform to research, analyze and allocate financial investments across multiple assets and institutions. \n\n Features include portfolio tracking across multiple accounts, performance analytics with historical benchmarking, dividend tracking, and tools to compare investment opportunities. The platform aggregates data from various brokerages to provide a unified view of net worth and asset allocation.',
+		Image: 'https://lh3.googleusercontent.com/d/11YazGzwE2nmemSaB1ziZFTFDMIFhi_kV',
+		Stack: [Stack.Typescript, Stack.React, Stack.Python, Stack.Supabase],
+	},
 	{
 		Title: 'Graph-Hop',
 		Subtitle: 'Version control for Grasshopper definitions.',
