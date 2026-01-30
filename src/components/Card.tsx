@@ -5,7 +5,7 @@ import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CardProps = {
 	title: string;
-	imageUrl?: string;
+	imageUrl: string;
 	videoUrl?: string;
 	date: [Date, Date];
 	children: React.ReactNode;
@@ -65,9 +65,6 @@ export const Card = (props: CardProps) => {
 	} = props;
 	const [hover, setHover] = useState(false);
 
-	const texture = useLoader(PortfolioTextureLoader, imageUrl ?? '');
-	const videoTexture = useLoader(PortfolioTextureLoader, videoUrl ?? '');
-
 	const formatDate = (dateTuple: [Date, Date]) => {
 		return `${dateTuple[0].toLocaleString('default', {
 			month: 'long',
@@ -79,7 +76,9 @@ export const Card = (props: CardProps) => {
 		)}, ${dateTuple[1].getFullYear()}`;
 	};
 
-	if (!imageUrl && !videoUrl) {
+	const texture = useLoader(PortfolioTextureLoader, imageUrl);
+
+	if (!texture) {
 		return (
 			<div className="bg-gray-300 rounded-xl h-60 flex justify-center items-center text-gray-500">
 				Image not available
@@ -111,10 +110,6 @@ export const Card = (props: CardProps) => {
 
 				{(!hover || !videoUrl) && texture && (
 					<CardPlaneInternal texture={texture} />
-				)}
-
-				{hover && videoUrl && videoTexture && (
-					<CardPlaneInternal texture={videoTexture} />
 				)}
 			</Canvas>
 
