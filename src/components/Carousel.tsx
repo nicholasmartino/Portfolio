@@ -1,11 +1,13 @@
 import { Link } from '@mui/material';
 import { a, useSpring } from '@react-spring/three';
 import { Html } from '@react-three/drei';
-import { Canvas, useLoader, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import { MathUtils } from 'three';
 import React, { useEffect, useRef } from 'react';
 import { EdgesGeometry, LineSegments, Mesh, Shape, ShapeGeometry } from 'three';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
+import { useCarouselStore } from '../stores/carouselStore';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
 
 type CarouselProps = {
@@ -20,7 +22,13 @@ type CarouselProps = {
 export const Carousel = (props: CarouselProps) => {
 	const { children, position, spacing, onClose, setNext, setPrevious } =
 		props;
-	const totalCards = children.length; // Number of cards
+	const totalCards = children.length;
+	const setCameraX = useCarouselStore((s) => s.setCameraX);
+
+	// Sync cameraX store whenever position/spacing changes
+	useEffect(() => {
+		setCameraX(position * spacing);
+	}, [position, spacing, setCameraX]);
 
 	// Handle arrow key navigation
 	useEffect(() => {
@@ -42,9 +50,7 @@ export const Carousel = (props: CarouselProps) => {
 				onClick={onClose}
 			/>
 			<Canvas shadows>
-				<CarouselScene cameraX={position * spacing}>
-					{children}
-				</CarouselScene>
+				<CarouselScene>{children}</CarouselScene>
 			</Canvas>
 		</div>
 	);
@@ -52,19 +58,15 @@ export const Carousel = (props: CarouselProps) => {
 
 type CarouselSceneProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
-	cameraX: number;
 };
 
 const CarouselScene = (props: CarouselSceneProps) => {
-	const { children, cameraX } = props;
-	const prevCameraXRef = useRef<number>(cameraX);
+	const { children } = props;
+	const { camera } = useThree();
 
-	useThree(({ camera }) => {
-		// Only update camera if position has actually changed
-		if (prevCameraXRef.current !== cameraX) {
-			camera.position.setX(cameraX);
-			prevCameraXRef.current = cameraX;
-		}
+	useFrame(() => {
+		const targetX = useCarouselStore.getState().cameraX;
+		camera.position.x = MathUtils.lerp(camera.position.x, targetX, 0.08);
 	});
 
 	return (
@@ -162,7 +164,6 @@ type CarouselCardProps = {
 	width: number;
 	gitHubUrl?: string;
 	demoUrl?: string;
-	cameraX: number;
 	highlighted?: boolean;
 };
 
@@ -176,9 +177,10 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 		width,
 		gitHubUrl,
 		demoUrl,
-		cameraX,
 		highlighted,
 	} = props;
+
+	const cameraX = useCarouselStore((s) => s.cameraX);
 
 	// Hooks must be called unconditionally - always call useLoader
 	// Use a 1x1 transparent pixel as fallback if no imageUrl is provided

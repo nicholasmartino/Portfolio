@@ -81,40 +81,39 @@ export const Projects = () => {
 
 	const { cardWidth, spacing } = cardDimensions;
 
+	const isOpen = openProject != undefined;
+
 	return (
 		<div className="grid md:grid-cols-3 gap-4 mt-10">
-			{openProject != undefined && (
-				<div>
-					<Carousel
-						position={openProject}
-						onClose={closeCarousel}
-						setNext={nextProject}
-						setPrevious={previousProject}
-						spacing={spacing}
-					>
-						{projects.map((p, i) => (
-							<Suspense
-								fallback={null}
-								key={p.Title + i + '-carousel-suspense'}
-							>
-								<CarouselCard
-									key={p.Title + i}
-									position={i * spacing}
-									title={p.Title}
-									subtitle={p.Subtitle}
-									description={p.Description}
-									imageUrl={p.Image}
-									gitHubUrl={p.GitHub}
-									demoUrl={p.Link}
-									highlighted={i == openProject}
-									width={cardWidth}
-									cameraX={openProject * spacing}
-								/>
-							</Suspense>
-						))}
-					</Carousel>
-				</div>
-			)}
+			<div style={{ display: isOpen ? 'block' : 'none' }}>
+				<Carousel
+					position={openProject ?? 0}
+					onClose={closeCarousel}
+					setNext={nextProject}
+					setPrevious={previousProject}
+					spacing={spacing}
+				>
+					{projects.map((p, i) => (
+						<Suspense
+							fallback={null}
+							key={p.Title + i + '-carousel-suspense'}
+						>
+							<CarouselCard
+								key={p.Title + i}
+								position={i * spacing}
+								title={p.Title}
+								subtitle={p.Subtitle}
+								description={p.Description}
+								imageUrl={p.Image}
+								gitHubUrl={p.GitHub}
+								demoUrl={p.Link}
+								highlighted={isOpen && i == openProject}
+								width={cardWidth}
+							/>
+						</Suspense>
+					))}
+				</Carousel>
+			</div>
 			{projects.map((project: Project, i: number) => (
 				<Suspense
 					fallback={
