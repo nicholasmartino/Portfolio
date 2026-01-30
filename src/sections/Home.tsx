@@ -8,7 +8,7 @@ import { Scene } from '../components/Scene';
 export const Home = () => {
 	return (
 		<div className="md:flex flex-row w-full h-screen justify-between">
-			<div className="lg:w-7/12 items-center sm:h-1/2 flex ml-28  text-gray-700">
+			<div className="lg:w-7/12 items-center sm:h-1/2 mt-10 flex ml-28  text-gray-700">
 				<div className="flex-col text-left items-center justify-center">
 					<h1 className="font-bold text-6xl">Nicholas Martino</h1>
 					<TypewriterEffect />

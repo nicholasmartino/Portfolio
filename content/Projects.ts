@@ -50,16 +50,16 @@ export const projects: Project[] = [
 		Stack: [Stack.CSharp, Stack.React, Stack.Typescript, Stack.ThreeJS],
 		Link: 'https://github.com/graphhop',
 	},
-	// {
-	// 	Title: 'Branch 3D',
-	// 	Subtitle: 'Structural design, analysis and documentation software',
-	// 	Date: [new Date(2023, 7), new Date(Date.now())] as [Date, Date],
-	// 	Description:
-	// 		'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler, a structural analysis engine, and a drawing generator.',
-	// 	Image: 'https://video.wixstatic.com/video/f23e0a_9acf635eb9c0460eab0f515bd888c6ba/360p/mp4/file.mp4',
-	// 	Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
-	// 	Link: 'https://branch3d.com/',
-	// },
+	{
+		Title: 'Branch 3D',
+		Subtitle: 'Structural design, analysis and documentation software',
+		Date: [new Date(2023, 7), new Date(Date.now())] as [Date, Date],
+		Description:
+			'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler, a structural analysis engine, and a drawing generator.',
+		Image: 'https://lh3.googleusercontent.com/d/1tpEPepoau0yTmJU92E-TNe7YdLNM9v6z',
+		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
+		Link: 'https://branch3d.com/',
+	},
 	// {
 	// 	Title: 'Intelligent City',
 	// 	Subtitle: 'Architectural design and fabrication software',

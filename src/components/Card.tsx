@@ -1,4 +1,4 @@
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import { Mesh, Texture } from 'three';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
@@ -15,6 +15,7 @@ type CardProps = {
 
 const CardPlaneInternal = (props: { texture: Texture }) => {
 	const meshRef = useRef<Mesh>(null!);
+	const { viewport } = useThree();
 
 	useFrame(() => {
 		if (meshRef.current) {
@@ -22,28 +23,31 @@ const CardPlaneInternal = (props: { texture: Texture }) => {
 		}
 	});
 
-	// Calculate the plane size to fill the entire canvas/card area
-	// The camera is at z=5 with fov=50, so we need to calculate the visible area
-	const distance = 5; // Camera z position
-	const fov = 50 * (Math.PI / 180); // Convert to radians
-	const visibleHeight = 2 * Math.tan(fov / 2) * distance;
-
-	// Use actual texture aspect ratio instead of hardcoded 16:9
-	const textureAspectRatio =
+	const textureAspect =
 		props.texture.image.width / props.texture.image.height;
-	const visibleWidth = visibleHeight * textureAspectRatio;
+	const canvasAspect = viewport.width / viewport.height;
+
+	// "Cover" sizing: scale the plane to fill the entire visible area
+	let planeWidth, planeHeight;
+	if (textureAspect > canvasAspect) {
+		planeHeight = viewport.height;
+		planeWidth = viewport.height * textureAspect;
+	} else {
+		planeWidth = viewport.width;
+		planeHeight = viewport.width / textureAspect;
+	}
 
 	return (
 		<mesh
 			ref={meshRef}
-			scale={[visibleWidth, visibleHeight, 1]}
+			scale={[planeWidth, planeHeight, 1]}
 			position={[0, 0, 0]}
 		>
 			<planeGeometry args={[1, 1]} />
 			<meshBasicMaterial
 				map={props.texture}
 				transparent={true}
-				toneMapped={false} // Preserve original colors without tone mapping
+				toneMapped={false}
 			/>
 		</mesh>
 	);
@@ -61,20 +65,8 @@ export const Card = (props: CardProps) => {
 	} = props;
 	const [hover, setHover] = useState(false);
 
-	if (!imageUrl) {
-		return (
-			<div className="bg-gray-300 rounded-xl h-60 flex justify-center items-center text-gray-500">
-				Image not available
-			</div>
-		);
-	}
-
-	const texture = useLoader(PortfolioTextureLoader, imageUrl);
-
-	let videoTexture: Texture | null = null;
-	if (videoUrl) {
-		videoTexture = useLoader(PortfolioTextureLoader, videoUrl);
-	}
+	const texture = useLoader(PortfolioTextureLoader, imageUrl ?? '');
+	const videoTexture = useLoader(PortfolioTextureLoader, videoUrl ?? '');
 
 	const formatDate = (dateTuple: [Date, Date]) => {
 		return `${dateTuple[0].toLocaleString('default', {
@@ -87,10 +79,18 @@ export const Card = (props: CardProps) => {
 		)}, ${dateTuple[1].getFullYear()}`;
 	};
 
+	if (!imageUrl && !videoUrl) {
+		return (
+			<div className="bg-gray-300 rounded-xl h-60 flex justify-center items-center text-gray-500">
+				Image not available
+			</div>
+		);
+	}
+
 	return (
 		<div
 			key={title}
-			className={`bg-gray-800 rounded-xl h-60 w-full relative ${interact ? 'group pointer-events-auto' : 'pointer-events-none'}`}
+			className={`border rounded-xl h-60 w-full relative ${interact ? 'group pointer-events-auto' : 'pointer-events-none'}`}
 			onClick={clickHandler}
 			style={{ overflow: 'hidden' }}
 			onMouseEnter={() => setHover(true)}
