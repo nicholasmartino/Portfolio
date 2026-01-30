@@ -46,12 +46,25 @@ export const Projects = () => {
 
 	const getCardDimensions = () => {
 		const factor = 0.0033;
-		const height = window.innerHeight * (factor * window.devicePixelRatio);
+		const dpr = window.devicePixelRatio;
+
+		// Calculate the camera's visible width at z=0
+		// (default R3F PerspectiveCamera: z=5, fov=75)
+		const cameraZ = 5;
+		const fov = 75;
+		const aspect = window.innerWidth / window.innerHeight;
+		const visibleHeight =
+			2 * cameraZ * Math.tan((fov / 2) * (Math.PI / 180));
+		const visibleWidth = visibleHeight * aspect;
+
+		const rawCardWidth = window.innerWidth * factor * dpr;
+		const cardWidth = Math.min(rawCardWidth, visibleWidth * 0.75);
+		const height = window.innerHeight * (factor * dpr);
+
 		return {
 			cardHeight: height,
-			cardWidth: window.innerWidth * factor * window.devicePixelRatio,
-			spacing:
-				(window.innerWidth * (factor * window.devicePixelRatio)) / 22,
+			cardWidth,
+			spacing: cardWidth / 22,
 		};
 	};
 
