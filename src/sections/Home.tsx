@@ -34,7 +34,7 @@ const TypewriterEffect = () => {
 						strings: [
 							'Software Engineer',
 							'Full Stack Developer',
-							'Creative Developer',
+							'Product Engineer',
 						],
 						autoStart: true,
 						loop: true,
