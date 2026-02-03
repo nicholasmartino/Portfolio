@@ -27,6 +27,8 @@ enum Stack {
 	ThreeJS,
 	R,
 	Supabase,
+	ArcGIS,
+	QGIS,
 }
 
 export const projects: Project[] = [
@@ -135,6 +137,16 @@ export const projects: Project[] = [
 		Image: 'https://lh3.googleusercontent.com/d/1EucjE8tPz02vVmilKDDvxPMpkfesMXWj', // urban-types-sandbox.jpg
 		Stack: [Stack.Python, Stack.Plotly],
 		GitHub: 'https://github.com/nicholasmartino/urban-design-sandbox',
+	},
+	{
+		Title: 'Future Scenarios for Municipal Climate Action',
+		Subtitle: '',
+		Date: [new Date(2021, 11), new Date(2022, 2)],
+		Description: '',
+		Image: 'https://lh3.googleusercontent.com/d/197m35c1FERjJrpQc9os2tRytauMcrEcX',
+		Stack: [Stack.Python, Stack.ArcGIS],
+		Link: 'https://future-scenarios-for-municipal-climate-action-ubc.hub.arcgis.com/',
+		GitHub: 'https://github.com/nicholasmartino/urban-energy-scenarios',
 	},
 	{
 		Title: 'Spatial Network Reach Analysis',

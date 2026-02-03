@@ -5,7 +5,7 @@
 ### SOFTWARE DEVELOPER
 
 [**StructureCraft**](https://structurecraft.com/)
-_2023 – Current_
+_Jul 2023 – Current_
 
 - Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
 - Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering softwares.
@@ -23,9 +23,9 @@ _2023 – Current_
 ### SOFTWARE DEVELOPER
 
 [**Intelligent City**](https://intelligent-city.com/)
-_2022 – 2023_
+_Apr 2022 – Jun 2023_
 
-- Built tools for generating building models for manufacturing and fabrication using C#, Python, and JavaScript, automating hours of manual work.
+- Built tools for generating building and site models for real estate feasibility studies, urban digital twins, architectural design, manufacturing and fabrication using C#, Python, and JavaScript. Automated hours of manual work.
 - Implemented domain-driven design to define bounded contexts and optimize software architecture.
 - Led QA/QC framework implementation using test-driven development.
 - Developed and deployed a Vue.js web app with WebSocket server for real-time construction data visualization.
@@ -37,7 +37,7 @@ _2022 – 2023_
 ### SOFTWARE DEVELOPER
 
 [**Krahn Group of Companies**](https://krahn.com/) | Freelancer
-_2021 – 2022_
+_Dec 2021 – Mar 2023_
 
 - Developed a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
 - Built geospatial REST APIs with Django REST Framework and MongoDB.
@@ -46,12 +46,12 @@ _2021 – 2022_
 - Automated site selection workflows, reducing manual feasibility research time.
 - Collaborated with clients on UI/UX design decisions.
 
-### DATA ANALYST
+### GIS DEVELOPER
 
 **University of British Columbia** | [elementslab](https://elementslab.ca/)
-_2019 – 2022_
+_Sep 2019 – Mar 2022_
 
-- Applied data science and AI methods to analyze spatial problems using Python, Mapbox, and QGIS.
+- Applied data science and AI methods to analyze spatial problems using Python, Mapbox, ArcGIS and QGIS.
 - Built Random Forest predictive models to forecast mobility, rent prices, and land value using Scikit-learn.
 - Developed a GAN deep learning model with TensorFlow to generate building footprints from parcel data.
 - Implemented Gaussian Mixture clustering models for urban neighborhood classification.
@@ -62,7 +62,14 @@ _2019 – 2022_
 ### GIS DEVELOPER
 
 **ESRI Canada** | [Mitacs Accelerate Scholarship](https://www.mitacs.ca/our-programs/accelerate-fellowship-students-postdocs/)
-_2021 – 2022_
+_Nov 2021 – May 2022_
 
-- Designed dashboard applications for comparing urban scenarios using Python and ESRI tools.
+- Designed dashboard applications for comparing urban scenarios using Python, ESRI ArcGIS and ArcGIS Online.
 - Enabled municipalities to assess effects of urban policy scenarios through interactive visualizations.
+
+### GIS ANALYST
+
+**Federal University of Rio Grande do Norte** | [MUsA](https://www.researchgate.net/lab/Morfologia-e-Usos-da-Arquitetura-MUsA-Edja-Trigueiro)
+_Jan 2014 – Dec 2015_
+
+- Designed and developed a website with data about more than 4000 heritage buildings from 21 cities at northeastern countryside of Brazil.

@@ -1,5 +1,5 @@
 **LANGUAGES & FRAMEWORKS**  
-TypeScript • JavaScript • C# • C++ • React • Vue.js • Python • R
+TypeScript • JavaScript • C# • Python • React • Vue.js• R
 
 **DATA & CLOUD SERVICES**  
-SQL • SQLite • PostgreSQL • Supabase • MongoDB • AWS (EC2, ELB, S3, Lambda) • Heroku
+SQL • SQLite • PostgreSQL • Supabase • MongoDB • AWS (EC2, ELB, S3, Lambda) • Heroku • PostGIS • ArcGIS
