@@ -36,3 +36,18 @@ _December 2024_
 
 **Pluralsight**
 _October 2024_
+
+### [Imagery, Automation, and Applications](https://coursera.org/share/f566e9567bcf63f62237203c652d2a58)
+
+**University of California, Davis**
+_June 2017_
+
+### [GIS Data Formats, Design and Quality](https://coursera.org/share/b5cca3119603fb84891da9e37bb42ba9)
+
+**University of California, Davis**
+_April 2017_
+
+### [Geospatial and Environmental Analysis](https://coursera.org/share/af0baef6c490d197c776e0bb83e122db)
+
+**University of California, Davis**
+_May 2017_

@@ -7,8 +7,8 @@
 [**StructureCraft**](https://structurecraft.com/)
 _Jul 2023 – Current_
 
-- Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
-- Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering softwares.
+- Helped design, develop, and refactor [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
+- Resolved bugs and added new features for cross-platform structural design, analysis and fabrication softwares.
 - Authored and reviewed software design documents for major features and performed several code reviews.
 - Provided user support, troubleshooting and refining the app from user feedback.
 - Authored unit, integration, and behavior-driven tests to enhance system quality and robustness.
@@ -39,7 +39,7 @@ _Apr 2022 – Jun 2023_
 [**Krahn Group of Companies**](https://krahn.com/) | Freelancer
 _Dec 2021 – Mar 2023_
 
-- Developed a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
+- Initiated the development of [Reveloper](https://reveloper-vue-fb751424a916.herokuapp.com/#/login) a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
 - Built geospatial REST APIs with Django REST Framework and MongoDB.
 - Deployed serverless authentication using Node.js and AWS Lambda.
 - Designed and implemented frontend interfaces with Vue.js and Vuex.
@@ -52,8 +52,8 @@ _Dec 2021 – Mar 2023_
 _Sep 2019 – Mar 2022_
 
 - Applied data science and AI methods to analyze spatial problems using Python, Mapbox, ArcGIS and QGIS.
-- Built Random Forest predictive models to forecast mobility, rent prices, and land value using Scikit-learn.
-- Developed a GAN deep learning model with TensorFlow to generate building footprints from parcel data.
+- Built Random Forest predictive models to forecast urban mobility, rent prices, and land value data using Scikit-learn.
+- Developed a Generative Adversarial Networks deep learning model with TensorFlow to generate building footprints from parcel data.
 - Implemented Gaussian Mixture clustering models for urban neighborhood classification.
 - Created Plotly dashboards deployed on AWS to visualize spatial analysis results.
 - Scraped and processed 400,000+ datapoints from Craigslist for urban research.
