@@ -46,7 +46,7 @@ _Dec 2021 – Mar 2023_
 - Automated site selection workflows, reducing manual feasibility research time.
 - Collaborated with clients on UI/UX design decisions.
 
-### GIS DEVELOPER
+### GIS ANALYST & DEVELOPER
 
 **University of British Columbia** | [elementslab](https://elementslab.ca/)
 _Sep 2019 – Mar 2022_
@@ -65,6 +65,7 @@ _Sep 2019 – Mar 2022_
 _Nov 2021 – May 2022_
 
 - Designed dashboard applications for comparing urban scenarios using Python, ESRI ArcGIS and ArcGIS Online.
+- Cleaned and processed data for urban planning and design energy and mobility scenarios.
 - Enabled municipalities to assess effects of urban policy scenarios through interactive visualizations.
 
 ### GIS ANALYST

@@ -141,8 +141,9 @@ export const projects: Project[] = [
 	{
 		Title: 'Future Scenarios for Municipal Climate Action',
 		Subtitle: '',
-		Date: [new Date(2021, 11), new Date(2022, 2)],
-		Description: '',
+		Date: [new Date(2021, 11), new Date(2022, 2)] as [Date, Date],
+		Description:
+			'Canadian cities are not making adequate progress on climate action. All change toward climate mitigation and adaptation is incremental, happening in small stages, across many sectors over many decades. But the cross-sectoral nature of climate action brings many questions. How do planners and elected officials know if long-term plans will produce the desired results across diverse sectors? Planning is projective, highly complex, and deals with both short, and very long, time horizons. Predicting the long-term effects of proposed changes that involve inter-related urban systems, such as land use, transportation, buildings, energy supply, and urban forests is challenging. This research delivers interactive cross-sectoral data about policy strategies for changes to urban form to address both climate action and urban livability to inform long range urban planning. The research generates measured future what-if scenarios for changes to population, built form, building energy, mobility, and urban greening. This platform communicates the results of the research to planners, the public and elected officials.',
 		Image: 'https://lh3.googleusercontent.com/d/197m35c1FERjJrpQc9os2tRytauMcrEcX',
 		Stack: [Stack.Python, Stack.ArcGIS],
 		Link: 'https://future-scenarios-for-municipal-climate-action-ubc.hub.arcgis.com/',
