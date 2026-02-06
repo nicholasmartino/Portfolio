@@ -1,4 +1,3 @@
-import { Link } from '@mui/material';
 import { a, useSpring } from '@react-spring/three';
 import { Html } from '@react-three/drei';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
@@ -9,6 +8,7 @@ import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { useCarouselStore } from '../stores/carouselStore';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
+import { SquareArrowOutUpRightIcon } from 'lucide-react';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -184,7 +184,8 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 
 	// Hooks must be called unconditionally - always call useLoader
 	// Use a 1x1 transparent pixel as fallback if no imageUrl is provided
-	const fallbackUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+	const fallbackUrl =
+		'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 	const texture = useLoader(PortfolioTextureLoader, imageUrl || fallbackUrl);
 
 	const customEase = (t: number) => t * (3 - t);
@@ -293,19 +294,19 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 						imagePosition[1] - imageHeight / 2 + normalizeSize(0.1),
 						0,
 					]}
-					className="text-md"
+					className="text-md flex gap-2"
 				>
+					{demoUrl && (
+						<SquareArrowOutUpRightIcon
+							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
+							onClick={() => window.open(demoUrl, '_blank')}
+						/>
+					)}
+
 					{gitHubUrl && (
 						<GitHubIcon
 							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
 							onClick={() => window.open(gitHubUrl, '_blank')}
-						/>
-					)}
-
-					{demoUrl && (
-						<Link
-							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
-							onClick={() => window.open(demoUrl, '_blank')}
 						/>
 					)}
 				</Html>
