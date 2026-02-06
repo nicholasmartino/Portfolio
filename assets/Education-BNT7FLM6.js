@@ -55,7 +55,7 @@ Error generating stack: `+l.message+`
 - Test-Driven Development
 - Domain-Driven Design
 `,tk=`**LANGUAGES & FRAMEWORKS**  
-TypeScript • JavaScript • C# • Python • React • Vue.js• R
+TypeScript • JavaScript • C# • Python • C++ • R • React • Vue.js
 
 **DATA & CLOUD SERVICES**  
 SQL • SQLite • PostgreSQL • Supabase • MongoDB • AWS (EC2, ELB, S3, Lambda) • Heroku • PostGIS • ArcGIS
@@ -81,8 +81,8 @@ SQL • SQLite • PostgreSQL • Supabase • MongoDB • AWS (EC2, ELB, S3, La
 [**StructureCraft**](https://structurecraft.com/)
 _Jul 2023 – Current_
 
-- Designed, developed, and refactored [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
-- Resolved 400+ tickets solving bugs or new features across cross-platform structural engineering softwares.
+- Helped design, develop, and refactor [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
+- Resolved bugs and added new features for cross-platform structural design, analysis and fabrication softwares.
 - Authored and reviewed software design documents for major features and performed several code reviews.
 - Provided user support, troubleshooting and refining the app from user feedback.
 - Authored unit, integration, and behavior-driven tests to enhance system quality and robustness.
@@ -113,7 +113,7 @@ _Apr 2022 – Jun 2023_
 [**Krahn Group of Companies**](https://krahn.com/) | Freelancer
 _Dec 2021 – Mar 2023_
 
-- Developed a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
+- Initiated the development of [Reveloper](https://reveloper-vue-fb751424a916.herokuapp.com/#/login) a web platform to assess real estate feasibility across Metro Vancouver using Django and Vue.js.
 - Built geospatial REST APIs with Django REST Framework and MongoDB.
 - Deployed serverless authentication using Node.js and AWS Lambda.
 - Designed and implemented frontend interfaces with Vue.js and Vuex.
@@ -126,8 +126,8 @@ _Dec 2021 – Mar 2023_
 _Sep 2019 – Mar 2022_
 
 - Applied data science and AI methods to analyze spatial problems using Python, Mapbox, ArcGIS and QGIS.
-- Built Random Forest predictive models to forecast mobility, rent prices, and land value using Scikit-learn.
-- Developed a GAN deep learning model with TensorFlow to generate building footprints from parcel data.
+- Built Random Forest predictive models to forecast urban mobility, rent prices, and land value data using Scikit-learn.
+- Developed a Generative Adversarial Networks deep learning model with TensorFlow to generate building footprints from parcel data.
 - Implemented Gaussian Mixture clustering models for urban neighborhood classification.
 - Created Plotly dashboards deployed on AWS to visualize spatial analysis results.
 - Scraped and processed 400,000+ datapoints from Craigslist for urban research.
@@ -186,4 +186,19 @@ _December 2024_
 
 **Pluralsight**
 _October 2024_
+
+### [Imagery, Automation, and Applications](https://coursera.org/share/f566e9567bcf63f62237203c652d2a58)
+
+**University of California, Davis**
+_June 2017_
+
+### [GIS Data Formats, Design and Quality](https://coursera.org/share/b5cca3119603fb84891da9e37bb42ba9)
+
+**University of California, Davis**
+_April 2017_
+
+### [Geospatial and Environmental Analysis](https://coursera.org/share/af0baef6c490d197c776e0bb83e122db)
+
+**University of California, Davis**
+_May 2017_
 `;export{Z0 as A,lk as E,rk as M,Jd as R,ek as S,nk as T,J0 as a,tk as b,yu as c,Ri as d,cg as e,ik as f,q0 as g,Ra as h,Nl as j,sl as r};
