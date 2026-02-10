@@ -1,5 +1,5 @@
 import { Link } from '@mui/icons-material';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
 import { Card } from '../components/Card';
@@ -70,7 +70,7 @@ export const Projects = () => {
 
 	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const handleResize = () => {
 			setCardDimensions(getCardDimensions());
 		};
