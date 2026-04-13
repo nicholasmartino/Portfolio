@@ -4,8 +4,11 @@
 
 ### SOFTWARE DEVELOPER
 
+[**Autodesk**](https://autodesk.com/)
+_Mar 2026 – Current_
+
 [**StructureCraft**](https://structurecraft.com/)
-_Jul 2023 – Current_
+_Jul 2023 – Mar 2026_
 
 - Helped design, develop, and refactor [Branch3D](https://www.branch3d.com/), a computational modeling application for structural systems using C#, React, and TypeScript.
 - Resolved bugs and added new features for cross-platform structural design, analysis and fabrication softwares.
