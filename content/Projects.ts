@@ -53,12 +53,23 @@ export const projects: Project[] = [
 		GitHub: 'https://github.com/graphhop',
 	},
 	{
-		Title: 'Branch 3D',
-		Subtitle: 'Structural design, analysis and documentation software',
-		Date: [new Date(2023, 7), new Date(Date.now())] as [Date, Date],
+		Title: 'Branch Concept',
+		Subtitle: 'Structural design and analysis software',
+		Date: [new Date(2023, 7), new Date(2025, 5)] as [Date, Date],
 		Description:
-			'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler, a structural analysis engine, and a drawing generator.',
+			'Branch 3D is a software suite to design, analyze and document structural systems. It includes a graphical modeler and a structural analysis engine.',
 		Image: 'https://lh3.googleusercontent.com/d/1tpEPepoau0yTmJU92E-TNe7YdLNM9v6z',
+		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
+		Link: 'https://branch3d.com/',
+	},
+	{
+		Title: 'Branch Detailing',
+		Subtitle:
+			'Structural modelling and documentation software focused on mass timber buildings',
+		Date: [new Date(2023, 7), new Date(2025, 5)] as [Date, Date],
+		Description:
+			'Branch 3D is a software suite to design, analyze and document structural systems. It includes parametric modelling and drawing generators.',
+		Image: 'https://lh3.googleusercontent.com/d/1WfZ_CFLgLck4PhRBO0X4-PR8MPPq0jZ-',
 		Stack: [Stack.CSharp, Stack.VueJS, Stack.Python],
 		Link: 'https://branch3d.com/',
 	},
