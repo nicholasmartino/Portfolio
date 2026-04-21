@@ -103,7 +103,7 @@ export const Projects = () => {
 								position={i * spacing}
 								title={p.Title}
 								subtitle={p.Subtitle}
-								description={p.Description}
+								summary={p.Summary}
 								imageUrl={p.Image}
 								gitHubUrl={p.GitHub}
 								demoUrl={p.Link}

@@ -159,7 +159,7 @@ type CarouselCardProps = {
 	position: number;
 	title: string;
 	subtitle: string;
-	description: string;
+	summary: string;
 	imageUrl?: string;
 	width: number;
 	gitHubUrl?: string;
@@ -172,7 +172,7 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 		position,
 		title,
 		subtitle,
-		description,
+		summary,
 		imageUrl,
 		width,
 		gitHubUrl,
@@ -283,7 +283,7 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 				className="text-md"
 			>
 				<p className="absolute text-sm w-96">
-					{highlighted ? description : ''}
+					{highlighted ? summary : ''}
 				</p>
 			</Html>
 
