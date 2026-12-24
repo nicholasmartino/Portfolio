@@ -29,17 +29,23 @@ const TypewriterEffect = () => {
 		<div className="flex flex-row text-2xl">
 			<p className="pr-2">I'm</p>
 			<div className="text-cyan-500 font-bold">
-				<Typewriter
-					options={{
-						strings: [
-							'Software Engineer',
-							'Full Stack Developer',
-							'Product Engineer',
-						],
-						autoStart: true,
-						loop: true,
-					}}
-				/>
+				<span className="sr-only">
+					a Software Engineer, Full Stack Developer and Product
+					Engineer
+				</span>
+				<span aria-hidden="true">
+					<Typewriter
+						options={{
+							strings: [
+								'Software Engineer',
+								'Full Stack Developer',
+								'Product Engineer',
+							],
+							autoStart: true,
+							loop: true,
+						}}
+					/>
+				</span>
 			</div>
 		</div>
 	);
@@ -51,10 +57,12 @@ const SocialNetworkLinks = () => {
 			<ClickableIcon
 				icon={GitHubIcon}
 				link="https://github.com/nicholasmartino/"
+				label="Nicholas Martino on GitHub"
 			/>
 			<ClickableIcon
 				icon={LinkedInIcon}
 				link="https://www.linkedin.com/in/nicmartino/"
+				label="Nicholas Martino on LinkedIn"
 			/>
 		</div>
 	);

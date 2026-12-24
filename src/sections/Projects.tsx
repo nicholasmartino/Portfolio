@@ -1,9 +1,17 @@
-import { Link } from '@mui/icons-material';
-import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { SquareArrowOutUpRight } from 'lucide-react';
 import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { Project, projects } from '../../content/Projects';
 import { Card } from '../components/Card';
-import { Carousel, CarouselCard } from '../components/Carousel';
+
+const Carousel = lazy(() =>
+	import('../components/Carousel').then((m) => ({ default: m.Carousel }))
+);
+const CarouselCard = lazy(() =>
+	import('../components/Carousel').then((m) => ({
+		default: m.CarouselCard,
+	}))
+);
 
 export const Projects = () => {
 	const [openProject, setOpenProject] = useState<number | undefined>(
@@ -45,6 +53,9 @@ export const Projects = () => {
 	}, [openProject]);
 
 	const getCardDimensions = () => {
+		if (typeof window === 'undefined') {
+			return { cardHeight: 300, cardWidth: 500, spacing: 20 };
+		}
 		const factor = 0.0033;
 		const dpr = window.devicePixelRatio;
 
@@ -70,7 +81,7 @@ export const Projects = () => {
 
 	const [cardDimensions, setCardDimensions] = useState(getCardDimensions());
 
-	useLayoutEffect(() => {
+	useEffect(() => {
 		const handleResize = () => {
 			setCardDimensions(getCardDimensions());
 		};
@@ -85,82 +96,66 @@ export const Projects = () => {
 
 	return (
 		<div className="grid md:grid-cols-3 gap-4 mt-10">
-			<div style={{ display: isOpen ? 'block' : 'none' }}>
-				<Carousel
-					position={openProject ?? 0}
-					onClose={closeCarousel}
-					setNext={nextProject}
-					setPrevious={previousProject}
-					spacing={spacing}
-				>
-					{projects.map((p, i) => (
-						<Suspense
-							fallback={null}
-							key={p.Title + i + '-carousel-suspense'}
+			{isOpen && (
+				<Suspense fallback={null}>
+					<Carousel
+							position={openProject ?? 0}
+							onClose={closeCarousel}
+							setNext={nextProject}
+							setPrevious={previousProject}
+							spacing={spacing}
 						>
-							<CarouselCard
-								key={p.Title + i}
-								position={i * spacing}
-								title={p.Title}
-								subtitle={p.Subtitle}
-								summary={p.Summary}
-								imageUrl={p.Image}
-								gitHubUrl={p.GitHub}
-								demoUrl={p.Link}
-								highlighted={isOpen && i == openProject}
-								width={cardWidth}
-							/>
-						</Suspense>
-					))}
-				</Carousel>
-			</div>
-			{projects.map((project: Project, i: number) => (
-				<Suspense
-					fallback={
-						<div
-							key={`card-placeholder-${i}`}
-							className="bg-gray-200 rounded-xl h-60 flex justify-center items-center"
-						>
-							Loading...
-						</div>
-					}
-					key={project.Title + i + '-card'}
-				>
-					<Card
-						key={project.Title + i}
-						title={project.Title}
-						imageUrl={project.Image}
-						videoUrl={project.Video}
-						date={project.Date}
-						clickHandler={() => openCarousel(i)}
-						interact={openProject == undefined}
-					>
-						<div className="flex gap-2">
-							{project.Link && (
-								<Link
-									className={`hover:fill-gray-400 opacity-0 ${openProject == undefined ? 'group-hover:opacity-100' : ''}`}
-									onClick={(
-										e: React.MouseEvent<SVGSVGElement>
-									) => {
-										e.stopPropagation();
-										window.open(project.Link);
-									}}
+							{projects.map((p, i) => (
+								<CarouselCard
+									key={p.Title + i}
+									position={i * spacing}
+									title={p.Title}
+									subtitle={p.Subtitle}
+									summary={p.Summary}
+									imageUrl={p.Image}
+									gitHubUrl={p.GitHub}
+									demoUrl={p.Link}
+									highlighted={i == openProject}
+									width={cardWidth}
 								/>
-							)}
-							{project.GitHub && (
-								<GitHubIcon
-									className={`hover:fill-gray-400 opacity-0 ${openProject == undefined ? 'group-hover:opacity-100' : ''}`}
-									onClick={(
-										e: React.MouseEvent<SVGSVGElement>
-									) => {
-										e.stopPropagation();
-										window.open(project.GitHub);
-									}}
-								/>
-							)}
-						</div>
-					</Card>
+							))}
+					</Carousel>
 				</Suspense>
+			)}
+			{projects.map((project: Project, i: number) => (
+				<Card
+					key={project.Title + i}
+					title={project.Title}
+					subtitle={project.Subtitle}
+					summary={project.Summary}
+					imageUrl={project.Image}
+					date={project.Date}
+					clickHandler={() => openCarousel(i)}
+					interact={openProject == undefined}
+				>
+					{project.Link && (
+						<a
+							href={project.Link}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`Open ${project.Title} demo`}
+							className="text-gray-500 hover:text-gray-700"
+						>
+							<SquareArrowOutUpRight size={18} />
+						</a>
+					)}
+					{project.GitHub && (
+						<a
+							href={project.GitHub}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`View ${project.Title} source on GitHub`}
+							className="text-gray-500 hover:text-gray-700"
+						>
+							<GitHubIcon fontSize="small" />
+						</a>
+					)}
+				</Card>
 			))}
 		</div>
 	);

@@ -10,44 +10,17 @@ export interface SectionProps {
 export const Section = (props: SectionProps) => {
 	const { Name, SectionRef, Children } = props;
 	const name = Name.toUpperCase();
-
-	const [inView, setInView] = React.useState(false);
-
-	React.useEffect(() => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					setInView(true);
-				} else {
-					setInView(false);
-				}
-			},
-			{
-				threshold: 0.1, // Trigger when 10% of the section is in view
-			}
-		);
-
-		const currentRef = SectionRef.current;
-		if (currentRef) {
-			observer.observe(currentRef);
-		}
-
-		return () => {
-			if (currentRef) {
-				observer.unobserve(currentRef);
-			}
-		};
-	}, [SectionRef]);
+	const id = Name.length > 0 ? Name.toLowerCase() : 'home';
 
 	return (
 		<div className="mb-32 w-full justify-center flex">
 			<section
+				id={id}
 				ref={SectionRef}
-				className={`min-h-screen w-[80vw] max-w-screen-2xl transition-opacity duration-1000 ease-in-out ${
-					inView ? 'opacity-100' : 'opacity-0'
-				}`}
+				aria-label={Name.length > 0 ? Name : 'Home'}
+				className="min-h-screen w-[80vw] max-w-screen-2xl"
 			>
-				<h1 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-20">
+				<h2 className="flex-col flex w-full text-gray-600 text-3xl font-bold pt-20">
 					{name.length > 0 && (
 						<div>
 							{name}
@@ -58,7 +31,7 @@ export const Section = (props: SectionProps) => {
 							</div>
 						</div>
 					)}
-				</h1>
+				</h2>
 				{Children}
 			</section>
 		</div>

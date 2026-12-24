@@ -18,8 +18,6 @@ class ImageLoaderWithReferrerPolicy extends ImageLoader {
 		onError?: (event: unknown) => void
 	): HTMLImageElement {
 		console.log(onProgress);
-		const scope = this; // To access 'this' (ImageLoader instance) in callbacks
-
 		const image = document.createElementNS(
 			'http://www.w3.org/1999/xhtml',
 			'img'
@@ -28,21 +26,21 @@ class ImageLoaderWithReferrerPolicy extends ImageLoader {
 		// Set the referrer policy attribute before setting src
 		image.setAttribute('referrerPolicy', 'no-referrer');
 
-		function onImageLoad() {
+		const onImageLoad = () => {
 			image.removeEventListener('load', onImageLoad, false);
 			image.removeEventListener('error', onImageError, false);
 			if (onLoad) onLoad(image);
-			if (scope.manager) scope.manager.itemEnd(url);
+			if (this.manager) this.manager.itemEnd(url);
 		}
 
-		function onImageError(event: ErrorEvent) {
+		const onImageError = (event: ErrorEvent) => {
 			image.removeEventListener('load', onImageLoad, false);
 			image.removeEventListener('error', onImageError, false);
 			if (onError) onError(event); // Pass the original event if it fits 'unknown'
-			if (scope.manager) {
-				scope.manager.itemEnd(url);
+			if (this.manager) {
+				this.manager.itemEnd(url);
 				// Also notify the manager that an error occurred for this item
-				scope.manager.itemError(url);
+				this.manager.itemError(url);
 			}
 		}
 
@@ -59,7 +57,7 @@ class ImageLoaderWithReferrerPolicy extends ImageLoader {
 			image.src = url;
 		}
 
-		if (scope.manager) scope.manager.itemStart(url);
+		if (this.manager) this.manager.itemStart(url);
 		return image;
 	}
 }

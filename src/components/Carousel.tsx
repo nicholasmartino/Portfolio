@@ -8,7 +8,7 @@ import { GitHubIcon } from '../../assets/svg/GitHubIcon';
 import { XIcon } from '../../assets/svg/XIcon';
 import { useCarouselStore } from '../stores/carouselStore';
 import { PortfolioTextureLoader } from '../utils/PortfolioTextureLoader';
-import { SquareArrowOutUpRightIcon } from 'lucide-react';
+import { SquareArrowOutUpRight as SquareArrowOutUpRightIcon } from 'lucide-react';
 
 type CarouselProps = {
 	children: React.ReactElement<typeof CarouselCard>[];
@@ -30,25 +30,31 @@ export const Carousel = (props: CarouselProps) => {
 		setCameraX(position * spacing);
 	}, [position, spacing, setCameraX]);
 
-	// Handle arrow key navigation
+	// Handle keyboard navigation and close
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'ArrowRight' && position < totalCards - 1) {
 				setNext();
 			} else if (event.key === 'ArrowLeft' && position > 0) {
 				setPrevious();
+			} else if (event.key === 'Escape') {
+				onClose();
 			}
 		};
 		window.addEventListener('keydown', handleKeyDown);
 		return () => window.removeEventListener('keydown', handleKeyDown);
-	}, [setNext, setPrevious, position, totalCards]);
+	}, [setNext, setPrevious, onClose, position, totalCards]);
 
 	return (
-		<div className="fixed left-0 top-0 h-screen w-screen bg-white z-10">
-			<XIcon
-				className="hover:text-gray-50 hover:cursor-pointer absolute top-4 right-4 z-20"
+		<div className="fixed left-0 top-0 h-screen w-screen bg-white z-40">
+			<button
+				type="button"
+				aria-label="Close project details"
+				className="hover:text-gray-50 hover:cursor-pointer absolute top-4 right-4 z-20 bg-transparent border-0 p-0"
 				onClick={onClose}
-			/>
+			>
+				<XIcon />
+			</button>
 			<Canvas shadows>
 				<CarouselScene>{children}</CarouselScene>
 			</Canvas>
@@ -297,17 +303,27 @@ const CarouselCardComponent = (props: CarouselCardProps) => {
 					className="text-md flex gap-2"
 				>
 					{demoUrl && (
-						<SquareArrowOutUpRightIcon
-							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
-							onClick={() => window.open(demoUrl, '_blank')}
-						/>
+						<a
+							href={demoUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`Open ${title} demo`}
+							className="text-gray-400 hover:text-gray-500"
+						>
+							<SquareArrowOutUpRightIcon size={20} />
+						</a>
 					)}
 
 					{gitHubUrl && (
-						<GitHubIcon
-							className="text-gray-400 hover:text-gray-500 hover:cursor-pointer"
-							onClick={() => window.open(gitHubUrl, '_blank')}
-						/>
+						<a
+							href={gitHubUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`View ${title} source on GitHub`}
+							className="text-gray-400 hover:text-gray-500"
+						>
+							<GitHubIcon fontSize="small" />
+						</a>
 					)}
 				</Html>
 			)}

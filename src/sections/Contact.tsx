@@ -13,7 +13,11 @@ export const Contact = () => {
 			<ContactRow
 				icon={<EmailIcon fontSize="large" />}
 				label="E-mail"
-				value="nicholas.martino@hotmail.com"
+				value={
+					<a href="mailto:nicholas.martino@hotmail.com">
+						nicholas.martino@hotmail.com
+					</a>
+				}
 			/>
 		</div>
 	);
@@ -22,7 +26,7 @@ export const Contact = () => {
 interface ContactRowProps {
 	icon: React.ReactNode;
 	label: string;
-	value: string;
+	value: React.ReactNode;
 }
 
 const ContactRow = ({ icon, label, value }: ContactRowProps) => {

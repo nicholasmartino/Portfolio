@@ -1,0 +1,12 @@
+{
+	"name": "Nicholas Martino — Software Engineer",
+	"short_name": "Nicholas Martino",
+	"start_url": "/portfolio/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#0f172a",
+	"icons": [
+		{ "src": "/portfolio/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+		{ "src": "/portfolio/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+	]
+}

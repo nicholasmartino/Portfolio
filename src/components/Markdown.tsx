@@ -13,7 +13,7 @@ export const Markdown = (props: RenderMarkdownProps) => {
 			className={`flex flex-col ${props.className}`}
 			components={
 				{
-					h1: () => null,
+					h1: (props) => <H2>{props.children}</H2>,
 					h2: (props) => <H2>{props.children}</H2>,
 					h3: (props) => <H3>{props.children}</H3>,
 					ul: (props) => (
@@ -39,7 +39,7 @@ export const ResumeMarkdown = (props: RenderMarkdownProps) => {
 			className={`flex flex-col ${props.className}`}
 			components={
 				{
-					h1: () => null,
+					h1: (props) => <H2>{props.children}</H2>,
 					h2: (props) => <H2>{props.children}</H2>,
 					h3: (props) => (
 						<div>
