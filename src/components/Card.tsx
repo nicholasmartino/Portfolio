@@ -62,12 +62,24 @@ export const Card = (props: CardProps) => {
 			)}
 
 			<div
-				className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-1 p-4 text-gray-700 pointer-events-none transition-all duration-300 ease-in-out"
+				className="absolute inset-0 z-20 flex flex-col justify-end gap-1 p-4 text-gray-700 pointer-events-none transition-all duration-300 ease-in-out"
 				style={{
-					background: hover
-						? 'linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0.75))'
-						: 'linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))',
-					backdropFilter: hover ? 'blur(8px) saturate(120%)' : 'none',
+					background:
+						interact && hover
+							? 'linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0) 60%), linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.1) 100%)'
+							: 'linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))',
+					backdropFilter:
+						interact && hover
+							? 'blur(6px) saturate(115%)'
+							: 'blur(0px) saturate(100%)',
+					WebkitBackdropFilter:
+						interact && hover
+							? 'blur(6px) saturate(115%)'
+							: 'blur(0px) saturate(100%)',
+					boxShadow:
+						interact && hover
+							? 'inset 0 0 0 1px rgba(255,255,255,0.2)'
+							: 'none',
 				}}
 			>
 				<h3 className="text-lg font-bold">{title}</h3>
