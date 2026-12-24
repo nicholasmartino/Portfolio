@@ -29,7 +29,7 @@ SQL • SQLite • PostgreSQL • Supabase • MongoDB • AWS (EC2, ELB, S3, La
 [**Autodesk**](https://autodesk.com/)
 _Mar 2026 – Current_
 
-- Led the IPC migration and split workflow and agent modules (tRPC transport) for the Autodesk Assistant workflow system.
+- Led the migration of the communication layer and split the workflow and agent modules for the Autodesk Assistant workflow system.
 - Built core workflow-builder capabilities: internal MCP-backed node execution, geometry and typed input nodes, undo/redo and edit menu commands, linked file and folder inputs, runtime input elicitation from chat, and built-in sample workflows.
 - Delivered workflow output and run features: geometry outputs surfaced as model artifacts with a unified 3D viewer, persisted run status in chat, run caching and cache invalidation, a sandboxed script runner for agent nodes, and an artifact gallery with tabs and naming.
 - Led the workflow editor redesign (resizable nodes, top bar, chat UI, node properties and logs panels, create-workflow page, in-canvas rename, right-click menu) working from design specs.
@@ -40,7 +40,7 @@ _Mar 2026 – Current_
 - Led CAD integration for Autodesk Assistant: drawing text search over an internal MCP server (technical design, contract tests, and PRs for indexing drawing text and CAD uploads), spikes on CAD compare and batch-plot tools, and authored user journeys, setup guides, and the technical design doc.
 - Ran spikes on cloud file access from workflow agent nodes, design tool integrations, workflow performance bottlenecks, graph-based retrieval for local search, and dynamic UI for workflows.
 - Contributed to Autodesk University 2026, including customer-facing conversations and test scenarios for the Testing Clinic, and to quality and tooling: E2E and unit coverage, flaky-test fixes, localization of tool descriptions, Windows setup guide in the README, internal developer tooling, and ownership updates.
-- Reviewed code and gave design feedback on Confluence PRDs and roadmaps (about 317 PRs reviewed).
+- Reviewed code and gave design feedback on Confluence PRDs and roadmaps (400+ PRs reviewed).
 
 ### SOFTWARE DEVELOPER
 
