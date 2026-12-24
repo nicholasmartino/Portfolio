@@ -64,17 +64,13 @@ export const Card = (props: CardProps) => {
 			<div
 				className="absolute inset-0 z-20 flex flex-col justify-between gap-1 p-4 text-gray-700 pointer-events-none transition-all duration-300 ease-in-out"
 				style={{
-					background:
-						interact && hover
-							? 'linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.1) 100%)'
-							: 'linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)',
 					backdropFilter:
 						interact && hover
-							? 'blur(6px) saturate(115%)'
+							? 'blur(10px) saturate(115%)'
 							: 'blur(0px) saturate(100%)',
 					WebkitBackdropFilter:
 						interact && hover
-							? 'blur(6px) saturate(115%)'
+							? 'blur(10px) saturate(115%)'
 							: 'blur(0px) saturate(100%)',
 					boxShadow:
 						interact && hover
@@ -82,7 +78,13 @@ export const Card = (props: CardProps) => {
 							: 'none',
 				}}
 			>
-				<div className="flex flex-col gap-1">
+				<div
+					className="-mx-4 -mt-4 flex min-h-0 flex-col gap-1 overflow-hidden px-4 pt-4 pb-6"
+					style={{
+						background:
+							'linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.92) 65%, rgba(255,255,255,0) 100%)',
+					}}
+				>
 					<h3 className="text-lg font-bold">{title}</h3>
 					{subtitle && (
 						<p className="text-sm text-gray-600">
@@ -90,20 +92,26 @@ export const Card = (props: CardProps) => {
 						</p>
 					)}
 					{summary && hover && (
-						<p className="text-xs text-gray-600 line-clamp-3">
+						<p className="text-xs leading-snug text-gray-600 line-clamp-3">
 							{summary}
 						</p>
 					)}
 				</div>
-				<div className="flex flex-col gap-1">
-					<p className="text-xs text-gray-500">
-						{formatDate(date)}
-					</p>
+				<div
+					className="-mx-4 -mb-4 flex shrink-0 items-end justify-between gap-2 px-4 pb-4 pt-6"
+					style={{
+						background:
+							'linear-gradient(to top, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.92) 65%, rgba(255,255,255,0) 100%)',
+					}}
+				>
 					{children && (
-						<div className="mt-1 flex gap-2 pointer-events-auto">
+						<div className="flex items-center gap-2 pointer-events-auto">
 							{children}
 						</div>
 					)}
+					<p className="ml-auto text-xs text-gray-500 text-right">
+						{formatDate(date)}
+					</p>
 				</div>
 			</div>
 		</article>

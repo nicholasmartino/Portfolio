@@ -139,41 +139,6 @@ export const projects: Project[] = [
 		Stack: [Stack.Python, Stack.Plotly],
 	},
 	{
-		Title: '3D Modelling Portfolio',
-		Subtitle: 'An interactive portfolio showcasing my 3D modeling work.',
-		Date: [new Date(2022, 1), new Date(2022, 2)] as [Date, Date],
-		Summary:
-			'A web app to showcase 3D models created during design school. Using Three.js, the gallery brings these models to life in an immersive experience.',
-		Description: '',
-		Image: 'https://lh3.googleusercontent.com/d/1ExmlAuKpG2fKyilg3kDJ8MLql4lm4XIq',
-		Stack: [Stack.ThreeJS],
-		Link: 'https://nicholasmartino.github.io/3d-portfolio/',
-		GitHub: 'https://github.com/nicholasmartino/3d-portfolio',
-	},
-	{
-		Title: 'Time Management Dashboard',
-		Subtitle: 'Tool to track and analyze hours spent across calendars.',
-		Date: [new Date(2021, 10), new Date(2022, 2)] as [Date, Date],
-		Summary:
-			'A dashboard that scrapes .ics calendar files and summarizes hours spent across events and calendars. Great for gaining insights into time management.',
-		Description: '',
-		Image: 'https://lh3.googleusercontent.com/d/1EwlF0IbxnOXVDByfXRzRz2ahMYwRYNNv',
-		Stack: [Stack.Python, Stack.Plotly],
-		GitHub: 'https://github.com/nicholasmartino/calendar-dashboard',
-	},
-	{
-		Title: 'Site Subdivision Tool',
-		Subtitle: 'Freelance project for generating subdivided site layouts.',
-		Date: [new Date(2021, 12), new Date(2022, 0)] as [Date, Date],
-		Summary:
-			'An app to help users quickly subdivide sites based on geometry and parameters. Mapbox integration makes it easy to visualize subdivided plots in real-world locations.',
-		Description: '',
-		Image: 'https://lh3.googleusercontent.com/d/1F0Xr1xXpGd0i3bH3WbEOuuEuABjJfUIP',
-		Stack: [Stack.VueJS, Stack.Mapbox],
-		Link: 'https://nicholasmartino.github.io/site-divider/',
-		GitHub: 'https://github.com/nicholasmartino/site-divider',
-	},
-	{
 		Title: 'Neighborhood Typology Sandbox',
 		Subtitle:
 			'A deep dive into urban neighborhood patterns using machine learning.',

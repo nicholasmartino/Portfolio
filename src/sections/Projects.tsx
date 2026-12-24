@@ -139,7 +139,7 @@ export const Projects = () => {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label={`Open ${project.Title} demo`}
-							className="text-gray-500 hover:text-gray-700"
+							className="inline-flex items-center text-gray-500 hover:text-gray-700"
 						>
 							<SquareArrowOutUpRight size={18} />
 						</a>
@@ -150,7 +150,7 @@ export const Projects = () => {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label={`View ${project.Title} source on GitHub`}
-							className="text-gray-500 hover:text-gray-700"
+							className="inline-flex items-center text-gray-500 hover:text-gray-700"
 						>
 							<GitHubIcon fontSize="small" />
 						</a>
