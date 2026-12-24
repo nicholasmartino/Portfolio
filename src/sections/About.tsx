@@ -9,17 +9,15 @@ import { ArrowForwardIcon } from '../../assets/svg/ArrowForwardIcon';
 export const About = () => {
 	return (
 		<div>
-			<H2>SOFTWARE DEVELOPER</H2>
+			<H2>SENIOR SOFTWARE DEVELOPER</H2>
 			<div className="flex flex-row">
-				<div>
-					<img></img>
-				</div>
 				<div>
 					<div className="md:flex">
 						<Highlight title="City:" description="Vancouver, BC" />
 						<Highlight
 							title="E-mail:"
 							description="nicholas.martino@hotmail.com"
+							href="mailto:nicholas.martino@hotmail.com"
 						/>
 					</div>
 					<Markdown content={about} />
@@ -38,16 +36,17 @@ export const About = () => {
 type HighlightProps = {
 	title: string;
 	description: string;
+	href?: string;
 };
 
 const Highlight = (props: HighlightProps) => {
-	const { title, description } = props;
+	const { title, description, href } = props;
 
 	return (
 		<div className="mr-4 flex-row flex mb-4">
 			<ArrowForwardIcon className="text-cyan-500 p-1" />
 			<p className="font-bold pr-2">{title}</p>
-			<p>{description}</p>
+			{href ? <a href={href}>{description}</a> : <p>{description}</p>}
 		</div>
 	);
 };
