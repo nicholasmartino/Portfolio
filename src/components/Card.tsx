@@ -62,12 +62,12 @@ export const Card = (props: CardProps) => {
 			)}
 
 			<div
-				className="absolute inset-0 z-20 flex flex-col justify-end gap-1 p-4 text-gray-700 pointer-events-none transition-all duration-300 ease-in-out"
+				className="absolute inset-0 z-20 flex flex-col justify-between gap-1 p-4 text-gray-700 pointer-events-none transition-all duration-300 ease-in-out"
 				style={{
 					background:
 						interact && hover
-							? 'linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0) 60%), linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.1) 100%)'
-							: 'linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0))',
+							? 'linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.1) 100%)'
+							: 'linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%)',
 					backdropFilter:
 						interact && hover
 							? 'blur(6px) saturate(115%)'
@@ -82,21 +82,29 @@ export const Card = (props: CardProps) => {
 							: 'none',
 				}}
 			>
-				<h3 className="text-lg font-bold">{title}</h3>
-				{subtitle && (
-					<p className="text-sm text-gray-600">{subtitle}</p>
-				)}
-				{summary && hover && (
-					<p className="text-xs text-gray-600 line-clamp-3">
-						{summary}
+				<div className="flex flex-col gap-1">
+					<h3 className="text-lg font-bold">{title}</h3>
+					{subtitle && (
+						<p className="text-sm text-gray-600">
+							{subtitle}
+						</p>
+					)}
+					{summary && hover && (
+						<p className="text-xs text-gray-600 line-clamp-3">
+							{summary}
+						</p>
+					)}
+				</div>
+				<div className="flex flex-col gap-1">
+					<p className="text-xs text-gray-500">
+						{formatDate(date)}
 					</p>
-				)}
-				<p className="text-xs text-gray-500">{formatDate(date)}</p>
-				{children && (
-					<div className="mt-1 flex gap-2 pointer-events-auto">
-						{children}
-					</div>
-				)}
+					{children && (
+						<div className="mt-1 flex gap-2 pointer-events-auto">
+							{children}
+						</div>
+					)}
+				</div>
 			</div>
 		</article>
 	);
