@@ -64,7 +64,9 @@ export const projects: Project[] = [
 		Summary:
 			'Side project for an integrated investment platform to research, analyze and allocate financial investments across multiple assets and institutions. Features include portfolio tracking, performance analytics, dividend tracking, and tools to compare investment opportunities.',
 		Description: '',
-		Image: 'https://lh3.googleusercontent.com/d/1eNOMK21ldaRImFDsHho4O008lQUE7twF',
+		Image: 'https://lh3.googleusercontent.com/d/1hayfnuRe-tNO6OiEw9XpZ5RUNuwx7xms',
+		Link: 'https://foredeck.ca/',
+		GitHub: 'https://github.com/nicholasmartino/foredeck',
 		Stack: [Stack.Typescript, Stack.React, Stack.Python, Stack.Supabase],
 	},
 	{
